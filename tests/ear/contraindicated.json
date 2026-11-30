@@ -1,0 +1,11 @@
+{
+ "ear_status": "contraindicated",
+ "ear_trustworthiness_vector": {
+  "instance-identity": 2,
+  "executables": 96,
+  "hardware": 2
+ },
+ "ear_status_details": [
+  "unauthorized code found in runtime memory"
+ ]
+}

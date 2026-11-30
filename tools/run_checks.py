@@ -70,6 +70,49 @@ else:
     passed += 1
 print(f"adversarial {passed}/{len(adv) + 1} handled without inventing a verdict")
 
+# 4. adversarial objects shipped as bytes (each is something an implementation
+#    might accept if it validates "shape" by label number instead of by fields)
+adv_files = [
+    ("_rt10-incomplete-result.cbor", "MALFORMED"),        # affirming but no evidence-digest
+    ("_rt11-unknown-error-code.cbor", "MALFORMED"),       # error-code outside 1..21
+    ("_rt12-unknown-label.cbor", "MALFORMED"),            # extra label smuggled in
+    ("_rt13-zero-digest-on-status3.cbor", "MALFORMED"),   # status 3 carrying a digest
+]
+af = 0
+for name, want in adv_files:
+    p = os.path.join(ROOT, 'tests', 'adversarial', name)
+    if not os.path.exists(p):
+        fails.append(f"missing adversarial file {name}"); continue
+    obj, _ = rp_decide.load(p)
+    got, why = rp_decide.decide(obj)
+    if got != want:
+        fails.append(f"{name}: expected {want}, got {got} ({why})")
+    else:
+        af += 1
+print(f"adversarial bytes {af}/{len(adv_files)} rejected without inventing a verdict")
+
+# 5. EAR mapping (draft-ietf-rats-ear -> this bundle's buckets)
+import ear_map
+ear_cases = json.load(open(os.path.join(ROOT, 'tests', 'ear_expected.json'), encoding='utf-8'))
+ef = 0
+for c in ear_cases['cases']:
+    obj = json.load(open(os.path.join(ROOT, 'tests', 'ear', c['file']), encoding='utf-8'))
+    got, why = ear_map.map_ear(obj)
+    if got != c['bucket']:
+        fails.append(f"ear {c['file']}: expected {c['bucket']}, got {got} ({why})")
+    else:
+        ef += 1
+print(f"EAR mapping {ef}/{len(ear_cases['cases'])} match expected buckets")
+
+# 5b. diagnostic text must never change a bucket
+base = json.load(open(os.path.join(ROOT, 'tests', 'ear', 'affirming.json'), encoding='utf-8'))
+loud = json.loads(json.dumps(base))
+loud['ear_status_details'] = ["contraindicated: unauthorized code", "do not admit"]
+if ear_map.map_ear(base)[0] != ear_map.map_ear(loud)[0]:
+    fails.append("diagnostic text changed the decision bucket")
+else:
+    print("text-invariance OK (details claims do not decide)")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

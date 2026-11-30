@@ -1,0 +1,9 @@
+{
+ "ear_status": "affirming",
+ "ear_status_details": [
+  "contraindicated: do not admit"
+ ],
+ "ear_trustworthiness_vector": {
+  "instance-identity": 2
+ }
+}

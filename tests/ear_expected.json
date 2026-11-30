@@ -1,0 +1,15 @@
+{
+ "note": "EAR claims-sets -> this bundle's decision buckets. See tools/ear_map.py for the two enforced rules (text never decides; unknown codes are never inferred upward).",
+ "cases": [
+  {"file": "affirming.json", "bucket": "ADMIT"},
+  {"file": "contraindicated.json", "bucket": "REFUSE_DECIDED"},
+  {"file": "warning.json", "bucket": "WARN_DECIDED"},
+  {"file": "incomplete.json", "bucket": "NO_VERDICT_RETRY_LATER"},
+  {"file": "none.json", "bucket": "NO_VERDICT_RETRY_LATER"},
+  {"file": "unknown-tier.json", "bucket": "NO_VERDICT_RETRY_LATER"},
+  {"file": "out-of-range.json", "bucket": "NO_VERDICT_RETRY_LATER"},
+  {"file": "contradiction.json", "bucket": "MALFORMED"},
+  {"file": "no-status.json", "bucket": "NO_VERDICT_RETRY_LATER"},
+  {"file": "text-says-contraindicated.json", "bucket": "ADMIT"}
+ ]
+}

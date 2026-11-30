@@ -21,6 +21,8 @@ protocol or scope — only one sentence on mutual exclusivity.
 | `cases/case-A2` | signed result, `status 3` | `NO_VERDICT_RETRY_LATER` | not-assessed is no verdict either way |
 | `cases/case-B1` | protocol error, code 1 | `NO_VERDICT_FATAL` | a protocol error asserts nothing about the deployment |
 | `tests/expected.json` | 5 adversarial objects | mixed status+error, string status, null digest, text-only approval, truncated bytes | each must be `MALFORMED` or no-verdict, never admission |
+| `tests/adversarial/_rt10…_rt13` | 4 adversarial byte objects | affirming without evidence-digest; error code outside 1..21; unknown extra label; status 3 carrying a digest | validated by fields, not by label numbers |
+| `tests/ear/` | 10 EAR claims-sets | affirming / warning 33 / contraindicated / incomplete 127 / none 0 / unknown 1 / out-of-range / self-contradictory / no-status / text-lies | what an EAR consumer lands on, via `tools/ear_map.py` |
 
 Every case exists twice: as CBOR bytes (the wire form) and as a JSON view that pairs 1:1 with
 those bytes. JSON is a reading aid, **not** an alternative encoding; the SHA-256 of the CBOR
@@ -33,16 +35,25 @@ pip install cbor2
 python tools/run_checks.py
 ```
 
-Expected: `MANIFEST OK`, `3/3 fixtures match expected decisions`, `5/5 adversarial objects
-handled`, exit 0. Single case:
+Expected: `MANIFEST OK`, `3/3 fixtures match expected decisions`, `5/5 + 4/4 adversarial objects
+handled`, `10/10 EAR mapping`, `text-invariance OK`, exit 0. Single case:
 
 ```bash
 python tools/rp_decide.py cases/case-A1.cbor
+python tools/ear_map.py tests/ear/contraindicated.json
 ```
+
+The same two commands run in CI on Python 3.10/3.11/3.12 (`.github/workflows/checks.yml`),
+so the badge is evidence rather than decoration.
 
 `tools/rp_decide.py` is a reference decision function, not an implementation: it maps the two
 wire shapes onto six explicitly distinct outcomes (`ADMIT`, `REFUSE_DECIDED`,
 `NO_VERDICT_RETRY_LATER`, `NO_VERDICT_RETRYABLE`, `NO_VERDICT_FATAL`, `MALFORMED`).
+
+If your deployment already emits EAR, you do not need to change format: `tools/ear_map.py`
+maps an EAR claims-set onto the same buckets, including AR4SI's full code ranges and EAR's
+`incomplete` (127) tier. See `EAR-MAPPING.md`; comparisons with the neighbouring work are in
+`COMPETITORS.md`.
 
 ## What is deliberately not here
 

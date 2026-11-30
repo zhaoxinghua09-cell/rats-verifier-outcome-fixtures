@@ -1,24 +1,45 @@
-# Where this sits against the best existing work (2026-11-30)
+# Where this sits among the neighbouring work
 
-Compared on one question only: *when the Verifier does not affirm, what reaches the Relying Party, and can an outsider test it?*
+Written 2026-11-30; revised after reading the current texts (links checked anonymously on
+2026-11-30).
 
-| # | Baseline | What it does well | What it leaves open for this question | Read |
-|---|---|---|---|---|
-| 1 | **EAR / AR4SI** (`draft-ietf-rats-ear-02`/`-04`, Project Veraison) | Has a real status vocabulary inside the signed result: `affirming` (2), `warning` (32), `contraindicated` (96), `none` (0); trustworthiness vector makes `asserted` vs `measured` explicit | EAR lives entirely *inside* a result. It says nothing about the boundary between "a signed result exists" and "a protocol failure produced none", and nothing about what the RP must retain to defend a decision later | 2026-11-30 |
-| 2 | **AEP × RATS composition** (`draft-sokolov-rats-aep-composition-05`, Zenodo artifacts) | Best-in-class reproducibility: driver script, decoded EARs, submitted tokens, independent re-verifier, three platform outcomes demonstrated on swtpm | Fixtures are about platform outcomes (attested / contested / expired), not about the two *failure wire shapes*; no RP decision function, so "what must an RP do" stays prose | 2026-11-30 |
-| 3 | **AI-agent EAT profile** (`draft-messous-eat-ai-00`) | Defines AI-artifact EAT claims (model parameters, training-data provenance, inference policy) | Claims only; no error-shape analysis, no fixtures | 2026-11-30 |
-| 4 | **ISTO Standards Tracker** (DNS Research Foundation) | Automated topic scanning across ITU-T/IETF with `engage` / `monitor` / `track` risk scoring | No evidence tier: a proposal and a reproducible artifact score the same; no byte-level conformance test requirement | 2026-11-30 |
-| 5 | **This bundle** | Disjointness stated as a testable rule; byte-accurate CBOR fixtures paired 1:1 with JSON views and SHA-256; executable RP decision surface with six distinct outcomes; nine adversarial paths, one of which is a deliberately naive control that really fails | Scope is deliberately one sentence of text plus fixtures — it does not implement a Verifier, and it carries no human-outsider receipt | — |
+The honest short version: **we are not the first to ask for negative test vectors.**
+`draft-sokolov-rats-aep-composition-05` asks for them, and
+`draft-elekula-rats-pqc-attestation-00` makes them a profile requirement. What we could not
+find anywhere is the *bytes* plus a *runnable* decision surface for the one question an RP
+actually has to answer: "may I act on what I just received, or do I have to say I don't know
+yet?"
 
-## What is actually better here, in measurable terms
+| # | Work | What it does | What it does not do (our gap) |
+|---|------|--------------|-------------------------------|
+| 1 | [draft-ietf-rats-ear-06](https://datatracker.ietf.org/doc/draft-ietf-rats-ear/06/) (2026-11-19) + [draft-ietf-rats-ar4si-10](https://www.ietf.org/archive/id/draft-ietf-rats-ar4si-10.html) | Defines a claims-set whose `ear_status` is one of **five** tiers — `none` 0, `affirming` 2, `warning` 32, `contraindicated` 96, **`incomplete` 127** — and requires `ear_status` to be of no higher trust than the worst claim in the vector. Forbids automated decisions on `*_details` text. | EAR describes *what a result contains*. It never says *when a result must not be emitted at all*. No rule separating "a signed result" from "a protocol error", no byte fixtures, no executable RP function. |
+| 2 | [draft-sokolov-rats-aep-composition-05](https://www.ietf.org/archive/id/draft-sokolov-rats-aep-composition-05.html) (2026-08-18) | States that "the composition has two outputs that must not be collapsed" (EAR vs application decision) and publishes a V1–V6 vector list requiring each vector to identify **the exact input bytes, the expected layer of rejection, the expected EAR fields and the expected application decision** — "a single boolean 'valid' result is insufficient". | Its axis is AEP/action composition; its V4/V5/V6 are "specified here and are not claims about that run"; the vectors are a table, not shippable bytes. No RP-side decision function. |
+| 3 | [draft-elekula-rats-pqc-attestation-00](https://datatracker.ietf.org/doc/html/draft-elekula-rats-pqc-attestation-00) (2026-11; same author as the draft this bundle answers) | Requires ten internal statuses to stay distinct (transport failure, malformed encoding, unsupported algorithm, size-limit rejection, invalid signature, untrusted signer, stale artifact, session-context mismatch, failed appraisal, authorization denial) and says "failure to obtain or validate a required attestation artifact MUST NOT be interpreted as successful attestation". Profiles SHOULD ship negative vectors: malformed encodings, unsupported algorithms, invalid signatures, stale values, cross-session substitution, role confusion, oversized objects, provenance failures. | A normative *demand*, not a delivery. Nothing to run, nothing byte-exact. This bundle is one concrete delivery of that demand at the outcome layer. |
+| 4 | [Project Veraison](https://www.veraison-project.org/book/overview.html) — `veraison/ear`, `c-ear`, `rust-ear` | Real open-source Verifier stack producing EAR, with libraries for encoding/decoding/verifying. | Per [draft-ietf-rats-ear-02 §6.1](https://datatracker.ietf.org/doc/html/draft-ietf-rats-ear-02): the Go package is alpha and **"only the JWT serialization is implemented"**; C and Rust are pre-alpha. CBOR-side conformance is thin — which is why our fixtures are CBOR-first. |
+| 5 | [draft-messous-eat-ai-00](https://www.ietf.org/archive/id/draft-messous-eat-ai-00.txt) | Puts AI-model attributes into EAT. | Defines the carrying position only. Silent on what to send when you cannot decide. |
+| 6 | [draft-ietf-rats-verifiable-proof-of-environment-00](https://datatracker.ietf.org/doc/html/draft-ietf-rats-verifiable-proof-of-environment-00) | Lets the result be EAR, an X.509 extension, or "any other encoding that satisfies the RP's policy", and relies on a CRITICAL extension to force fail-closed. | Documents the fragmentation problem rather than solving it: three encodings, no shared rule for the non-decision case. |
+| 7 | [draft-tsyrulnikov-rats-attested-inference-receipt-02](https://www.ietf.org/archive/id/draft-tsyrulnikov-rats-attested-inference-receipt-02.txt) | AIR receipts; carefully separates an "AIR Receipt Validator" from the RATS Verifier role. | Its existence is evidence that role confusion is real. Our discipline at this layer covers roles *and* wire shapes. |
+| 8 | ISTO Standards Tracker (DNS Research Foundation) | engage / monitor / track participation ledger. | No evidence grading: it cannot answer "who verified this, and how". |
 
-1. **Failure cases get byte-level fixtures.** Baseline 1 and 2 publish *outcome* values; neither publishes a fixture whose whole purpose is a non-affirming or protocol-failure message. Here each failure shape is encoded twice (CBOR + JSON view) with the CBOR digest pinned, so two implementations can compare bytes, not prose.
-2. **The RP decision is executable, not implied.** Six outcomes, mutually exclusive, with a reference function and a naive control that returns `ADMIT` for all nine attacks — the collapse this note warns about is demonstrated, not asserted.
-3. **Claim tiers are separate.** `TIERS.md` records machine-independent review, external-AI blind test and the absence of a human-outsider receipt for this bundle. Baseline 2's artifacts carry a real independent re-verification; this bundle does not claim one.
-4. **The textual ask is one sentence.** EAR already supports the vocabulary; what is missing is the mutual-exclusivity constraint between result and error, and the rejection of anything fitting neither.
+## What this bundle claims
 
-## What is not better, and is not claimed
+1. **Shape-level disjointness, as a rule.** Two wire shapes and only two: a signed result with
+   status 1/2/3, or a §14.1 protocol error that asserts no appraisal. Anything else is malformed,
+   not "a weaker result".
+2. **The bytes.** Three CBOR fixtures (381 / 347 / 37 bytes) plus nine adversarial objects,
+   each with the decision it must produce.
+3. **A runnable surface.** `tools/rp_decide.py` returns six decisions; the deliberately broken
+   control returns ADMIT for all nine, which is how we know the negative control really fails.
+4. **An explicit bridge to EAR.** `tools/ear_map.py` maps an EAR claims-set onto the same
+   decisions — including the AR4SI *ranges* (2–31 affirming, 32–95 warning, 96–126
+   contraindicated) and the EAR `incomplete` tier (127) — so an EAR implementer can test
+   their output against this surface without adopting it.
 
-- No implementation of a Verifier, no cryptographic signatures, no TPM experiment: baseline 2 does that and this bundle does not.
-- No new status vocabulary: EAR's is used as the reference mapping rather than replaced.
-- No human outsider: a fixture bundle cannot manufacture one.
+## What this bundle does not claim
+
+- It does not replace EAR and proposes no new result format. If your deployment emits EAR,
+  keep emitting EAR; run `ear_map.py` to see what this surface would do with it.
+- It does not implement a Verifier, sign anything, or include a TPM experiment. Evidence
+  tier and its limits are in `TIERS.md`.
+- No human outsider has re-run this bundle yet. Machine-independent runs are logged as such,
+  never as third-party verification.

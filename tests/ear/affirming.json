@@ -1,0 +1,10 @@
+{
+ "eat_profile": "tag:ietf.org,2026:rats/ear#05",
+ "ear_status": "affirming",
+ "ear_trustworthiness_vector": {
+  "instance-identity": 2,
+  "executables": 2,
+  "hardware": 2
+ },
+ "iat": 1796000000
+}
