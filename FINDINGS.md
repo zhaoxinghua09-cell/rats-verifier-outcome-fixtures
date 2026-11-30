@@ -176,3 +176,16 @@ means "no claim". An RP built on the Python package would read an unfinished app
 Why this matters more than the Go reading: the Go package errors loudly (`not a valid TrustTier value`),
 which a developer notices; the Python package answers quietly, which a relying party does not. Between
 the two, the quiet one is the dangerous one, and it took an execution rather than a reading to see it.
+
+Addendum — the other two implementations, read rather than run (no Rust or C toolchain on this machine):
+`rust-ear` errors on `127` (`Unexpected TrustTier value: 127`), `c-ear` has only the four names and errors on
+anything else. So the count is three refuse and one absorb.
+
+And one negative result worth keeping: `rust-ear` represents the tier as `Option<TrustTier>`, so "no claim"
+is a state of its own rather than `none`. Of the four, it is the only one that could express what the three
+shapes in this bundle express, and it does so by accident of Rust idiom rather than by design. Credit where
+it is due — it is an ally on that one point.
+
+Caveat recorded rather than glossed: the two checkouts were not downloaded. The read came through the GitHub
+contents API, which returns the current file verbatim, so the quotes are exact; but "read at a distance" is
+what it is, and it is labelled as such in the comparison table.

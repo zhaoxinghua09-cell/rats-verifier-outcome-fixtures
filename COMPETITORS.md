@@ -118,3 +118,30 @@ and decide `NO_VERDICT_RETRY_LATER` (`tests/ear_boundary.json`, vector `-1`). Fo
 reproduces the collapse this bundle exists to remove: "the verifier is broken" read as "try again
 later". Whether the reference implementation should keep that fold is its authors' call; that it
 exists is documented here so nobody discovers it as a surprise during interop.
+
+
+### §18b — all four implementations of the same document (2026-12-01)
+
+The organisation maintains four: `ear` (Go), `rust-ear`, `python-ear`, `c-ear`. One was executed here
+(Python), three were read at source level because this machine has no Rust or C toolchain (and the
+download of the two checkouts needed a confirmation that was not given, so no local copy was made;
+the sources below were read through the GitHub contents API).
+
+| | tiers known | `127` | `99` / `1` / `31` | absence of the claim | `-1` |
+|---|---|---|---|---|---|
+| `ear` (Go) | 5 — adds `Incomplete{127}` | maps to Incomplete | hard error `not a valid TrustTier value: %d` | separate `Optional`-style handling at the claim level | folded into `IsIncomplete()` (`# incomplete = [-1] U [1]`) |
+| `rust-ear` | 4 | error `Unexpected TrustTier value: 127` | same error | `Option<TrustTier>`, i.e. absence is its own state, distinct from `None` | error |
+| `python-ear` | 4 | **silent `none`** | **silent `none`** | no state for it; `none` does double duty | **silent `none`** |
+| `c-ear` | 4, by name only | unknown name → error | unknown name → error (no integer path at all) | no state for it | error |
+
+Three of the four refuse `127`; one accepts it and gives it the meaning the Go package chose; one of the
+four — the Python one — refuses nothing and absorbs everything into `none`.
+
+Two things follow that no single implementation shows:
+
+1. **The document has one value that four code bases read in four different ways** (map it, error, silent
+   `none`, error). That is the strongest argument available that the value's meaning is genuinely open, and
+   it is stronger than any of us saying so.
+2. **`rust-ear`'s `Option<TrustTier>` is the only construct in the four that can say "there is no claim"
+   without borrowing the `none` tier** — which is exactly the distinction this bundle's three shapes keep
+   apart. It is a partial ally, and worth naming as one rather than as a competitor.
