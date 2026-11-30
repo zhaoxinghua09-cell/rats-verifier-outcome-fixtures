@@ -224,6 +224,12 @@ audience is granted, and must say so when it cannot.** A 403 with `remaining: 0`
 the resource; it is a verdict on our own appetite.
 
 So: run the anonymous checks before the bulk API work, not after it, and read `X-RateLimit-Remaining`
-before reading the status code. Neither is written into the preset yet; it is written here because the
+before reading the status code. As of the same afternoon it is no longer only prose: `bench.http_verdict()` returns BLOCKED
+for a 403 whose `X-RateLimit-Remaining` is 0 (or which carries `Retry-After`), with the reason
+on the line, and the bench's `tools/test_http_ratelimit.py` pins six cases in both directions —
+including a negative control that expects 403 and must still pass. Written here rather than
+pushed into the bench repo, whose worktree carries unrelated uncommitted changes; sweeping them
+up to make my two files travel is the same habit this bundle criticises. The original note stays
+because the
 receipt has to carry the caveat, not just the green.
 
