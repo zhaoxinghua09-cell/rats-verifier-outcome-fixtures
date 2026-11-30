@@ -158,3 +158,34 @@ document's tiers, and this bundle has now compared all four.
 That is a claim with a date and a method attached, which is the only kind this repository makes: it will
 be false the day someone publishes a fifth implementation, and the way to check is one search, not a
 citation to us.
+
+### §21 — does anyone lint this CDDL? Two general tools, zero validators for the result surface (2026-12-01)
+
+The author found four type violations in our fixtures that eighteen checks had passed. The obvious
+question is whether the gap is ours alone. Counting what exists, rather than asking around:
+
+| search | result |
+|---|---|
+| repos matching `ar4si` | **2** — `veraison/ear`, `ietf-rats-wg/draft-ietf-rats-ar4si` |
+| repos matching `attestation result fixtures` | **1**, and it is a football-courier-race repo (stars 0) — **0 relevant** |
+| repos matching `rats conformance` | **0** |
+| repos matching `cddl lint` | **2** — general CDDL tooling (`Sakura-Industries-LLC/CBORK`, a "CDDL tooling for linting, compiling, rendering") |
+| GitHub code search `"result-submodule" language:Python` | **0** |
+
+Two conclusions, and the second one is the uncomfortable one.
+
+1. Nobody ships a validator for the *result* submodule of this document. The only Python on GitHub
+   containing `result-submodule` is what we wrote today. The gap is not ours; it is structural — the
+   profile is new, the fixtures are newer, and the checks were built around the shape, not the types.
+
+2. General CDDL tooling **already exists**, and a reader with `CBORK` could have linted this surface on
+   the first day. We did not; we hand-wrote `tools/cddl_lint.py` from Appendix B. So the honest
+   statement is not "no one could" — it is **"no one had, and the capability was sitting there"**. The
+   check we shipped is a first instance, not a new capability, and this paragraph is why the README
+   does not call it one.
+
+Also worth stating, because it is the same lesson twice: the *author* did by hand what a tool could do
+in a second, and he did it because he read the bytes. A general linter would have caught it in CI and
+never told us that a human had looked. The value of his letter is not the four findings; it is that
+someone outside the bundle read the bundle.
+
