@@ -28,12 +28,19 @@ This file supplies the third item. Layers, from earliest to latest:
 | `_rt11-unknown-error-code` | `MALFORMED` | **L3** | `error-code` outside the enumerated 1..21 |
 | `_rt12-unknown-label` | `MALFORMED` | **L2** | a label the shape does not define |
 | `_rt13-zero-digest-on-status3` | `MALFORMED` | **L3** | not-assessed status carrying a digest |
+| `_rt14-mixed-labels` | `MALFORMED` | **L1** | integer and text label spellings inside one map |
+| `_rt15-empty-map` | `MALFORMED` | **L1** | an empty map is neither shape — and not a no-verdict |
+| `_rt16-status-four` | `MALFORMED` | **L3** | status 4, outside the enumerated 1/2/3 |
+| `_rt17-affirming-with-codes` | `MALFORMED` | **L3** | affirming status carrying failure codes |
+| `_rt18-refuse-without-reason` | `MALFORMED` | **L3** | decided refusal with an empty reason array |
+| `_rt19-numeric-unattributable` | `MALFORMED` | **L1** | numeric label 1 alone: status or version, so neither |
+| `_rt20-no-shape-keys` | `MALFORMED` | **L1** | an error-shape field with no error-code |
 
 Two things this table makes visible that a verdict alone does not:
 
 1. **Only one object fails at L0.** Truncation is not the interesting attack — a hostile or broken
    producer produces *decodable, well-typed, self-consistent* objects with the wrong meaning. Of
-   the eight rejections here, **seven** happen at L1–L3 and one at L0 (`cases/REGISTRY.json`
+   the fifteen rejections here, **fourteen** happen at L1–L3 and one at L0 (`cases/REGISTRY.json`
    counts them, so the sentence cannot drift).
 2. **Layer order is a testable property.** If an implementation rejects `_rt04` at L2 (as a
    missing field) instead of L1 (as a mixed shape), it will still print "MALFORMED" — the decision

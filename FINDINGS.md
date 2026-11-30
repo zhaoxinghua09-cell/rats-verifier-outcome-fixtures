@@ -36,6 +36,29 @@ reference would have recorded `REFUSE_DECIDED` for bytes that are not the shape 
 requiring the fields to be what the shape says they are, in a fixed order so that `detail` strings
 stay stable.
 
+## Stage 3 — the rule matrix: seven rules had no object at all
+
+`tools/kill_rules.py` switches off one rule at a time and asks two questions: does any object's
+diagnosis change, and does any object become `ADMIT`?
+
+| round | rules exercised | what it meant |
+|---|---|---|
+| 1 | 6 / 13 | **seven rules were implemented but untested.** The suite described 13 objects; it defended six rules |
+| 2 | 12 / 13 | after adding six objects, one remained: `R4` (neither shape) was never reached, because an empty map is attributed *numerically* (it has no labels at all), not by `R4` — so a seventh object (`_rt20`, an error-shape field with no `error-code`) was needed |
+| 3 | **13 / 13** | every rule is exercised; **two** are load-bearing against admission |
+
+The second finding of this stage was in an object, not a rule: `_rt11-unknown-error-code.cbor`
+carried `version` as the **string** `"1"`, so it was rejected by the *type* rule and the
+error-code range rule it was written to test never fired. It had been passing for three versions
+for the wrong reason. Regenerated with an integer version; the matrix now shows it killing
+`R8`.
+
+Load-bearing rules (removing them admits an object that should not be admitted): `R6` required
+field absent (would admit `_rt10`), and `R10` affirming-with-codes (would admit `_rt17`). Both
+are precisely the rules whose absence a naive implementation would exhibit — the "affirming
+without the evidence digest" and "affirming despite failure codes" collapses this bundle exists
+to make visible.
+
 ## What stays a limit
 
 `tests/adversarial/_rt09-tampered.cbor` (381 bytes, same length as A1, one byte changed) is
@@ -48,8 +71,9 @@ that check is simply outside this bundle's scope.
 ## Reproduce
 
 ```bash
-python tools/differential.py          # 17 objects, expect "BOTH SURFACES AGREE"
+python tools/differential.py          # 24 objects, expect "BOTH SURFACES AGREE"
 python tools/fuzz_mutate.py 3000      # expect "NO MUTANT PRODUCED AN ADMISSION"
+python tools/kill_rules.py            # expect "EVERY RULE IS EXERCISED"
 ```
 
 Both run in CI. The mutation tally is written to `tests/fuzz_report.json` so the numbers in this

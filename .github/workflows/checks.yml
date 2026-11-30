@@ -41,3 +41,5 @@ jobs:
         run: python tools/differential.py
       - name: Mutation campaign - no mutant may be admitted
         run: python tools/fuzz_mutate.py 3000
+      - name: Every rule exercised by at least one object
+        run: python tools/kill_rules.py

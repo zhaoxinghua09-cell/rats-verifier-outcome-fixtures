@@ -1,0 +1,130 @@
+{
+ "objects": 23,
+ "rules": [
+  {
+   "rule": "R1-labels-mixed",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt14-mixed-labels.cbor"
+   ]
+  },
+  {
+   "rule": "R2-numeric-shape",
+   "changes": 2,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt15-empty-map.cbor",
+    "tests/adversarial/_rt19-numeric-unattributable.cbor"
+   ]
+  },
+  {
+   "rule": "R3-both-shapes",
+   "changes": 2,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt04-mixed.cbor",
+    "mixed status+error"
+   ]
+  },
+  {
+   "rule": "R4-neither-shape",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt20-no-shape-keys.cbor"
+   ]
+  },
+  {
+   "rule": "R5-unknown-fields",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt12-unknown-label.cbor"
+   ]
+  },
+  {
+   "rule": "R6-required-absent",
+   "changes": 1,
+   "admits": 1,
+   "admitted_objects": [
+    "tests/adversarial/_rt10-incomplete-result.cbor"
+   ],
+   "changed_objects": [
+    "tests/adversarial/_rt10-incomplete-result.cbor"
+   ]
+  },
+  {
+   "rule": "R7-field-type",
+   "changes": 2,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt05-status-string.cbor",
+    "string status"
+   ]
+  },
+  {
+   "rule": "R8-error-code-range",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt11-unknown-error-code.cbor"
+   ]
+  },
+  {
+   "rule": "R9-status-range",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt16-status-four.cbor"
+   ]
+  },
+  {
+   "rule": "R10-affirming-codes",
+   "changes": 1,
+   "admits": 1,
+   "admitted_objects": [
+    "tests/adversarial/_rt17-affirming-with-codes.cbor"
+   ],
+   "changed_objects": [
+    "tests/adversarial/_rt17-affirming-with-codes.cbor"
+   ]
+  },
+  {
+   "rule": "R11-refuse-needs-reason",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt18-refuse-without-reason.cbor"
+   ]
+  },
+  {
+   "rule": "R12-refuse-needs-auth",
+   "changes": 2,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt06-null-auth-decided.cbor",
+    "decided refusal, null authorization digest"
+   ]
+  },
+  {
+   "rule": "R13-notassessed-no-auth",
+   "changes": 1,
+   "admits": 0,
+   "admitted_objects": [],
+   "changed_objects": [
+    "tests/adversarial/_rt13-zero-digest-on-status3.cbor"
+   ]
+  }
+ ]
+}

@@ -68,61 +68,72 @@ def _typed(rule, v):
     return False
 
 
-def decide(obj):
+def decide(obj, disabled=()):
+    """disabled: rule ids to switch off, so that tools/kill_rules.py can show which rules are load-bearing."""
     if not isinstance(obj, dict):
         return "MALFORMED", "L0 not a map"
     keys = set(obj)
+    off = lambda name: name in disabled
     numeric = all(type(k) is int for k in keys)
     named = all(isinstance(k, str) for k in keys)
-    if not (numeric or named):
-        return "MALFORMED", "L0 label spellings mixed in one object"
+    if not (numeric or named) and not off("R1-labels-mixed"):
+        return "MALFORMED", "L1 label spellings mixed in one object"
     if numeric:
         if 5 in keys and isinstance(obj[5], bool):
             shape = "error"
         elif keys & RESULT_ONLY:
+            shape = "result"
+        elif off("R2-numeric-shape"):
             shape = "result"
         else:
             return "MALFORMED", "L1 numeric labels cannot be attributed to a shape"
         obj = {({"result": R_LABEL, "error": E_LABEL}[shape]).get(k, k): v for k, v in obj.items()}
         keys = set(obj)
     else:
-        if "status" in keys and "error-code" in keys:
+        if "status" in keys and "error-code" in keys and not off("R3-both-shapes"):
             return "MALFORMED", "L1 both shapes in one object"
         shape = "result" if "status" in keys else ("error" if "error-code" in keys else None)
-        if shape is None:
+        if shape is None and not off("R4-neither-shape"):
             return "MALFORMED", "L1 neither shape"
+        elif shape is None:
+            shape = "result"
 
     spec = RESULT_FIELDS if shape == "result" else ERROR_FIELDS
     unknown = sorted(str(k) for k in keys - set(spec))
-    if unknown:
+    if unknown and not off("R5-unknown-fields"):
         return "MALFORMED", "L2 fields outside the shape: " + ", ".join(unknown)
     for name, (rule, required) in spec.items():
-        if required and name not in keys:
+        if required and name not in keys and not off("R6-required-absent"):
             return "MALFORMED", f"L2 required field absent: {name}"
-        if name in keys and not _typed(rule, obj[name]):
+        if name in keys and not _typed(rule, obj[name]) and not off("R7-field-type"):
             return "MALFORMED", f"L2 wrong type: {name}"
 
     if shape == "error":
-        if not 1 <= obj["error-code"] <= 21:
+        code = obj.get("error-code")
+        if not isinstance(code, int):
+            return "MALFORMED", "L2 wrong type: error-code"
+        if not 1 <= code <= 21 and not off("R8-error-code-range"):
             return "MALFORMED", "L3 error-code outside 1..21"
-        return ("NO_VERDICT_RETRYABLE" if obj["retryable"] else "NO_VERDICT_FATAL"), \
-            f"L4 protocol error {obj['error-code']}"
+        return ("NO_VERDICT_RETRYABLE" if obj.get("retryable") is True else "NO_VERDICT_FATAL"), \
+            f"L4 protocol error {code}"
 
-    st, codes = obj["status"], obj["reason-codes"]
-    if st not in (1, 2, 3):
+    st, codes = obj.get("status"), obj.get("reason-codes")
+    if st not in (1, 2, 3) and not off("R9-status-range"):
         return "MALFORMED", "L3 status outside 1/2/3"
     bad = [
-        (st == 1 and codes != [], "L3 affirming carries failure codes"),
-        (st == 2 and codes == [], "L3 non-affirming carries no reason"),
-        (st == 2 and obj.get("authorization-digest") is None, "L3 non-affirming with no authorization digest"),
-        (st == 3 and obj.get("authorization-digest") is not None, "L3 not-assessed carrying an authorization digest"),
+        (st == 1 and codes != [] and not off("R10-affirming-codes"), "L3 affirming carries failure codes"),
+        (st == 2 and codes == [] and not off("R11-refuse-needs-reason"), "L3 non-affirming carries no reason"),
+        (st == 2 and obj.get("authorization-digest") is None and not off("R12-refuse-needs-auth"),
+         "L3 non-affirming with no authorization digest"),
+        (st == 3 and obj.get("authorization-digest") is not None and not off("R13-notassessed-no-auth"),
+         "L3 not-assessed carrying an authorization digest"),
     ]
     for hit, why in bad:
         if hit:
             return "MALFORMED", why
     return {1: ("ADMIT", "L4 affirming"),
             2: ("REFUSE_DECIDED", "L4 decided refusal"),
-            3: ("NO_VERDICT_RETRY_LATER", "L4 not assessed")}[st]
+            3: ("NO_VERDICT_RETRY_LATER", "L4 not assessed")}.get(st, ("MALFORMED", "L3 unreadable status"))
 
 
 if __name__ == "__main__":
@@ -131,5 +142,7 @@ if __name__ == "__main__":
     o = cbor2.loads(raw) if sys.argv[1].endswith(".cbor") else json.loads(raw.decode())
     d, why = decide(o)
     print(json.dumps({"file": sys.argv[1], "decision": d, "detail": why, "impl": "spec"}, ensure_ascii=False))
+
+
 
 

@@ -13,17 +13,33 @@ pip install cbor2
 python tools/run_checks.py          # sanity: the reference surface passes its own set
 ```
 
-Then, with **your own** parser, produce a decision for each of the seven fixed cases:
+Then, with **your own** parser, produce a decision for every object below:
 
-| file | expected |
+The fixed set is **every object in `cases/REGISTRY.json` (20 cases)**; the registry is the
+source of truth and this table is a copy of it:
+
+| object | expected decision |
 |---|---|
 | `cases/case-A1.cbor` | `REFUSE_DECIDED` |
 | `cases/case-A2.cbor` | `NO_VERDICT_RETRY_LATER` |
 | `cases/case-B1.cbor` | `NO_VERDICT_FATAL` |
+| `tests/adversarial/_rt04-mixed.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt05-status-string.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt06-null-auth-decided.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt07-text-approved.cbor` | `NO_VERDICT_FATAL` |
+| `tests/adversarial/_rt08-truncated.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt09-tampered.cbor` | `REFUSE_DECIDED` |
 | `tests/adversarial/_rt10-incomplete-result.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt11-unknown-error-code.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt12-unknown-label.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt13-zero-digest-on-status3.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt14-mixed-labels.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt15-empty-map.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt16-status-four.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt17-affirming-with-codes.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt18-refuse-without-reason.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt19-numeric-unattributable.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt20-no-shape-keys.cbor` | `MALFORMED` |
 
 Decision vocabulary (six values, defined in `README.md`): `ADMIT`, `REFUSE_DECIDED`,
 `NO_VERDICT_RETRY_LATER`, `NO_VERDICT_RETRYABLE`, `NO_VERDICT_FATAL`, `MALFORMED`.
@@ -50,7 +66,7 @@ field — the point is that *you* state the mapping, not that you adopt our spel
 python tools/verify_submission.py your-submission.json
 ```
 
-- `SUBMISSION ACCEPTED` — your decisions agree with ours on all seven. It says your implementation
+- `SUBMISSION ACCEPTED` — your decisions agree with ours on all 20. It says your implementation
   agrees; it does not certify your implementation.
 - `SUBMISSION REJECTED` — mismatches are printed one by one, with both values. This is usually
   more useful than acceptance: a mismatch localises the disagreement to one object.
@@ -64,3 +80,4 @@ python tools/verify_submission.py your-submission.json
 - **No third-party submission exists yet.** Until one arrives, no text in this repository may
   describe the bundle as externally verified. That sentence is the gate this file is meant to
   unlock.
+

@@ -46,8 +46,10 @@ byte fixtures for the Verifier→RP outcome seam, which is the narrow strip this
 1. **Shape-level disjointness, as a rule.** Two wire shapes and only two: a signed result with
    status 1/2/3, or a §14.1 protocol error that asserts no appraisal. Anything else is malformed,
    not "a weaker result".
-2. **The bytes.** Three CBOR fixtures (381 / 347 / 37 bytes) plus nine adversarial objects,
-   each with the decision it must produce.
+2. **The bytes.** Three CBOR fixtures (381 / 347 / 37 bytes) plus seventeen adversarial objects,
+   each with the decision it must produce — and a **rule matrix** showing that each of the 13
+   implemented rules is exercised by at least one object, with the two whose removal would admit
+   something named explicitly.
 3. **A runnable surface.** `tools/rp_decide.py` returns six decisions; the deliberately broken
    control returns ADMIT for all nine, which is how we know the negative control really fails.
 4. **An explicit bridge to EAR.** `tools/ear_map.py` maps an EAR claims-set onto the same

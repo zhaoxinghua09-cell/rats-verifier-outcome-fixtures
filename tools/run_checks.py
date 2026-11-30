@@ -75,6 +75,13 @@ adv_files = [
     ("_rt11-unknown-error-code.cbor", "MALFORMED"),       # error-code outside 1..21
     ("_rt12-unknown-label.cbor", "MALFORMED"),            # extra label smuggled in
     ("_rt13-zero-digest-on-status3.cbor", "MALFORMED"),   # status 3 carrying a digest
+    ("_rt14-mixed-labels.cbor", "MALFORMED"),             # int and text labels in one map
+    ("_rt15-empty-map.cbor", "MALFORMED"),                # neither shape
+    ("_rt16-status-four.cbor", "MALFORMED"),              # status outside 1/2/3
+    ("_rt17-affirming-with-codes.cbor", "MALFORMED"),     # affirming with failure codes
+    ("_rt18-refuse-without-reason.cbor", "MALFORMED"),    # decided refusal, no reason
+    ("_rt19-numeric-unattributable.cbor", "MALFORMED"),   # numeric label alone
+    ("_rt20-no-shape-keys.cbor", "MALFORMED"),            # error field but no error-code
 ]
 af = 0
 for name, want in adv_files:
@@ -167,12 +174,23 @@ for e in reg['objects']:
         drift.append(f"missing {e['path']}"); continue
     if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:
         drift.append(f"changed {e['path']}")
-if len(reg['objects']) != 13:
+if len(reg["objects"]) != 20:
     drift.append(f"registry lists {len(reg['objects'])} objects, expected 13")
 if drift:
     fails.extend(drift)
 print(f"registry OK ({len(reg['objects'])} objects, {reg['counts']['malformed']} malformed, "
       f"{reg['counts']['admit']} admit)")
+
+# 11. every implemented rule must be exercised by at least one object
+import kill_rules
+with _cl.redirect_stdout(_buf):
+    krc = kill_rules.main()
+km = json.load(open(os.path.join(ROOT, 'tests', 'kill_matrix.json'), encoding='utf-8'))
+if krc != 0:
+    fails.append("some rule is not exercised by any object (see tests/kill_matrix.json)")
+load_bearing = sum(1 for r in km['rules'] if r['admits'])
+print(f"rule matrix OK ({len(km['rules'])} rules all exercised, "
+      f"{load_bearing} of them load-bearing against admission)")
 
 if fails:
     print("\nFAIL:")
@@ -180,3 +198,4 @@ if fails:
         print(" -", f)
     sys.exit(1)
 print("\nALL CHECKS PASS")
+

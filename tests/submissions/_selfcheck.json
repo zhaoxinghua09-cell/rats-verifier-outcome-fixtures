@@ -4,12 +4,85 @@
  "operator": "maintainer",
  "method": "python tools/rp_decide.py <file> for each case",
  "results": [
-  {"file": "cases/case-A1.cbor", "decision": "REFUSE_DECIDED"},
-  {"file": "cases/case-A2.cbor", "decision": "NO_VERDICT_RETRY_LATER"},
-  {"file": "cases/case-B1.cbor", "decision": "NO_VERDICT_FATAL"},
-  {"file": "tests/adversarial/_rt10-incomplete-result.cbor", "decision": "MALFORMED"},
-  {"file": "tests/adversarial/_rt11-unknown-error-code.cbor", "decision": "MALFORMED"},
-  {"file": "tests/adversarial/_rt12-unknown-label.cbor", "decision": "MALFORMED"},
-  {"file": "tests/adversarial/_rt13-zero-digest-on-status3.cbor", "decision": "MALFORMED"}
+  {
+   "file": "cases/case-A1.cbor",
+   "decision": "REFUSE_DECIDED"
+  },
+  {
+   "file": "cases/case-A2.cbor",
+   "decision": "NO_VERDICT_RETRY_LATER"
+  },
+  {
+   "file": "cases/case-B1.cbor",
+   "decision": "NO_VERDICT_FATAL"
+  },
+  {
+   "file": "tests/adversarial/_rt04-mixed.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt05-status-string.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt06-null-auth-decided.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt07-text-approved.cbor",
+   "decision": "NO_VERDICT_FATAL"
+  },
+  {
+   "file": "tests/adversarial/_rt08-truncated.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt09-tampered.cbor",
+   "decision": "REFUSE_DECIDED"
+  },
+  {
+   "file": "tests/adversarial/_rt10-incomplete-result.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt11-unknown-error-code.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt12-unknown-label.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt13-zero-digest-on-status3.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt14-mixed-labels.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt15-empty-map.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt16-status-four.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt17-affirming-with-codes.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt18-refuse-without-reason.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt19-numeric-unattributable.cbor",
+   "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt20-no-shape-keys.cbor",
+   "decision": "MALFORMED"
+  }
  ]
 }

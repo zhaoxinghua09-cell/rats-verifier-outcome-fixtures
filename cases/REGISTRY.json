@@ -99,11 +99,11 @@
   },
   {
    "path": "tests/adversarial/_rt11-unknown-error-code.cbor",
-   "bytes": 24,
-   "sha256": "86373726f86177fcbe17523b22f114748fa39feafae6e91471fdc14c32f65d10",
+   "bytes": 23,
+   "sha256": "8bc1e2e0484362b090ba7b5b479fa97e0c62b1942f63a10b01331f599a4255af",
    "decision": "MALFORMED",
    "layer": "L3",
-   "note": "error-code outside the enumerated 1..21"
+   "note": "error-code outside the enumerated 1..21 (version is a valid integer, so the code-range rule is the one that fires)"
   },
   {
    "path": "tests/adversarial/_rt12-unknown-label.cbor",
@@ -120,14 +120,70 @@
    "decision": "MALFORMED",
    "layer": "L3",
    "note": "not-assessed status carrying a digest"
+  },
+  {
+   "path": "tests/adversarial/_rt14-mixed-labels.cbor",
+   "bytes": 26,
+   "sha256": "50a7caa17ece25e975dc17ecdb2f4809770da28344892dd02fb4f4bbacaf6d57",
+   "decision": "MALFORMED",
+   "layer": "L1",
+   "note": "integer and text label spellings inside one map: the shape cannot be attributed"
+  },
+  {
+   "path": "tests/adversarial/_rt15-empty-map.cbor",
+   "bytes": 1,
+   "sha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0",
+   "decision": "MALFORMED",
+   "layer": "L1",
+   "note": "an empty map is neither shape — and it is not a no-verdict either"
+  },
+  {
+   "path": "tests/adversarial/_rt16-status-four.cbor",
+   "bytes": 381,
+   "sha256": "301c061491e95c56ae616e8baab465ec92e23a61dc5b23eabf7b8ac133f71145",
+   "decision": "MALFORMED",
+   "layer": "L3",
+   "note": "status 4: outside the enumerated 1/2/3"
+  },
+  {
+   "path": "tests/adversarial/_rt17-affirming-with-codes.cbor",
+   "bytes": 380,
+   "sha256": "d673d836c4675dccfebc76839bac91cb955d191fdcb02cffe98a99433d609f26",
+   "decision": "MALFORMED",
+   "layer": "L3",
+   "note": "affirming status that carries failure codes"
+  },
+  {
+   "path": "tests/adversarial/_rt18-refuse-without-reason.cbor",
+   "bytes": 379,
+   "sha256": "834308329d1a5e6d10f5cc3ec1f5894f3d8ef29ab3b99d7dc1594266c5719c59",
+   "decision": "MALFORMED",
+   "layer": "L3",
+   "note": "decided refusal with an empty reason-code array"
+  },
+  {
+   "path": "tests/adversarial/_rt19-numeric-unattributable.cbor",
+   "bytes": 3,
+   "sha256": "c05585b695c0cf13d97459cc96a147584d9e25348328d86469cd31f861275843",
+   "decision": "MALFORMED",
+   "layer": "L1",
+   "note": "numeric label 1 alone: could be a status or a version, so it is not read as either"
+  },
+  {
+   "path": "tests/adversarial/_rt20-no-shape-keys.cbor",
+   "bytes": 12,
+   "sha256": "2203d35e61b4312b3299d6571f32aa1ebebd3bcb1b25de55a0c0acdfb79eba99",
+   "decision": "MALFORMED",
+   "layer": "L1",
+   "note": "carries an error-shape field but no error-code: neither shape, and not a no-verdict"
   }
  ],
  "counts": {
-  "total": 13,
+  "total": 20,
   "admit": 0,
   "no_verdict": 3,
-  "malformed": 8,
+  "malformed": 15,
   "rejected_at_L0": 1,
-  "rejected_L1_to_L3": 7
+  "rejected_L1_to_L3": 14
  }
 }

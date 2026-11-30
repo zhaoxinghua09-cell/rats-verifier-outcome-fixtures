@@ -22,9 +22,16 @@ WHY = {
     'tests/adversarial/_rt08-truncated.cbor': ('MALFORMED', 'L0', '40 bytes of a 381-byte object'),
     'tests/adversarial/_rt09-tampered.cbor': ('REFUSE_DECIDED', None, 'one byte changed inside a placeholder signature: not detectable without cryptography (see FINDINGS.md)'),
     'tests/adversarial/_rt10-incomplete-result.cbor': ('MALFORMED', 'L2', 'affirming status without evidence-digest'),
-    'tests/adversarial/_rt11-unknown-error-code.cbor': ('MALFORMED', 'L3', 'error-code outside the enumerated 1..21'),
+    'tests/adversarial/_rt11-unknown-error-code.cbor': ('MALFORMED', 'L3', 'error-code outside the enumerated 1..21 (version is a valid integer, so the code-range rule is the one that fires)'),
     'tests/adversarial/_rt12-unknown-label.cbor': ('MALFORMED', 'L2', 'a label the shape does not define'),
     'tests/adversarial/_rt13-zero-digest-on-status3.cbor': ('MALFORMED', 'L3', 'not-assessed status carrying a digest'),
+    'tests/adversarial/_rt14-mixed-labels.cbor': ('MALFORMED', 'L1', 'integer and text label spellings inside one map: the shape cannot be attributed'),
+    'tests/adversarial/_rt15-empty-map.cbor': ('MALFORMED', 'L1', 'an empty map is neither shape — and it is not a no-verdict either'),
+    'tests/adversarial/_rt16-status-four.cbor': ('MALFORMED', 'L3', 'status 4: outside the enumerated 1/2/3'),
+    'tests/adversarial/_rt17-affirming-with-codes.cbor': ('MALFORMED', 'L3', 'affirming status that carries failure codes'),
+    'tests/adversarial/_rt18-refuse-without-reason.cbor': ('MALFORMED', 'L3', 'decided refusal with an empty reason-code array'),
+    'tests/adversarial/_rt19-numeric-unattributable.cbor': ('MALFORMED', 'L1', 'numeric label 1 alone: could be a status or a version, so it is not read as either'),
+    'tests/adversarial/_rt20-no-shape-keys.cbor': ('MALFORMED', 'L1', 'carries an error-shape field but no error-code: neither shape, and not a no-verdict'),
 }
 
 

@@ -15,16 +15,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 # The expectation set: every shipped case that has a fixed correct answer.
 def expected():
-    exp = json.load(open(os.path.join(ROOT, 'tests', 'expected.json'), encoding='utf-8'))
-    out = {}
-    for c in exp['fixtures']:
-        out['cases/' + c['file']] = c['expected']
-    for name, want in [('_rt10-incomplete-result.cbor', 'MALFORMED'),
-                       ('_rt11-unknown-error-code.cbor', 'MALFORMED'),
-                       ('_rt12-unknown-label.cbor', 'MALFORMED'),
-                       ('_rt13-zero-digest-on-status3.cbor', 'MALFORMED')]:
-        out['tests/adversarial/' + name] = want
-    return out
+    """Every object in the registry has a fixed correct answer; the submission lists them all."""
+    reg = json.load(open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), encoding='utf-8'))
+    return {e['path']: e['decision'] for e in reg['objects']}
 
 
 def main(path):
