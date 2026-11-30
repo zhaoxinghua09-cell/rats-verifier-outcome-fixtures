@@ -130,3 +130,10 @@ rule it was written for (`FINDINGS.md`, stage 3).
 
 Text: CC BY 4.0. Code (`tools/`): BSD-3-Clause. See `LICENSE`.
 
+
+## Where this is being argued
+
+The `127` reading and whether an interop comparison is wanted at all are now put to the implementation
+whose parser hits this first: https://github.com/veraison/ear/issues/73 (refs #71, #72). If the answer
+there is that `127` should be read as a contraindication, the change here is one line; the point of
+asking in public is that the answer is recorded next to the code that has to live with it.
