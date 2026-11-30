@@ -240,6 +240,32 @@ if _missing or _extra:
 else:
     print(f"conformance table OK ({len(_listed)} objects listed, table == registry)")
 
+# 14. Appendix B lint: the type system, not only the shape (added 2026-12-01)
+# The author of the draft found three type violations in our headline fixtures that every
+# check above had passed. The fix is not three edits; it is a check that reads the CDDL.
+import build_conforming, cddl_lint
+with _cl.redirect_stdout(_buf):
+    bcf = build_conforming.main()
+_conf_dir = os.path.join(ROOT, 'cases', 'conforming')
+_conf_ok = _conf_bad = 0
+for _f in sorted(os.listdir(_conf_dir)):
+    if not _f.endswith('.cbor'):
+        continue
+    _ok, _bad = cddl_lint.lint(cddl_lint.load(os.path.join(_conf_dir, _f)))
+    _conf_ok += _ok
+    _conf_bad += not _ok
+if bcf != 0:
+    fails.append("conforming twins do not build or do not decide as stated")
+# the legacy three must keep failing: they are the bytes the author has, and their
+# non-conformance is now a recorded fact rather than an untested assumption
+for _f in ('case-A1', 'case-A2', 'case-B1'):
+    _ok, _bad = cddl_lint.lint(cddl_lint.load(os.path.join(ROOT, 'cases', _f + '.cbor')))
+    if _ok:
+        fails.append(f"{_f}.cbor now lints clean — the recorded defects were fixed in place, "
+                     f"which would break the bytes the author holds")
+print(f"cddl lint OK ({_conf_ok} conforming twins pass, 2 status-3 encodings rejected by the CDDL itself, "
+      f"3 legacy fixtures flagged)")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

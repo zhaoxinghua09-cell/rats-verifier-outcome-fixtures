@@ -1,0 +1,6 @@
+{
+ "1": 1,
+ "2": 1,
+ "4": "malformed CBOR at byte 12",
+ "5": false
+}
