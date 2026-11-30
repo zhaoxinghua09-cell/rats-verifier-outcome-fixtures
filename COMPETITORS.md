@@ -189,3 +189,41 @@ in a second, and he did it because he read the bytes. A general linter would hav
 never told us that a human had looked. The value of his letter is not the four findings; it is that
 someone outside the bundle read the bundle.
 
+
+
+## 22. Adjacent prior art found by reading the SCITT list, 2026-12-01
+
+draft-laurie-scitt-tmif-profile-00 arrived on the SCITT list this morning (Laurent Lemonnier,
+06:59 +0800; list traffic, not addressed to us — recorded, not answered). It matters because it
+publishes, as a *registration schema*, the idea this bundle has been arguing as a test: that a claim
+vouched for by one party is only self-asserted, and that corroboration must come from an
+independent party with a mechanically comparable result.
+
+Links: https://datatracker.ietf.org/doc/draft-laurie-scitt-tmif-profile/ ·
+https://www.ietf.org/archive/id/draft-laurie-scitt-tmif-profile-00.txt
+
+What it already says, in its own words — §3.3: downstream consumers "can require k independent
+scitt-independent-rebuild Transparent Statements with match-confirmed == true before promoting a
+component's claim from *self-asserted* to *mechanically verified*", and match-confirmed == false
+is "structured, logged cryptographic evidence" of a discrepancy. §6 is an informative bridge into
+RATS, mapping SCITT properties into a five-dimension transparency-vector-map inside a CoRIM
+conditional endorsement.
+
+Difference in kind, stated plainly so no one has to be defensive about it:
+
+| | that draft | this bundle |
+|---|---|---|
+| unit | a signed statement registered on an append-only log | a byte-level fixture set for one result submodule |
+| corroboration | k independent rebuild/replay statements, log-anchored | a second implementation written from the prose, sharing no code |
+| result | match-confirmed true/false | six RP decisions over CBOR, plus a lint against the published CDDL |
+| what it does not do | ship runnable fixtures or a decision surface for a verifier outcome | anchor anything to a transparency log |
+
+So: the *principle* of independent corroboration is now published, in a bigger working group, with a
+schema. Our contribution is the smallest instance of it — fixtures small enough that a stranger can
+re-run them in a minute — and the claim in §21 stays as it is: not first, and not a new capability.
+Anyone who reads only §21 and concludes we invented "corroborate independently" should read this
+section next.
+
+One open thread worth noting for the ledger, not for action: their §6 consumes RATS endorsements;
+nothing in it consumes a verifier *outcome*, which is precisely the surface this bundle lives on.
+That is a gap, not a claim of priority.
