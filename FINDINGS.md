@@ -203,3 +203,8 @@ heartbeat. Saying "all competitor links return 200" when one of them was never f
 species of error this repository is built to avoid — a claim that outruns its evidence.
 
 So the preset now asks the API, and the distinction is written down instead of hidden behind a retry count.
+
+Closing note on coverage (2026-12-01): the comparison above is not "a sample of implementations". A
+repository search for `ar4si` returns two results, one of which is the draft's own home; a search for the
+distinguishing phrase returns none. Four ports, all four examined, one executed. If a fifth appears, the
+sentence in §20 becomes false and the search that shows it takes ten seconds.

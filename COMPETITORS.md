@@ -145,3 +145,16 @@ Two things follow that no single implementation shows:
 2. **`rust-ear`'s `Option<TrustTier>` is the only construct in the four that can say "there is no claim"
    without borrowing the `none` tier** — which is exactly the distinction this bundle's three shapes keep
    apart. It is a partial ally, and worth naming as one rather than as a competitor.
+
+
+### §20 — how many implementations exist at all (2026-12-01)
+
+A survey is only "complete" if it can say what it looked at. So: a GitHub repository search for `ar4si`
+returns **two** repositories — `veraison/ear` and the working group's own draft repository
+`ietf-rats-wg/draft-ietf-rats-ar4si`. A search for `"attestation results" trust tier incomplete` returns
+**zero**. The four `veraison` language ports are the whole population of public code that reads this
+document's tiers, and this bundle has now compared all four.
+
+That is a claim with a date and a method attached, which is the only kind this repository makes: it will
+be false the day someone publishes a fifth implementation, and the way to check is one search, not a
+citation to us.
