@@ -208,3 +208,22 @@ Closing note on coverage (2026-12-01): the comparison above is not "a sample of 
 repository search for `ar4si` returns two results, one of which is the draft's own home; a search for the
 distinguishing phrase returns none. Four ports, all four examined, one executed. If a fifth appears, the
 sentence in §20 becomes false and the search that shows it takes ten seconds.
+
+### Addendum, same day: the anonymous checks ran out of their own budget
+
+The two "is this visible to a stranger" checks hit `403` an hour later, with
+`X-RateLimit-Remaining: 0` and `X-RateLimit-Limit: 60`. The same three URLs answered `200` with a
+token in the same minute, so nothing was gone: the check had spent the budget of the very audience it
+was asking about — sixty anonymous calls an hour, and this bundle had been doing outsider re-runs all
+morning.
+
+This is the link-check lesson in its second costume. The first costume was `github.com` HTML being
+unreachable while `api.github.com` was fine, and the conclusion was "a check may only assert what
+automation is allowed to ask". The second is subtler: **a check may only assert within the budget its
+audience is granted, and must say so when it cannot.** A 403 with `remaining: 0` is not a verdict on
+the resource; it is a verdict on our own appetite.
+
+So: run the anonymous checks before the bulk API work, not after it, and read `X-RateLimit-Remaining`
+before reading the status code. Neither is written into the preset yet; it is written here because the
+receipt has to carry the caveat, not just the green.
+
