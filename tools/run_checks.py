@@ -219,6 +219,27 @@ if bpc != 0:
     fails.append("paired tests do not build (see tests/paired.json)")
 print(f"paired tests OK ({len(paired['pairs'])} pairs, CBOR == JSON view == stated decision)")
 
+# 13. the outsider-facing table must list exactly what the registry lists (2026-12-01)
+# Found by reading: CONFORMANCE.md listed 20 of the 21 objects, and the one it dropped was
+# _rt21-digest-short — the case encoding the §9.3 32-octet finding. An outsider following the
+# documented list would never decide it, and verify_submission.py would then reject the submission
+# for a mismatch the outsider had no way to see. A hand-maintained copy of a machine-readable list
+# is a copy that drifts; this makes the drift fail the build instead of a volunteer's afternoon.
+import re as _re
+_md = open(os.path.join(ROOT, 'CONFORMANCE.md'), encoding='utf-8').read()
+_listed = set(_re.findall(r"`([^`]+\.cbor)`", _md))
+_reg_paths = {o['path'] for o in reg['objects']}
+_missing = sorted(_reg_paths - _listed)
+_extra = sorted(_listed - _reg_paths)
+if _missing:
+    fails.append(f"CONFORMANCE.md does not list: {', '.join(_missing)}")
+if _extra:
+    fails.append(f"CONFORMANCE.md lists objects absent from the registry: {', '.join(_extra)}")
+if _missing or _extra:
+    print(f"conformance table DRIFT (listed {len(_listed)}, registry {len(_reg_paths)})")
+else:
+    print(f"conformance table OK ({len(_listed)} objects listed, table == registry)")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

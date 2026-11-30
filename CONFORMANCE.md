@@ -15,7 +15,7 @@ python tools/run_checks.py          # sanity: the reference surface passes its o
 
 Then, with **your own** parser, produce a decision for every object below:
 
-The fixed set is **every object in `cases/REGISTRY.json` (20 cases)**; the registry is the
+The fixed set is **every object in `cases/REGISTRY.json` (21 cases)**; the registry is the
 source of truth and this table is a copy of it:
 
 | object | expected decision |
@@ -40,6 +40,7 @@ source of truth and this table is a copy of it:
 | `tests/adversarial/_rt18-refuse-without-reason.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt19-numeric-unattributable.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt20-no-shape-keys.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt21-digest-short.cbor` | `MALFORMED` |
 
 Decision vocabulary (six values, defined in `README.md`): `ADMIT`, `REFUSE_DECIDED`,
 `NO_VERDICT_RETRY_LATER`, `NO_VERDICT_RETRYABLE`, `NO_VERDICT_FATAL`, `MALFORMED`.
