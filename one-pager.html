@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Verifier behaviour when appraisal does not affirm — one page</title>
+<style>
+@page { size: A4; margin: 16mm 15mm; }
+body { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; color: #1a1a1a; font-size: 10.2pt; line-height: 1.5; max-width: 780px; margin: 0 auto; padding: 22px; }
+h1 { font-size: 17pt; margin: 0 0 2px; letter-spacing: -.2px; }
+.sub { color: #666; font-size: 9pt; margin-bottom: 14px; }
+.k { background: #fff6d5; padding: 9px 11px; border-left: 3px solid #e0a800; margin: 12px 0; }
+.box { border: 1px solid #ddd; border-radius: 6px; padding: 9px 12px; margin: 9px 0; }
+.tag { display: inline-block; font-size: 8.4pt; padding: 1px 6px; border-radius: 9px; background: #eef3ff; color: #24467f; margin-right: 5px; }
+.tag.r { background: #fdeceb; color: #9b2c22; }
+.tag.y { background: #fff4d6; color: #8a6100; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 8px 0; }
+th, td { border: 1px solid #e2e2e2; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #f5f6f8; font-weight: 600; }
+code { font-family: Consolas, "SF Mono", monospace; font-size: 8.8pt; background: #f4f4f5; padding: 1px 4px; border-radius: 3px; }
+.foot { margin-top: 12px; border-top: 1px solid #e5e5e5; padding-top: 8px; color: #555; font-size: 8.8pt; }
+</style></head><body>
+
+<h1>Verifier behaviour when appraisal does not affirm</h1>
+<div class="sub">Comment on <code>draft-elekula-rats-ai-model-admission-00</code> §9.3 and §14 · Xinghua Zhao (individual expert) · 30 November 2026 · one page</div>
+
+<div class="k"><b>The rule.</b> An RP must never have to infer a verdict from transport. Exactly two wire shapes are allowed, and they are disjoint:
+<br>① a <b>signed Attestation Result</b> whenever the Verifier reached a decision — including every non-affirming and not-assessed decision (§9.3);
+<br>② a <b>§14.1 protocol Error object</b> whenever it produced none — malformed, untrusted, unavailable, internal.
+<br>No third shape: never <code>HTTP 200</code> with an unsigned error, never a signed result carrying an error code, never silence.</div>
+
+<p><b>§14.3 already forbids part of this</b>, and it deserves quoting rather than paraphrasing: <i>“A server MUST NOT return HTTP 200 with an unsigned error in place of a required signed Attestation Result or Status Statement.”</i> What remains open is narrower than it first appeared: (a) that sentence does not exclude a <i>signed</i> result that also carries an error code; (b) the absence of any bytes is not addressed; (c) “required” is not defined, so one Verifier can return a signed result for one error and an unsigned body for the next. One sentence closes (a) and (b) without touching the protocol: <b>the result submodule and the §14.1 error object are mutually exclusive, and neither substitutes for the other's absence.</b></p>
+
+<div class="box"><span class="tag r">status 2</span><b>Decided, non-affirming.</b> Appraisal ran. The Verifier is accountable for what it signed, so the same submodule (§9.3, labels 1–11) is used in all three statuses; only <i>why</i> differs. <code>reason-codes</code> carries the failing §14 code(s); <code>appraisal-failed (15)</code> is the umbrella only when no more specific code applies.</div>
+
+<div class="box"><span class="tag y">status 3</span><b>Not assessed.</b> The Verifier could not complete appraisal — distinguished from a refusal, and from a transport failure. It still signs: “I did not finish” is an accountable statement, and the RP can say <i>retry later</i> without guessing whether anything was sent.</div>
+
+<div class="box"><span class="tag">no bytes</span><b>Nothing received.</b> Absence is neither a refusal nor a retryable no-verdict; it is a transport fact the RP must see as such. Mapping silence onto “failed” is the collapse this comment is about.</div>
+
+<h3 style="font-size:12pt;margin:14px 0 4px">Why this is a wire-format matter, not a wording preference</h3>
+<p>An RP that must distinguish “decided refusal”, “did not finish” and “nothing arrived” from the <i>presence or absence of a signed object</i> will, under load, collapse the middle case into one of the ends. Three implementations in the field already do: EAR collapses a lost appraisal into a failure; CMW does not distinguish an empty collection from a successful one; SCITT capsules record only what succeeded. The draft is the one place where the two shapes can be made provably disjoint.</p>
+
+<table>
+<tr><th style="width:26%">Item</th><th>Where it is</th><th style="width:24%">What an outsider can run</th></tr>
+<tr><td>This note</td><td><code>NOTE-verifier-behaviour.md</code></td><td>read</td></tr>
+<tr><td>Three CBOR fixtures</td><td><code>cases/case-A1.cbor</code> (status 2), <code>case-A2.cbor</code> (status 3), <code>case-B1.cbor</code> (protocol error)</td><td><code>cases/MANIFEST.sha256</code></td></tr>
+<tr><td>Paired tests (JSON fixture + CBOR map)</td><td><code>tests/</code> · <code>tools/rp_decide.py</code> (reference) · <code>tools/rp_decide_spec.py</code> (second implementation, shares no code)</td><td><code>python tools/differential.py</code> → both surfaces agree on 25 objects</td></tr>
+<tr><td>Conformance submission</td><td><code>CONFORMANCE.md</code> · <code>tools/verify_submission.py</code></td><td>submit one row per object; the harness rejects a wrong control</td></tr>
+<tr><td>Full check run</td><td><code>tools/run_checks.py</code>, 13 checks</td><td>any Python 3.10–3.12 with <code>cbor2</code>; also runs clean on Linux</td></tr>
+</table>
+
+<p><b>Repository</b> (public, MIT): <code>https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures</code>. The three fixtures' SHA-256 have not changed since the first version; the index that pins every object is <code>cases/REGISTRY.json</code>.</p>
+
+<p><b>Two things this bundle deliberately does not claim.</b> It is not a WG position. And it is not outsider-verified: an independent run has covered the <i>input</i> side only, so the ceiling is stated in <code>TIERS.md</code> rather than implied.</p>
+
+<div class="foot">Delivered 2026-11-30 to Kayode O. Elekula · second part (JSON fixture + CBOR map + paired tests, already in the repository) by 5 December · questions welcome.</div>
+</body></html>

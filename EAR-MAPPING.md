@@ -16,7 +16,7 @@ AR4SI enumerates whole ranges ([draft-ietf-rats-ar4si-10 §3.2](https://www.ietf
 | `2..31`, `-32..-2` | affirming (standard / non-standard reason) |
 | `32..95`, `-96..-33` | warning |
 | `96..126`, `-128..-97` | contraindicated |
-| `127` | incomplete — added by [draft-ietf-rats-ear-06](https://datatracker.ietf.org/doc/draft-ietf-rats-ear/06/) |
+| `127` | incomplete — added by [draft-ietf-rats-ear-07](https://datatracker.ietf.org/doc/draft-ietf-rats-ear/07/) |
 
 An implementation that compares only against `2 / 32 / 96 / 0` will mis-handle `33`,
 `99` and `127`. Our adversarial case `_rt13` and the EAR case `warning.json` (value `33`)
@@ -69,7 +69,7 @@ classified as *try again later*. It is now `NO_VERDICT_FATAL`.
 
 ## Two byte values are overloaded between the two documents
 
-| value | draft-ietf-rats-ar4si-10 | draft-ietf-rats-ear-06 | this bundle |
+| value | draft-ietf-rats-ar4si-10 | draft-ietf-rats-ear-07 | this bundle |
 |---|---|---|---|
 | 127 | inside the contraindicated range (96–127) | the `incomplete` label, `JC<"incomplete", 127>` in §3.2 | incomplete → `NO_VERDICT_RETRY_LATER` |
 | 1 | "unknown elements", a *none*-tier value | in §3.2 the tier table puts `incomplete` at 127; the `ear_components_bound` CDDL comment says "the affirming (2), contraindicated (96) and **incomplete (1)** tiers" and codes 1 as `could-not-determine` | not inferred → `NO_VERDICT_RETRY_LATER` |
@@ -77,8 +77,20 @@ classified as *try again later*. It is now `NO_VERDICT_FATAL`.
 Neither choice is free: an RP that follows AR4SI reads 127 as the worst contraindication, an EAR
 reader reads it as "no appraisal completed". We take the EAR reading *because the claims-set is an
 EAR*, and we say so instead of leaving it to whoever reads the code. The value 1 discrepancy above
-is inside EAR-06 itself (tier table vs the components-bound comment) and is recorded here as an
+is inside EAR-07 itself (tier table vs the components-bound comment) and is recorded here as an
 observation for the WG, not as something we resolved.
 
 For byte 1 the practical consequence is the one already stated in `ear_map.py`: an unrecognised
 or unknown value is never promoted into affirmation, whatever tier name a local table would give it.
+
+## Revision drift, stated rather than hidden
+
+This bundle cited `draft-ietf-rats-ear-06` until 2026-11-30, when a datatracker query for RATS documents
+updated since 1 October showed `-07` published on 2026-11-27. The values this bundle depends on were
+re-read in `-07` before the citation was moved: `ar4si.trustworthiness-tier-incomplete-label =
+ar4si.JC<"incomplete", 127>` (unchanged), "A Relying Party MUST NOT base automated decisions on it"
+for the details claims (unchanged), and the `ear_components_bound` comment still reads "affirming (2),
+contraindicated (96) and incomplete (1) tiers" while coding 1 as `could-not-determine` (unchanged).
+A revision that silently moved one of those would have invalidated every EAR vector here, so the
+check is re-run rather than assumed: `tests/ear_boundary.json` reads the tiers by value, not by
+revision number, and `tools/run_checks.py` re-asserts all 17 edges on every build.

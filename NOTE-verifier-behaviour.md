@@ -25,7 +25,7 @@ RP behaviour differs accordingly: `2` → decided refusal, record codes, do **no
 **What fits neither shape** (raised in review): a reply that is neither a well-formed result nor a well-formed error is **malformed** — rejected before any outcome is recorded, never coerced into one shape; a transport timeout is **no verdict**, not a synthesised error object, and is retried under a new transaction with a bound; diagnostic `message` text is never an input to a decision, only the code and `retryable` are; and the disjointness is testable by construction, not by convention — a parser that accepts an object holding both a status and an error-code fails its own conformance test (the fixtures include exactly that object, and it must be rejected).
 
 **Why this is not a new taxonomy.** EAR already names the same phenomenon, one layer up.
-`draft-ietf-rats-ear-06` adds an `incomplete` tier (127), requires a Verifier that cannot parse or
+`draft-ietf-rats-ear-07` adds an `incomplete` tier (127), requires a Verifier that cannot parse or
 independently verify a nested submod to treat it as incomplete rather than infer a tier it did not
 establish, and forbids an RP to base automated decisions on `*_details` text. This note agrees with
 all three and does not restate them. What it adds is the question EAR does not answer: whether the

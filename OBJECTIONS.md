@@ -5,7 +5,7 @@ we are prepared to defend. If an answer below is weak, that is where the next re
 
 ## 1. "EAR already has `incomplete`. You are re-inventing it."
 
-Half right, and it is the strongest objection. EAR (`draft-ietf-rats-ear-06`) has five tiers,
+Half right, and it is the strongest objection. EAR (`draft-ietf-rats-ear-07`) has five tiers,
 `incomplete` = 127, a worst-claim rule, and an explicit ban on deciding from `*_details` text. We
 do not restate any of that.
 
