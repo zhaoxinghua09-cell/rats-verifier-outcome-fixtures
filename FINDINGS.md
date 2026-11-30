@@ -148,3 +148,31 @@ So the tier-table finding stays a reading of `trusttier.go:59-72`, not an execut
 evidence from this session: the build refusal above, which is a fact about outsiders building the
 reference implementation on a network without proxy access, and is worth knowing before anyone promises
 an interop run in a locked-down environment.
+
+## Stage 7 — the first *executed* second implementation (2026-12-01)
+
+Every earlier attempt to use someone else's code failed at the build step (Stage 6). This one did not,
+because the second implementation is Python and this machine has Python.
+
+Subject: `veraison/python-ear`, `src/trust_tier.py`, run unmodified through `tools/xcheck_python_ear.py`.
+It knows four tiers — none, affirming, warning, contraindicated — and maps anything else to `none`
+(`to_trust_tier` uses `dict.get(value, TRUST_TIER_NONE)`), for both the integer and the string form.
+
+| input | their tier | our decision |
+|---|---|---|
+| `127` incomplete | `0` none | `NO_VERDICT_RETRY_LATER` |
+| `99` crypto validation failed | `0` none | `REFUSE_DECIDED` |
+| `126` contraindicated interior | `0` none | `REFUSE_DECIDED` |
+| `1` unknown elements | `0` none | `NO_VERDICT_RETRY_LATER` |
+| `-1` verifier malfunction | `0` none | `NO_VERDICT_FATAL` |
+| `31`, `95` interval ends | `0` none | `ADMIT` / `WARN_DECIDED` |
+| `0`, `2`, `32`, `96` | unchanged | matches |
+
+Seven of the eleven inputs this repository tests come back as `none`. That is not a defect report: a
+construction library may legitimately not care. What it does establish is that "the tooling already
+handles this" is false in a way that leaves no trace — no exception, no log line, just a tier that
+means "no claim". An RP built on the Python package would read an unfinished appraisal as silence.
+
+Why this matters more than the Go reading: the Go package errors loudly (`not a valid TrustTier value`),
+which a developer notices; the Python package answers quietly, which a relying party does not. Between
+the two, the quiet one is the dangerous one, and it took an execution rather than a reading to see it.
