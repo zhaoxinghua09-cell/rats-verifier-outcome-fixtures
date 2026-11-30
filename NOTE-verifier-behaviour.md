@@ -7,7 +7,7 @@
 1. **a signed Attestation Result** whenever the Verifier reached a *decision* — including every non-affirming and not-assessed decision (§9.3);
 2. **a protocol Error object** (§14.1) whenever the Verifier produced *no decision* — malformed, untrusted, unavailable, internal.
 
-No third shape exists: never HTTP 200 with an unsigned error, never a signed result carrying an error code, never silence.
+In the surface defined here there is no third shape: never HTTP 200 with an unsigned error, never a signed result carrying an error code, never silence. Whether the drafts forbid every one of these is a separate question, answered where it can be quoted (§14.3 for the first).
 
 §14.3 already forbids one of these outright, and it deserves quoting rather than paraphrasing: *"A server MUST NOT return HTTP 200 with an unsigned error in place of a required signed Attestation Result or Status Statement."* So the transport-level version of the collapse is closed **for the cases the draft calls required**. What is still open is narrower, and the note asks only for this: (a) a signed result that carries an error code (§14.1) is not excluded by that sentence; (b) the absence of any bytes is not addressed at all; (c) *required* is not defined, so the same server can return a signed result for one error and an unsigned body for the next. One sentence — the result submodule and the §14.1 error object are mutually exclusive, and neither is a substitute for the other's absence — would close (a) and (b) without touching the protocol.
 
@@ -22,7 +22,7 @@ RP behaviour differs accordingly: `2` → decided refusal, record codes, do **no
 
 **What must not collapse.** The three events are separately recorded, separately acted on, and separately auditable: (i) affirming result, (ii) signed non-affirming / not-assessed result, (iii) protocol failure. One status enum, one HTTP code, one boolean `ok`, or one log line with a string reason collapses them. Two failure modes follow from that collapse and both are silent: **absence read as approval** (a dropped/timeout response treated as "no objection"), and **failure read as evidence** (a `not assessed` message quoted later as "the Verifier examined it").
 
-**What fits neither shape** (raised in review): a reply that is neither a well-formed result nor a well-formed error is **malformed** — rejected before any outcome is recorded, never coerced into one shape; a transport timeout is **no verdict**, not a synthesised error object, and is retried under a new transaction with a bound; diagnostic `message` text is never an input to a decision, only the code and `retryable` are; and the disjointness is testable by construction, not by convention — a parser that accepts an object holding both a status and an error-code fails its own conformance test (the fixtures include exactly that object, and it must be rejected).
+**What fits neither shape** (raised in review): a reply that is neither a well-formed result nor a well-formed error is **malformed** — rejected before any outcome is recorded, never coerced into one shape; a transport timeout is **no verdict**, not a synthesised error object, and is retried under a new transaction with a bound; diagnostic `message` text is never an input to a decision, only the code and `retryable` are; and the disjointness is testable by construction, not by convention — a parser that accepts an object holding both a status and an error-code contradicts the fixtures in this bundle (that object is included, and this surface rejects it). Whether a *different* parser is wrong is its author's call, not ours.
 
 **Why this is not a new taxonomy.** EAR already names the same phenomenon, one layer up.
 `draft-ietf-rats-ear-07` adds an `incomplete` tier (127), requires a Verifier that cannot parse or
@@ -67,6 +67,8 @@ Being stricter is a choice a reader is entitled to challenge, so it is listed ra
 | `status = 2` with empty `reason-codes` is `MALFORMED` | §9.3 lists `reason-codes` but never says it must be non-empty when checks fail | we reject a byte string the draft permits |
 | `status = 3` carrying `authorization-digest` is `MALFORMED` | §9.3 is silent | same |
 | a digest shorter than 32 octets is `MALFORMED` | §9.3 says `bstr; 32 octets` | not stricter — this one was missing and has been added |
+
+These rows are **questions put to the WG, not requirements this bundle asks anyone to adopt**; the parser here merely has to pick an answer so that it can be tested at all.
 
 The first two exist because a decided refusal with no stated reason is the exact shape that gets
 collapsed into "failure" by a careless RP. They are arguable; we would rather be told they are

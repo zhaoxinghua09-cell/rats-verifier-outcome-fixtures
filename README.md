@@ -56,7 +56,7 @@ If your deployment already emits EAR, you do not need to change format: `tools/e
 maps an EAR claims-set onto the same buckets, including AR4SI's full code ranges and EAR's
 `incomplete` (127) tier. See `EAR-MAPPING.md`; comparisons with the neighbouring work are in
 `COMPETITORS.md`; the four predictable objections (and our answers) are in `OBJECTIONS.md`;
-the scope and the security suppressions are argued in `THREAT-MODEL.md`.
+the scope and the security suppressions are argued in `THREAT-MODEL.md` (repository maintenance, not part of the technical proposal).
 
 The one page is also a rendered artefact, not only a Markdown note: `one-pager.html` is the same
 text laid out for A4, so a reader who wants to hand it to a colleague does not have to re-typeset
