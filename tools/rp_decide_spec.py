@@ -107,6 +107,12 @@ def decide(obj, disabled=()):
             return "MALFORMED", f"L2 required field absent: {name}"
         if name in keys and not _typed(rule, obj[name]) and not off("R7-field-type"):
             return "MALFORMED", f"L2 wrong type: {name}"
+    # §9.3 fixes the digests at 32 octets; a shorter byte string is a different claim
+    if shape == "result" and not off("R14-digest-length"):
+        for name in ("appraisal-request-digest", "evidence-digest", "authorization-digest"):
+            v = obj.get(name)
+            if isinstance(v, (bytes, bytearray)) and len(v) != 32:
+                return "MALFORMED", f"L2 digest is not 32 octets: {name}"
 
     if shape == "error":
         code = obj.get("error-code")

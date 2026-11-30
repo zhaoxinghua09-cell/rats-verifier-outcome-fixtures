@@ -82,6 +82,7 @@ adv_files = [
     ("_rt18-refuse-without-reason.cbor", "MALFORMED"),    # decided refusal, no reason
     ("_rt19-numeric-unattributable.cbor", "MALFORMED"),   # numeric label alone
     ("_rt20-no-shape-keys.cbor", "MALFORMED"),            # error field but no error-code
+    ("_rt21-digest-short.cbor", "MALFORMED"),              # evidence-digest not 32 octets
 ]
 af = 0
 for name, want in adv_files:
@@ -108,6 +109,17 @@ for c in ear_cases['cases']:
     else:
         ef += 1
 print(f"EAR mapping {ef}/{len(ear_cases['cases'])} match expected buckets")
+
+# 5a2. range edges: a bucket table copied from the code proves only that the code equals itself
+eb = json.load(open(os.path.join(ROOT, 'tests', 'ear_boundary.json'), encoding='utf-8'))['rows']
+ebf = 0
+for row in eb:
+    got, why = ear_map.map_ear({'ear_status': row['ear_status']})
+    if got != row['expected']:
+        fails.append(f"ear boundary ear_status={row['ear_status']}: expected {row['expected']}, got {got} ({why})")
+    else:
+        ebf += 1
+print(f"EAR range edges {ebf}/{len(eb)} at the expected bucket")
 
 # 5b. diagnostic text must never change a bucket
 base = json.load(open(os.path.join(ROOT, 'tests', 'ear', 'affirming.json'), encoding='utf-8'))
@@ -174,8 +186,10 @@ for e in reg['objects']:
         drift.append(f"missing {e['path']}"); continue
     if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:
         drift.append(f"changed {e['path']}")
-if len(reg["objects"]) != 20:
-    drift.append(f"registry lists {len(reg['objects'])} objects, expected 13")
+# expected count is derived, not typed in: a hand-maintained number is a number that goes stale
+expected = len(build_registry.WHY)
+if len(reg["objects"]) != expected:
+    drift.append(f"registry lists {len(reg['objects'])} objects, expected {expected}")
 if drift:
     fails.extend(drift)
 print(f"registry OK ({len(reg['objects'])} objects, {reg['counts']['malformed']} malformed, "

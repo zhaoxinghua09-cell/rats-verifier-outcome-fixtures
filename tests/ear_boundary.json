@@ -1,0 +1,107 @@
+{
+ "about": "AR4SI range edges and the two overloaded values",
+ "rows": [
+  {
+   "ear_status": -128,
+   "expected": "REFUSE_DECIDED",
+   "got": "REFUSE_DECIDED",
+   "why": "contraindicated, non-standard, last of range"
+  },
+  {
+   "ear_status": -97,
+   "expected": "REFUSE_DECIDED",
+   "got": "REFUSE_DECIDED",
+   "why": "contraindicated, non-standard, first of range"
+  },
+  {
+   "ear_status": -96,
+   "expected": "WARN_DECIDED",
+   "got": "WARN_DECIDED",
+   "why": "warning, non-standard, last of range"
+  },
+  {
+   "ear_status": -33,
+   "expected": "WARN_DECIDED",
+   "got": "WARN_DECIDED",
+   "why": "warning, non-standard, first of range"
+  },
+  {
+   "ear_status": -32,
+   "expected": "ADMIT",
+   "got": "ADMIT",
+   "why": "affirming, non-standard, last of range"
+  },
+  {
+   "ear_status": -2,
+   "expected": "ADMIT",
+   "got": "ADMIT",
+   "why": "affirming, non-standard, first of range"
+  },
+  {
+   "ear_status": -1,
+   "expected": "NO_VERDICT_FATAL",
+   "got": "NO_VERDICT_FATAL",
+   "why": "verifier malfunction"
+  },
+  {
+   "ear_status": 0,
+   "expected": "NO_VERDICT_RETRY_LATER",
+   "got": "NO_VERDICT_RETRY_LATER",
+   "why": "none: RP must treat as no claim"
+  },
+  {
+   "ear_status": 1,
+   "expected": "NO_VERDICT_RETRY_LATER",
+   "got": "NO_VERDICT_RETRY_LATER",
+   "why": "unknown elements: must not be inferred"
+  },
+  {
+   "ear_status": 2,
+   "expected": "ADMIT",
+   "got": "ADMIT",
+   "why": "affirming, first of range"
+  },
+  {
+   "ear_status": 31,
+   "expected": "ADMIT",
+   "got": "ADMIT",
+   "why": "affirming, last of range"
+  },
+  {
+   "ear_status": 32,
+   "expected": "WARN_DECIDED",
+   "got": "WARN_DECIDED",
+   "why": "warning, first of range"
+  },
+  {
+   "ear_status": 95,
+   "expected": "WARN_DECIDED",
+   "got": "WARN_DECIDED",
+   "why": "warning, last of range"
+  },
+  {
+   "ear_status": 96,
+   "expected": "REFUSE_DECIDED",
+   "got": "REFUSE_DECIDED",
+   "why": "contraindicated, first of range"
+  },
+  {
+   "ear_status": 126,
+   "expected": "REFUSE_DECIDED",
+   "got": "REFUSE_DECIDED",
+   "why": "AR4SI contraindicated, second to last"
+  },
+  {
+   "ear_status": 127,
+   "expected": "NO_VERDICT_RETRY_LATER",
+   "got": "NO_VERDICT_RETRY_LATER",
+   "why": "overloaded: AR4SI calls 127 contraindicated, EAR calls 127 incomplete (taken as incomplete)"
+  },
+  {
+   "ear_status": 128,
+   "expected": "NO_VERDICT_RETRY_LATER",
+   "got": "NO_VERDICT_RETRY_LATER",
+   "why": "outside the signed 8-bit code space"
+  }
+ ]
+}

@@ -56,3 +56,29 @@ python tools/ear_map.py tests/ear/contraindicated.json
 
 The ten reference claims-sets and their expected buckets are in `tests/ear/` and
 `tests/ear_expected.json`, and are part of `python tools/run_checks.py`.
+
+## Range edges, checked one at a time
+
+`tests/ear_boundary.json` holds 17 single-value vectors: both ends of every AR4SI range
+(−128, −97, −96, −33, −32, −2, −1, 0, 1, 2, 31, 32, 95, 96, 126, 127, 128). The expected
+bucket for each was written from the published text, not copied out of `ear_map.py`, and
+`tools/run_checks.py` re-runs them every build. The first run found a real defect: `ear_status = −1`
+(a Verifier malfunction) fell through the tier table into "unhandled tier" and came out as
+`NO_VERDICT_RETRY_LATER`, i.e. the one value that says *the Verifier itself broke* was being
+classified as *try again later*. It is now `NO_VERDICT_FATAL`.
+
+## Two byte values are overloaded between the two documents
+
+| value | draft-ietf-rats-ar4si-10 | draft-ietf-rats-ear-06 | this bundle |
+|---|---|---|---|
+| 127 | inside the contraindicated range (96–127) | the `incomplete` label, `JC<"incomplete", 127>` in §3.2 | incomplete → `NO_VERDICT_RETRY_LATER` |
+| 1 | "unknown elements", a *none*-tier value | in §3.2 the tier table puts `incomplete` at 127; the `ear_components_bound` CDDL comment says "the affirming (2), contraindicated (96) and **incomplete (1)** tiers" and codes 1 as `could-not-determine` | not inferred → `NO_VERDICT_RETRY_LATER` |
+
+Neither choice is free: an RP that follows AR4SI reads 127 as the worst contraindication, an EAR
+reader reads it as "no appraisal completed". We take the EAR reading *because the claims-set is an
+EAR*, and we say so instead of leaving it to whoever reads the code. The value 1 discrepancy above
+is inside EAR-06 itself (tier table vs the components-bound comment) and is recorded here as an
+observation for the WG, not as something we resolved.
+
+For byte 1 the practical consequence is the one already stated in `ear_map.py`: an unrecognised
+or unknown value is never promoted into affirmation, whatever tier name a local table would give it.

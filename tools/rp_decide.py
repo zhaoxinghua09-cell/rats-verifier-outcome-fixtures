@@ -53,10 +53,10 @@ def _is_id(v):
 
 
 def _is_digest(v):
-    """A digest is a non-empty byte string on the wire, hex text in the JSON view."""
+    """§9.3 fixes the three digests at 32 octets: a shorter one is not that claim."""
     if isinstance(v, (bytes, bytearray)):
-        return len(v) > 0
-    return isinstance(v, str) and v != "" and all(c in "0123456789abcdefABCDEF" for c in v)
+        return len(v) == 32
+    return isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdefABCDEF" for c in v)
 
 
 def decide(obj_in):

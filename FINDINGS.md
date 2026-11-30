@@ -78,3 +78,20 @@ python tools/kill_rules.py            # expect "EVERY RULE IS EXERCISED"
 
 Both run in CI. The mutation tally is written to `tests/fuzz_report.json` so the numbers in this
 file can be re-derived rather than trusted.
+
+## Stage 4 — reading the draft again, and the range edges
+
+Round 7 stopped adding coverage and went back to the two documents word by word. Three defects
+came out of the text, one out of the range table, one out of our own check suite.
+
+| what | where | what it says | what we had |
+|---|---|---|---|
+| digests are 32 octets | §9.3 of `draft-elekula-rats-ai-model-admission-00`, all three digests | `bstr; 32 octets` | only checked *non-empty*, so a 16-octet digest passed as a valid claim |
+| half the collapse is already forbidden | §14.3 | "A server MUST NOT return HTTP 200 with an unsigned error in place of a required signed Attestation Result or Status Statement" | the note implied the draft says nothing, which understates it — the ask is now narrowed to the two shapes being mutually exclusive, plus the no-bytes case |
+| `ear_status = −1` | AR4SI §2.3.2, "a verifier malfunction occurred" | — | mapped to "try again later", i.e. the Verifier breaking looked like a temporary condition |
+| 127 is two different things | AR4SI 96–127 vs EAR §3.2 `incomplete = 127` | — | silently resolved to EAR; now written down as a resolution, with the AR4SI reading stated |
+| the object count was typed by hand | `tools/run_checks.py` | `!= 20` next to the message "expected 13" | the number was maintained by editing it; a check whose expectation is a literal is a check that goes stale — the count is now derived from the registry source |
+
+What the range edges bought: `tests/ear_boundary.json` (17 vectors) is the first place in this
+bundle where a number is checked at both ends of its range instead of in the middle. It caught
+`−1` on the first run.

@@ -21,8 +21,8 @@ protocol or scope — only one sentence on mutual exclusivity.
 | `cases/case-A2` | signed result, `status 3` | `NO_VERDICT_RETRY_LATER` | not-assessed is no verdict either way |
 | `cases/case-B1` | protocol error, code 1 | `NO_VERDICT_FATAL` | a protocol error asserts nothing about the deployment |
 | `tests/expected.json` | 5 adversarial objects | mixed status+error, string status, null digest, text-only approval, truncated bytes | each must be `MALFORMED` or no-verdict, never admission |
-| `tests/adversarial/_rt10…_rt20` | 11 adversarial byte objects | missing evidence-digest; error code outside 1..21; unknown extra label; status 3 carrying a digest; mixed label spellings; empty map; status 4; affirming with failure codes; refusal without a reason; an unattributable numeric label; an error field with no error-code | each is caught by a distinct rule — the mapping is in `tests/kill_matrix.json` |
-| `tests/ear/` | 10 EAR claims-sets | affirming / warning 33 / contraindicated / incomplete 127 / none 0 / unknown 1 / out-of-range / self-contradictory / no-status / text-lies | what an EAR consumer lands on, via `tools/ear_map.py` |
+| `tests/adversarial/_rt10…_rt21` | 12 adversarial byte objects | missing evidence-digest; error code outside 1..21; unknown extra label; status 3 carrying a digest; mixed label spellings; empty map; status 4; affirming with failure codes; refusal without a reason; an unattributable numeric label; an error field with no error-code; an evidence-digest that is 16 octets, not the 32 §9.3 fixes | each is caught by a distinct rule — the mapping is in `tests/kill_matrix.json` |
+| `tests/ear/` | 10 EAR claims-sets + `tests/ear_boundary.json` | affirming / warning 33 / contraindicated / incomplete 127 / none 0 / unknown 1 / out-of-range / self-contradictory / no-status / text-lies | what an EAR consumer lands on, via `tools/ear_map.py` |
 
 Every case exists twice: as CBOR bytes (the wire form) and as a JSON view that pairs 1:1 with
 those bytes. JSON is a reading aid, **not** an alternative encoding; the SHA-256 of the CBOR
@@ -35,7 +35,7 @@ pip install cbor2
 python tools/run_checks.py
 ```
 
-Expected: `MANIFEST OK`, `3/3 fixtures match expected decisions`, `5/5 + 4/4 adversarial objects
+Expected: `MANIFEST OK`, `3/3 fixtures match expected decisions`, `5/5 + 12/12 adversarial objects
 handled`, `10/10 EAR mapping`, `text-invariance OK`, exit 0. Single case:
 
 ```bash
@@ -89,7 +89,7 @@ python tools/encoding_parity.py   # JSON reading view == CBOR wire form == state
 python tools/build_registry.py    # regenerate cases/REGISTRY.json; run_checks verifies no drift
 ```
 
-`cases/REGISTRY.json` is one machine-readable index of all 20 objects (path, bytes, sha256,
+`cases/REGISTRY.json` is one machine-readable index of all 21 objects (path, bytes, sha256,
 decision, layer, why). `tools/run_checks.py` rebuilds it and fails if any file's hash or size
 no longer matches — so the index cannot describe a bundle that has moved.
 
@@ -99,7 +99,7 @@ And one question the vector count does not answer: **is every rule defended?**
 python tools/kill_rules.py        # switch one rule off at a time; what escapes?
 ```
 
-13 rules, each exercised by at least one object, **2 of them load-bearing against admission**
+14 rules, each exercised by at least one object, **2 of them load-bearing against admission**
 (remove the required-field rule and `_rt10` is admitted; remove the affirming-codes rule and
 `_rt17` is admitted). This is also how a fixture was caught testing the wrong rule for three
 versions — `_rt11`'s `version` was a string, so the type rule fired instead of the code-range

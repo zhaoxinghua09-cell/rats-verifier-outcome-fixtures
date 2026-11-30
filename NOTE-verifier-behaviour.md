@@ -7,7 +7,9 @@
 1. **a signed Attestation Result** whenever the Verifier reached a *decision* — including every non-affirming and not-assessed decision (§9.3);
 2. **a protocol Error object** (§14.1) whenever the Verifier produced *no decision* — malformed, untrusted, unavailable, internal.
 
-No third shape exists: never HTTP 200 with an unsigned error, never a signed result carrying an error code, never silence. §11.6/§14.3 already say HTTP status does not carry appraisal meaning; the same argument applies to the presence or absence of a signed result — which is why the two shapes must be provably disjoint rather than merely "usually" distinct.
+No third shape exists: never HTTP 200 with an unsigned error, never a signed result carrying an error code, never silence.
+
+§14.3 already forbids one of these outright, and it deserves quoting rather than paraphrasing: *"A server MUST NOT return HTTP 200 with an unsigned error in place of a required signed Attestation Result or Status Statement."* So the transport-level version of the collapse is closed **for the cases the draft calls required**. What is still open is narrower, and the note asks only for this: (a) a signed result that carries an error code (§14.1) is not excluded by that sentence; (b) the absence of any bytes is not addressed at all; (c) *required* is not defined, so the same server can return a signed result for one error and an unsigned body for the next. One sentence — the result submodule and the §14.1 error object are mutually exclusive, and neither is a substitute for the other's absence — would close (a) and (b) without touching the protocol.
 
 **Case A — signed, non-affirming or not assessed (`status = 2 | 3`).** Appraisal ran. The Verifier is accountable for the result it signed, so the same submodule (labels 1–11 of §9.3) is used in all three statuses. What differs is only *why*, and it must be readable without parsing prose:
 
@@ -55,3 +57,17 @@ two reasons before it was corrected (`FINDINGS.md`). Field names without encodin
 incomplete shape definition, so this sentence belongs in the note rather than in a README.
 
 **Boundary.** Proposed framing, not a WG position, not a request to change the draft; no claim that the current text forbids these collapses — it does not yet state the disjointness requirement explicitly, which is the only change this note argues for.
+
+## Where this surface is stricter than the draft
+
+Being stricter is a choice a reader is entitled to challenge, so it is listed rather than left to be discovered:
+
+| our rule | the draft | consequence |
+|---|---|---|
+| `status = 2` with empty `reason-codes` is `MALFORMED` | §9.3 lists `reason-codes` but never says it must be non-empty when checks fail | we reject a byte string the draft permits |
+| `status = 3` carrying `authorization-digest` is `MALFORMED` | §9.3 is silent | same |
+| a digest shorter than 32 octets is `MALFORMED` | §9.3 says `bstr; 32 octets` | not stricter — this one was missing and has been added |
+
+The first two exist because a decided refusal with no stated reason is the exact shape that gets
+collapsed into "failure" by a careless RP. They are arguable; we would rather be told they are
+wrong now than have them discovered later as an inconsistency.

@@ -32,6 +32,7 @@ WHY = {
     'tests/adversarial/_rt18-refuse-without-reason.cbor': ('MALFORMED', 'L3', 'decided refusal with an empty reason-code array'),
     'tests/adversarial/_rt19-numeric-unattributable.cbor': ('MALFORMED', 'L1', 'numeric label 1 alone: could be a status or a version, so it is not read as either'),
     'tests/adversarial/_rt20-no-shape-keys.cbor': ('MALFORMED', 'L1', 'carries an error-shape field but no error-code: neither shape, and not a no-verdict'),
+    'tests/adversarial/_rt21-digest-short.cbor': ('MALFORMED', 'L2', 'evidence-digest is 16 octets: §9.3 fixes it at 32'),
 }
 
 

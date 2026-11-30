@@ -76,6 +76,11 @@ def map_ear(claims):
         return "NO_VERDICT_RETRY_LATER", err
 
     worst = tier
+    if tier < 0:
+        # -1 (and the rest of the negative space outside the four tiers) is a
+        # Verifier malfunction: not "no claim", and not something a retry quietly
+        # turns into a pass. It is the one value that must reach the fatal bucket.
+        return "NO_VERDICT_FATAL", f"ear_status {status_raw}: verifier malfunction"
     if vec is not None:
         if not isinstance(vec, dict):
             return "MALFORMED", "trustworthiness vector is not a map"

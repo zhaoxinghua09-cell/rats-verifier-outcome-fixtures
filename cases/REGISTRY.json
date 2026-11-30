@@ -176,14 +176,22 @@
    "decision": "MALFORMED",
    "layer": "L1",
    "note": "carries an error-shape field but no error-code: neither shape, and not a no-verdict"
+  },
+  {
+   "path": "tests/adversarial/_rt21-digest-short.cbor",
+   "bytes": 364,
+   "sha256": "4c81a8b89e753540ebbceb2c70c97440f7052de63f0e497fa31731b64376f7c2",
+   "decision": "MALFORMED",
+   "layer": "L2",
+   "note": "evidence-digest is 16 octets: §9.3 fixes it at 32"
   }
  ],
  "counts": {
-  "total": 20,
+  "total": 21,
   "admit": 0,
   "no_verdict": 3,
-  "malformed": 15,
+  "malformed": 16,
   "rejected_at_L0": 1,
-  "rejected_L1_to_L3": 14
+  "rejected_L1_to_L3": 15
  }
 }

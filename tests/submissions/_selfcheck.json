@@ -83,6 +83,10 @@
   {
    "file": "tests/adversarial/_rt20-no-shape-keys.cbor",
    "decision": "MALFORMED"
+  },
+  {
+   "file": "tests/adversarial/_rt21-digest-short.cbor",
+   "decision": "MALFORMED"
   }
  ]
 }
