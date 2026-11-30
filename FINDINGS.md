@@ -111,3 +111,21 @@ newest `ear-07` on 2026-11-27 — nothing newer), and the Veraison tracker for t
 The honest reading of that last row: it is not a competitor to beat, it is the demand this bundle
 answers. What the sweep did **not** produce: any new RATS document after `ear-07`, or any work
 anywhere that ships bytes for the "no outcome" case.
+
+## Stage 6 — the reference implementation, read rather than run (2026-12-01)
+
+Every earlier stage tested *this* bundle. This one reads the implementation most likely to meet an
+EAR-07 result first, because a bundle that only argues with itself is a closed loop.
+
+What was read: `trusttier.go` (tier table and its error path), `attestation_result.go` (profile
+constant), `trustclaim.go` (`Tier()` and `IsIncomplete()`), plus the tests that pin those behaviours
+(`trusttier_test.go:46-48, 254`, `trustclaim_test.go:113-120`).
+
+What it changed here: nothing in the code — the three findings are recorded in `COMPETITORS.md` §18 and
+put to the authors as [veraison/ear#73](https://github.com/veraison/ear/issues/73). The point of
+reading first was to ask a question that could be answered by looking at a file, instead of opening a
+thread about something the code already settles.
+
+What it did *not* establish: that a given EAR-07 byte string is rejected at runtime. No Go toolchain on
+this machine, so the claim stays at "the code path returns an error for values outside the five", which
+is what line 72 does. Running it is the next step, and it belongs to someone who can build the module.

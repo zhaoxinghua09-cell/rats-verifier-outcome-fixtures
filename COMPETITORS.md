@@ -1,14 +1,14 @@
 # Where this sits among the neighbouring work
 
 Written 2026-11-30; revised after reading the current texts (links checked anonymously on
-2026-11-30).
+2026-11-30); source audit of the reference implementation added 2026-12-01.
 
 The honest short version, revised after reading items 13–15: **we are not the first to ask for
 negative test vectors, and we are not the first to state the rule.** `draft-sokolov-rats-aep-composition-05`
 asks for vectors, `draft-elekula-rats-pqc-attestation-00` makes them a profile requirement, and
 `draft-stafordtituss-agentic-mandate-evidence-01` states our principle almost verbatim at another
 seam ("a lost response is read as a failure"; "never treats missing evidence as success"). What
-none of the seventeen do is ship the *bytes* plus a *runnable* decision surface plus a *layer* per
+none of the eighteen do is ship the *bytes* plus a *runnable* decision surface plus a *layer* per
 case — the answer to the one question an RP actually has: "may I act on what I just received, or
 do I have to say I don't know yet?"
 
@@ -34,6 +34,7 @@ independently converged is stronger than one we invented alone.
 | 15 | [two-key-concept](https://gitlab.com/insomniac-vibelabs-group/two-key-concept) (public governance prototype) | "A missing, malformed, errored, or timed-out ballot does not count as yes"; "an abstention is not a yes"; a judge that cannot be attributed abstains. | Same rule at yet another seam (multi-judge AI approval). Cited as precedent for "abstention ≠ yes", not as a competitor: it has no attestation payload, no fixtures, no decision bytes. |
 | 16 | [draft-ietf-rats-multi-verifier-01](https://datatracker.ietf.org/doc/html/draft-ietf-rats-multi-verifier-01) (2026-10-30, WG draft; co-author H. Labiod) | Defines how several Verifiers coordinate — hierarchical (Lead / Component), cascaded and hybrid topologies — for one Attester's full trustworthiness | The abstract is explicit that it is *"neutral with regard to specific wire formats, encoding, transport mechanisms, or processing details"*, and the document contains no occurrence of "disagree", "no result", "absent", "silence", "quorum" or "threshold" | **Complement, not rival**: ours is the bytes-level answer to the question this draft deliberately leaves open. Honest framing: multi-verifier gives the topology, this bundle gives the outcome encoding at one of its nodes. Claiming to supersede it would be wrong |
 | 17 | [veraison/ear#71](https://github.com/veraison/ear/issues/71) (opened 2026-11-23, still open on 2026-11-30) — "Support for IETF RATS EAR rev06 and AR4SI rev11" | The reference Go implementation says of itself that it "only supports the outdated rev04 of EAR and rev10 of AR4SI"; a contributor's fork adds rev06/rev11 and asks how to land it. The issue's own change list names the gap this bundle is built around: "New incomplete tier (127), taken from AR4SI-11. (not known by the current rev04 parser)" — i.e. the established tooling's answer to `incomplete` today is *a parse failure*, not a defined outcome. | This is the strongest evidence that the seam is real and presently unanswered **in the tooling people actually ship**: not a disagreement about a rule, but an acknowledged hole in the reference parser, with no wire-level outcome object proposed anywhere in the thread. We differ only in that we already read `-07` and AR4SI-11, and had to make an explicit call on `127` (`EAR-MAPPING.md`). What we do not claim: that this fork is wrong, or that we are ahead of the WG. The WG drafts are the authority; the implementation is simply behind them. |
+| 18 | [`veraison/ear` @ `main`](https://github.com/veraison/ear) — source audit, 2026-12-01 | The reference Go implementation. Read, not run: the tier table, the profile constant, and how a verifier-malfunction claim becomes a tier. | Three divergences from what a reader of the drafts would expect, documented below with file and line. This is the implementation most likely to receive an EAR-07 result first, so its readings are the ones worth arguing with — which is why the question was opened as [#73](https://github.com/veraison/ear/issues/73) instead of being asserted here. |
 
 ## Precedent outside this problem space (read, not merely cited)
 
@@ -83,3 +84,36 @@ byte fixtures for the Verifier→RP outcome seam, which is the narrow strip this
 ## One more thing the multi-verifier draft forced me to say out loud
 
 A Lead Verifier under §5.1.1 must combine Component Verifier outcomes, and EAR already says such a combination takes the tier of *lowest* trust. That is a combination rule over *tiers*, not over *bytes received* — a component that timed out contributes no tier at all. That hole is the one this bundle fills: a no-verdict is a stated outcome, never an inferred one.
+
+## What the reference implementation actually does at this boundary
+
+Read from `veraison/ear` @ `main` on 2026-12-01 (source download, no Go toolchain here, so these are
+code readings rather than executions — the distinction matters and is not glossed). Three findings,
+all actionable by their authors and none of them an accusation:
+
+**1. Only five integers are tiers at all.** `trusttier.go:59-72` maps `0`, `2`, `32`, `96`, `127`, and
+`TrustTierFromInt` returns `not a valid TrustTier value: %d` for anything else. AR4SI-11 defines
+*intervals* (2..31 affirming, 32..95 warning, 96..127 contraindicated), and §2.3.4 gives interior
+values meaning — `99: Cryptographic validation of the Evidence has failed`, for instance. To this
+parser an EAR carrying `99`, `126` or `97` is a parse error. Our 17 range-edge vectors specify what an
+RP should do with exactly those values, so on this point the two surfaces disagree by construction, and
+the disagreement is the useful part.
+
+**2. `127` is accepted, and the profile name still says rev04.** `trusttier.go:38` defines
+`TrustTierIncomplete = TrustTier{127}`, while `attestation_result.go:24` still advertises
+`EatProfile = "tag:ietf.org,2026:rats/ear#04"`. So a rev04-named result may carry the AR4SI-11
+incomplete tier, and nothing in the profile check distinguishes the two revisions. #71 said the
+current rev04 parser does not know `127`; on `main` it now does, which narrows the open question to
+the one that cannot be answered by code: what `127` *means* when AR4SI hands the same value to
+contraindication.
+
+**3. A verifier malfunction becomes "incomplete".** `trustclaim.go:38` defines
+`VerifierMalfunctionClaim = TrustClaim(-1)`; `TrustClaim.Tier()` (`trustclaim.go:439-449`) returns
+`TrustTierIncomplete` for it, and `IsIncomplete()` says "incomplete = [-1] U [1]"
+(`trustclaim.go:480-481`). Our surface deliberately does the opposite, and it is the one change that
+came out of testing rather than reading: `ear_status = -1` means *the verifier itself broke*, so it
+decides `NO_VERDICT_FATAL` (do not retry, do not admit), while `1` and `127` mean *not finished yet*
+and decide `NO_VERDICT_RETRY_LATER` (`tests/ear_boundary.json`, vector `-1`). Folding them together
+reproduces the collapse this bundle exists to remove: "the verifier is broken" read as "try again
+later". Whether the reference implementation should keep that fold is its authors' call; that it
+exists is documented here so nobody discovers it as a surprise during interop.
