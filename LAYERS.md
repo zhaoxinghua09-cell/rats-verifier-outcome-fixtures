@@ -32,8 +32,9 @@ This file supplies the third item. Layers, from earliest to latest:
 Two things this table makes visible that a verdict alone does not:
 
 1. **Only one object fails at L0.** Truncation is not the interesting attack — a hostile or broken
-   producer produces *decodable, well-typed, self-consistent* objects with the wrong meaning, and
-   those are the ones an RP must catch by rule rather than by luck (L1–L3 carry ten of thirteen).
+   producer produces *decodable, well-typed, self-consistent* objects with the wrong meaning. Of
+   the eight rejections here, **seven** happen at L1–L3 and one at L0 (`cases/REGISTRY.json`
+   counts them, so the sentence cannot drift).
 2. **Layer order is a testable property.** If an implementation rejects `_rt04` at L2 (as a
    missing field) instead of L1 (as a mixed shape), it will still print "MALFORMED" — the decision
    matches while the diagnosis is wrong. `tools/rp_decide_spec.py` prefixes its `detail` with the

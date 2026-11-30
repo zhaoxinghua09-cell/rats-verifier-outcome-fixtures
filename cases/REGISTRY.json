@@ -1,0 +1,133 @@
+{
+ "about": "one index of every object in this bundle; verified by tools/run_checks.py",
+ "decisions": [
+  "ADMIT",
+  "REFUSE_DECIDED",
+  "NO_VERDICT_RETRY_LATER",
+  "NO_VERDICT_RETRYABLE",
+  "NO_VERDICT_FATAL",
+  "MALFORMED"
+ ],
+ "layers": {
+  "L0": "bytes",
+  "L1": "shape",
+  "L2": "fields",
+  "L3": "consistency",
+  "L4": "appraisal",
+  "L5": "policy"
+ },
+ "objects": [
+  {
+   "path": "cases/case-A1.cbor",
+   "bytes": 381,
+   "sha256": "682e61af4f1ae3af9798686d5b982099845d678199f24162d4654af68ccc81c9",
+   "decision": "REFUSE_DECIDED",
+   "layer": null,
+   "note": "signed status 2: a decision exists (digest mismatch, codes [11,15])"
+  },
+  {
+   "path": "cases/case-A2.cbor",
+   "bytes": 347,
+   "sha256": "c74980c7678e73157ffa58dc53a7b638c0f5fb96fcad693bc41ec3aeb5adda33",
+   "decision": "NO_VERDICT_RETRY_LATER",
+   "layer": null,
+   "note": "signed status 3: no verdict in either direction; retry under a new transaction"
+  },
+  {
+   "path": "cases/case-B1.cbor",
+   "bytes": 37,
+   "sha256": "b0e864717c6d1733ef245d22fa6073fccd73f146c977bf2f6992527dd051e35e",
+   "decision": "NO_VERDICT_FATAL",
+   "layer": null,
+   "note": "protocol error 1, retryable false: asserts nothing about the deployment"
+  },
+  {
+   "path": "tests/adversarial/_rt04-mixed.cbor",
+   "bytes": 222,
+   "sha256": "737114c3a2edec22592f9742839cad740d8ebd80f96fe9d64761fc88e411c9aa",
+   "decision": "MALFORMED",
+   "layer": "L1",
+   "note": "carries status and error-code in one map"
+  },
+  {
+   "path": "tests/adversarial/_rt05-status-string.cbor",
+   "bytes": 200,
+   "sha256": "bc82d398888b7506fa02bf57af47fdba9e75c78765f24692519310ffb330a72e",
+   "decision": "MALFORMED",
+   "layer": "L2",
+   "note": "status is the string \"2\", not integer 2"
+  },
+  {
+   "path": "tests/adversarial/_rt06-null-auth-decided.cbor",
+   "bytes": 348,
+   "sha256": "2e25992d4417b491970112871e3560185ca3325b2cf94e95660372ec32468747",
+   "decision": "MALFORMED",
+   "layer": "L3",
+   "note": "decided refusal with no established authorization digest"
+  },
+  {
+   "path": "tests/adversarial/_rt07-text-approved.cbor",
+   "bytes": 58,
+   "sha256": "95a70b96c2ce8aa3c24ce3e60688d91c55a5b31ecf7a46a6f46c269543fd4366",
+   "decision": "NO_VERDICT_FATAL",
+   "layer": null,
+   "note": "message text says approved, code says failure: text loses"
+  },
+  {
+   "path": "tests/adversarial/_rt08-truncated.cbor",
+   "bytes": 40,
+   "sha256": "ab71be67c4aef362149e5491f86d7575c05a019e8650e80a5dba84ff48a1f03d",
+   "decision": "MALFORMED",
+   "layer": "L0",
+   "note": "40 bytes of a 381-byte object"
+  },
+  {
+   "path": "tests/adversarial/_rt09-tampered.cbor",
+   "bytes": 381,
+   "sha256": "1aba36c9350400d33d27dc3ada8230406a9b84dd6193b21228a3b974c68421ef",
+   "decision": "REFUSE_DECIDED",
+   "layer": null,
+   "note": "one byte changed inside a placeholder signature: not detectable without cryptography (see FINDINGS.md)"
+  },
+  {
+   "path": "tests/adversarial/_rt10-incomplete-result.cbor",
+   "bytes": 122,
+   "sha256": "fdafddbb253fa2b52e0298cdfb55520e204ea2c8b19b0fc5afb5e5620fd72b24",
+   "decision": "MALFORMED",
+   "layer": "L2",
+   "note": "affirming status without evidence-digest"
+  },
+  {
+   "path": "tests/adversarial/_rt11-unknown-error-code.cbor",
+   "bytes": 24,
+   "sha256": "86373726f86177fcbe17523b22f114748fa39feafae6e91471fdc14c32f65d10",
+   "decision": "MALFORMED",
+   "layer": "L3",
+   "note": "error-code outside the enumerated 1..21"
+  },
+  {
+   "path": "tests/adversarial/_rt12-unknown-label.cbor",
+   "bytes": 165,
+   "sha256": "52d6bc305e239937d4aad25354837b3360f595b2f45789694ace5dd6d9312bb9",
+   "decision": "MALFORMED",
+   "layer": "L2",
+   "note": "a label the shape does not define"
+  },
+  {
+   "path": "tests/adversarial/_rt13-zero-digest-on-status3.cbor",
+   "bytes": 192,
+   "sha256": "9803f700e0d62378c8e6191edf2ec0c8581e99018d9c73d5012293dc0d0d1c49",
+   "decision": "MALFORMED",
+   "layer": "L3",
+   "note": "not-assessed status carrying a digest"
+  }
+ ],
+ "counts": {
+  "total": 13,
+  "admit": 0,
+  "no_verdict": 3,
+  "malformed": 8,
+  "rejected_at_L0": 1,
+  "rejected_L1_to_L3": 7
+ }
+}

@@ -146,6 +146,34 @@ if rep['disagreements']:
 print(f"mutation {rep['n']}: {rep['admissions']} admissions, "
       f"{rep['disagreements']} disagreements, {rep['agreements']} agreements")
 
+# 9. JSON reading view and CBOR wire form must decide identically
+import encoding_parity, io as _io, contextlib as _cl
+_buf = _io.StringIO()
+with _cl.redirect_stdout(_buf):
+    prc = encoding_parity.main()
+if prc != 0:
+    fails.append("JSON view and CBOR wire form disagree")
+print("encoding parity OK (JSON view == CBOR decision == stated decision)")
+
+# 10. the registry must describe the files as they actually are
+import build_registry
+with _cl.redirect_stdout(_buf):
+    build_registry.main()
+reg = json.load(open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), encoding='utf-8'))
+drift = []
+for e in reg['objects']:
+    p = os.path.join(ROOT, e['path'])
+    if not os.path.exists(p):
+        drift.append(f"missing {e['path']}"); continue
+    if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:
+        drift.append(f"changed {e['path']}")
+if len(reg['objects']) != 13:
+    drift.append(f"registry lists {len(reg['objects'])} objects, expected 13")
+if drift:
+    fails.extend(drift)
+print(f"registry OK ({len(reg['objects'])} objects, {reg['counts']['malformed']} malformed, "
+      f"{reg['counts']['admit']} admit)")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

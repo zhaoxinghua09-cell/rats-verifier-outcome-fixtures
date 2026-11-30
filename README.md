@@ -82,6 +82,17 @@ artefacts** (two of them in the note's prose, one a `CBORTag`-wrapped result rea
 `FINDINGS.md` lists them before and after. The layer at which each object is rejected is in
 `LAYERS.md` — the item `draft-sokolov-rats-aep-composition-05` asks every vector to state.
 
+Two further guards, because an index and a reading view are also things that can lie:
+
+```bash
+python tools/encoding_parity.py   # JSON reading view == CBOR wire form == stated decision
+python tools/build_registry.py    # regenerate cases/REGISTRY.json; run_checks verifies no drift
+```
+
+`cases/REGISTRY.json` is one machine-readable index of all 13 objects (path, bytes, sha256,
+decision, layer, why). `tools/run_checks.py` rebuilds it and fails if any file's hash or size
+no longer matches — so the index cannot describe a bundle that has moved.
+
 ## What is deliberately not here
 
 - No valid cryptographic signatures. Fixture signatures are placeholders and are **not**

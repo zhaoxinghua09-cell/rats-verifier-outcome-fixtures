@@ -1,0 +1,74 @@
+"""Build cases/REGISTRY.json — one machine-readable index of every object in this bundle.
+
+A reader (human or tool) should be able to enumerate the whole bundle without walking the
+directory: what each object is, its bytes, its decision, the layer it is rejected at, and one
+line of why. tools/run_checks.py verifies the registry against the actual files, so the index
+cannot drift from the artefacts it describes.
+"""
+import hashlib, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rp_decide
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+WHY = {
+    'cases/case-A1.cbor': ('REFUSE_DECIDED', None, 'signed status 2: a decision exists (digest mismatch, codes [11,15])'),
+    'cases/case-A2.cbor': ('NO_VERDICT_RETRY_LATER', None, 'signed status 3: no verdict in either direction; retry under a new transaction'),
+    'cases/case-B1.cbor': ('NO_VERDICT_FATAL', None, 'protocol error 1, retryable false: asserts nothing about the deployment'),
+    'tests/adversarial/_rt04-mixed.cbor': ('MALFORMED', 'L1', 'carries status and error-code in one map'),
+    'tests/adversarial/_rt05-status-string.cbor': ('MALFORMED', 'L2', 'status is the string "2", not integer 2'),
+    'tests/adversarial/_rt06-null-auth-decided.cbor': ('MALFORMED', 'L3', 'decided refusal with no established authorization digest'),
+    'tests/adversarial/_rt07-text-approved.cbor': ('NO_VERDICT_FATAL', None, 'message text says approved, code says failure: text loses'),
+    'tests/adversarial/_rt08-truncated.cbor': ('MALFORMED', 'L0', '40 bytes of a 381-byte object'),
+    'tests/adversarial/_rt09-tampered.cbor': ('REFUSE_DECIDED', None, 'one byte changed inside a placeholder signature: not detectable without cryptography (see FINDINGS.md)'),
+    'tests/adversarial/_rt10-incomplete-result.cbor': ('MALFORMED', 'L2', 'affirming status without evidence-digest'),
+    'tests/adversarial/_rt11-unknown-error-code.cbor': ('MALFORMED', 'L3', 'error-code outside the enumerated 1..21'),
+    'tests/adversarial/_rt12-unknown-label.cbor': ('MALFORMED', 'L2', 'a label the shape does not define'),
+    'tests/adversarial/_rt13-zero-digest-on-status3.cbor': ('MALFORMED', 'L3', 'not-assessed status carrying a digest'),
+}
+
+
+def sha(p):
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+def main():
+    entries = []
+    for rel, (decision, layer, why) in sorted(WHY.items()):
+        path = os.path.join(ROOT, rel)
+        try:
+            got = rp_decide.decide(rp_decide.load(path)[0])[0]
+        except Exception:
+            got = 'MALFORMED'   # bytes that cannot be decoded at all (L0)
+        entries.append({
+            'path': rel,
+            'bytes': os.path.getsize(path),
+            'sha256': sha(path),
+            'decision': got,
+            'layer': layer,
+            'note': why,
+        })
+    doc = {
+        'about': 'one index of every object in this bundle; verified by tools/run_checks.py',
+        'decisions': ['ADMIT', 'REFUSE_DECIDED', 'NO_VERDICT_RETRY_LATER', 'NO_VERDICT_RETRYABLE',
+                      'NO_VERDICT_FATAL', 'MALFORMED'],
+        'layers': {'L0': 'bytes', 'L1': 'shape', 'L2': 'fields', 'L3': 'consistency',
+                   'L4': 'appraisal', 'L5': 'policy'},
+        'objects': entries,
+        'counts': {
+            'total': len(entries),
+            'admit': sum(1 for e in entries if e['decision'] == 'ADMIT'),
+            'no_verdict': sum(1 for e in entries if e['decision'].startswith('NO_VERDICT')),
+            'malformed': sum(1 for e in entries if e['decision'] == 'MALFORMED'),
+            'rejected_at_L0': sum(1 for e in entries if e['layer'] == 'L0'),
+            'rejected_L1_to_L3': sum(1 for e in entries if e['layer'] in ('L1', 'L2', 'L3')),
+        },
+    }
+    with open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print(json.dumps(doc['counts'], ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

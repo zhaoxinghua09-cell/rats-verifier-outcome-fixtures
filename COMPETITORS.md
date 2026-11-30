@@ -3,12 +3,17 @@
 Written 2026-11-30; revised after reading the current texts (links checked anonymously on
 2026-11-30).
 
-The honest short version: **we are not the first to ask for negative test vectors.**
-`draft-sokolov-rats-aep-composition-05` asks for them, and
-`draft-elekula-rats-pqc-attestation-00` makes them a profile requirement. What we could not
-find anywhere is the *bytes* plus a *runnable* decision surface for the one question an RP
-actually has to answer: "may I act on what I just received, or do I have to say I don't know
-yet?"
+The honest short version, revised after reading items 13–15: **we are not the first to ask for
+negative test vectors, and we are not the first to state the rule.** `draft-sokolov-rats-aep-composition-05`
+asks for vectors, `draft-elekula-rats-pqc-attestation-00` makes them a profile requirement, and
+`draft-stafordtituss-agentic-mandate-evidence-01` states our principle almost verbatim at another
+seam ("a lost response is read as a failure"; "never treats missing evidence as success"). What
+none of the fifteen do is ship the *bytes* plus a *runnable* decision surface plus a *layer* per
+case — the answer to the one question an RP actually has: "may I act on what I just received, or
+do I have to say I don't know yet?"
+
+Being later than the principle is an advantage for us: a claim that three unrelated groups have
+independently converged is stronger than one we invented alone.
 
 | # | Work | What it does | What it does not do (our gap) |
 |---|------|--------------|-------------------------------|
@@ -24,6 +29,9 @@ yet?"
 | 10 | [draft-mih-scitt-agent-action-capsule-00](https://www.ietf.org/archive/id/draft-mih-scitt-agent-action-capsule-00.txt) | A capsule per verdict, recorded "for refusals, blocks, errors, and timeouts — not only for executed effects", with a five-state lifecycle (`planned`/`dispatched`/`confirmed`/`failed`/`reverted`) and the rule that `confirmed` without a `response_digest` is a verification failure. | Outside RATS, and it is the strongest *precedent* for our position: "an evidence trail that records only successes is survivorship-biased and cannot prove its gates ever fired". It governs an action log's own states, not the RATS result/error seam; our contribution is that sentence applied to the Verifier→RP payload. |
 | 11 | [draft-correctover-ccs-07](https://www.ietf.org/archive/id/draft-correctover-ccs-07.txt) | Fail-closed intake with structured errors (`INTAKE_MALFORMED`, `INTAKE_MISSING_FIELD`, `INTAKE_OVERFLOW`, `INTAKE_TIMEOUT`, `INTAKE_VERSION_UNSUPPORTED`) and per-code retry semantics (`retry_after`); "if intake fails for ANY reason, the system MUST NOT produce a receipt". | Same principle, different seam (tool invocation intake). Notably it *does* publish codes plus retry semantics — evidence that byte-level failure vocabulary is becoming normal, which weakens the "prose is enough" defence. |
 | 12 | [draft-dogru-cedulon-core-04](https://www.ietf.org/archive/id/draft-dogru-cedulon-core-04.txt) | "What is rejected is the countersignature, not the receipt: the verdict on the untouched issuer receipt MUST NOT change because an unattributable object was attached." | The boundary case that made us narrow our own extra-field rule: appended-outside-the-signature → discard the object, keep the verdict; inside the signed map → different bytes, reject. See `OBJECTIONS.md` §5. |
+| 13 | [draft-stafordtituss-agentic-mandate-evidence-01](https://www.ietf.org/archive/id/draft-stafordtituss-agentic-mandate-evidence-01.txt) (2026-11-23) | Three outcomes `preserved / violated / unresolved`; names the exact failure we are made of — "a gateway refusal is later read as an executed action, or a lost response is read as a failure"; requires "'nothing was executed' and 'the outcome is unknown'" to be "distinguishable from each other and from an executed action"; "it never treats missing evidence as success"; "a refusal by a gateway is therefore recorded as a 'not executed' statement signed by the gateway, never as an absence of records." | **The closest published statement of our principle, in a different working group (agent delegation).** Difference in kind, not wording: it governs call/effect records with an evaluation procedure over them; it ships no byte fixtures and no runnable decision surface; its three outcomes are legal states, whereas our six decisions are the *actions* an RP may take (including retryability). It is the best evidence that the principle is arriving independently — and it makes "prose is enough" harder to defend, not easier. |
+| 14 | [AWS Nitro Enclaves attestation document](https://docs.aws.amazon.com/enclaves/latest/user/verify-root.html) + [validation walkthrough](https://aws.amazon.com/blogs/compute/validating-attestation-documents-produced-by-aws-nitro-enclaves/) | Document is CBOR + COSE_Sign1; documented validation is decode → extract → verify chain → verify signature, and the blog separates **syntactic / semantic / cryptographic** validation, noting that a validated CA signature "is just the beginning". | Our **L0–L3 layers are the same idea applied to an outcome object** rather than to an attestation document — that is the useful thing AWS gives us: a hyperscaler stating that shape, meaning and cryptography are three different questions. What AWS does not give: any defined **failure wire shape**. Each consumer writes its own `ok` boolean, which is the collapse this bundle exists to make testable. |
+| 15 | [two-key-concept](https://gitlab.com/insomniac-vibelabs-group/two-key-concept) (public governance prototype) | "A missing, malformed, errored, or timed-out ballot does not count as yes"; "an abstention is not a yes"; a judge that cannot be attributed abstains. | Same rule at yet another seam (multi-judge AI approval). Cited as precedent for "abstention ≠ yes", not as a competitor: it has no attestation payload, no fixtures, no decision bytes. |
 
 ## Precedent outside this problem space (read, not merely cited)
 
@@ -54,6 +62,10 @@ byte fixtures for the Verifier→RP outcome seam, which is the narrow strip this
    and **two independently written surfaces** plus a 3000-mutant campaign that found seven
    defects in our own artefacts (`FINDINGS.md`). A single implementation agreeing with itself
    was never the evidence.
+7. **A machine-readable index** (`cases/REGISTRY.json`): path, bytes, sha256, decision, layer and
+   one line of why for all 13 objects, regenerated and re-verified on every run so it cannot
+   drift from the files it describes — plus **encoding parity**: the JSON reading view and the CBOR
+   wire form must decide identically (`tools/encoding_parity.py`).
 
 ## What this bundle does not claim
 
