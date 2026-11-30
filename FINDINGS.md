@@ -129,3 +129,22 @@ thread about something the code already settles.
 What it did *not* establish: that a given EAR-07 byte string is rejected at runtime. No Go toolchain on
 this machine, so the claim stays at "the code path returns an error for values outside the five", which
 is what line 72 does. Running it is the next step, and it belongs to someone who can build the module.
+
+### What we tried, and where it stopped
+
+An attempt to turn "read" into "run", kept in the record because a failed attempt that is not written
+down becomes a claim that was never tested:
+
+1. A portable Go toolchain was fetched (`go1.23.10`, windows/amd64) and runs — `go version` answered.
+2. `go build ./...` inside the module stops before compiling a line:
+   `go: downloading go1.26.10 (windows/amd64)` then
+   `dial tcp 142.251.33.209:443: ... proxy.golang.org` timeout. The module's own `go 1.26.10` directive
+   makes the toolchain fetch mandatory, and this network has no module-proxy access.
+3. The fallback — compile `trusttier.go` alone in GOPATH mode — needs `fxamacker/cbor/v2`, `veraison/go-cose`
+   and `huandu/xstrings` because the file carries `MarshalCBOR`; `proxy.golang.org` is unreachable and the
+   hand-vendoring step did not complete.
+
+So the tier-table finding stays a reading of `trusttier.go:59-72`, not an execution. What *is* executable
+evidence from this session: the build refusal above, which is a fact about outsiders building the
+reference implementation on a network without proxy access, and is worth knowing before anyone promises
+an interop run in a locked-down environment.
