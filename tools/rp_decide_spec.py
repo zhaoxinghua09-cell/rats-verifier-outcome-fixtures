@@ -144,7 +144,8 @@ def decide(obj, disabled=()):
 
 if __name__ == "__main__":
     import cbor2
-    raw = open(sys.argv[1], "rb").read()  # NOSONAR (operator-supplied fixture path, by design)
+    # operator-supplied fixture path: the path is the interface, read-only, offline
+    raw = open(sys.argv[1], "rb").read()  # NOSONAR
     o = cbor2.loads(raw) if sys.argv[1].endswith(".cbor") else json.loads(raw.decode())
     d, why = decide(o)
     print(json.dumps({"file": sys.argv[1], "decision": d, "detail": why, "impl": "spec"}, ensure_ascii=False))

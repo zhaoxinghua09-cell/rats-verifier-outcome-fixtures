@@ -111,6 +111,7 @@ def map_ear(claims):
 
 
 if __name__ == "__main__":
-    obj = json.load(open(sys.argv[1], encoding="utf-8"))  # NOSONAR (operator path, by design)
+    # operator-supplied claims-set path: the path is the interface
+    obj = json.load(open(sys.argv[1], encoding="utf-8"))  # NOSONAR
     b, why = map_ear(obj)
     print(json.dumps({"file": sys.argv[1], "bucket": b, "detail": why}, ensure_ascii=False))

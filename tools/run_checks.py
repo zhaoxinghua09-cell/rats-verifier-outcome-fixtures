@@ -185,7 +185,8 @@ reg = json.load(open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), encoding='utf
 drift = []
 for e in reg['objects']:
     p = os.path.join(ROOT, e['path'])
-    if not os.path.exists(p):  # NOSONAR (registry-derived path, offline tool)
+    # registry-derived path; stat()ing the files it names is this tool's job
+    if not os.path.exists(p):  # NOSONAR
         drift.append(f"missing {e['path']}"); continue
     if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:  # NOSONAR
         drift.append(f"changed {e['path']}")

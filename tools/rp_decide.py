@@ -28,7 +28,8 @@ REQUIRED_RESULT = {"status", "trustworthiness", "policy-id", "transaction-id",
 
 
 def load(path):
-    raw = open(path, "rb").read()  # NOSONAR (operator-supplied fixture path, by design)
+    # operator-supplied fixture path: the path is the interface, read-only, offline
+    raw = open(path, "rb").read()  # NOSONAR
     if path.endswith(".cbor"):
         return cbor2.loads(raw), raw
     return json.loads(raw.decode("utf-8")), raw
