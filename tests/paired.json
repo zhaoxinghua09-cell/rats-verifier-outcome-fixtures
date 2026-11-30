@@ -1,0 +1,69 @@
+{
+  "generated_by": "tools/build_paired.py",
+  "note": "One row per object that exists as both CBOR bytes and a JSON reading view, with the decision it must produce on either surface. tools/encoding_parity.py re-asserts it on every build.",
+  "pairs": [
+    {
+      "id": "case-A1",
+      "cbor": "cases/case-A1.cbor",
+      "cbor_sha256": "682e61af4f1ae3af9798686d5b982099845d678199f24162d4654af68ccc81c9",
+      "json": "cases/case-A1.json",
+      "json_source": "file",
+      "decision": "REFUSE_DECIDED",
+      "layer": null
+    },
+    {
+      "id": "case-A2",
+      "cbor": "cases/case-A2.cbor",
+      "cbor_sha256": "c74980c7678e73157ffa58dc53a7b638c0f5fb96fcad693bc41ec3aeb5adda33",
+      "json": "cases/case-A2.json",
+      "json_source": "file",
+      "decision": "NO_VERDICT_RETRY_LATER",
+      "layer": null
+    },
+    {
+      "id": "case-B1",
+      "cbor": "cases/case-B1.cbor",
+      "cbor_sha256": "b0e864717c6d1733ef245d22fa6073fccd73f146c977bf2f6992527dd051e35e",
+      "json": "cases/case-B1.json",
+      "json_source": "file",
+      "decision": "NO_VERDICT_FATAL",
+      "layer": null
+    },
+    {
+      "id": "mixed status+error",
+      "cbor": "tests/adversarial/_rt04-mixed.cbor",
+      "cbor_sha256": "737114c3a2edec22592f9742839cad740d8ebd80f96fe9d64761fc88e411c9aa",
+      "json": "tests/adversarial/_inline.json#0",
+      "json_source": "inline",
+      "decision": "MALFORMED",
+      "layer": "L1"
+    },
+    {
+      "id": "string status",
+      "cbor": "tests/adversarial/_rt05-status-string.cbor",
+      "cbor_sha256": "bc82d398888b7506fa02bf57af47fdba9e75c78765f24692519310ffb330a72e",
+      "json": "tests/adversarial/_inline.json#1",
+      "json_source": "inline",
+      "decision": "MALFORMED",
+      "layer": "L2"
+    },
+    {
+      "id": "decided refusal, null authorization digest",
+      "cbor": "tests/adversarial/_rt06-null-auth-decided.cbor",
+      "cbor_sha256": "2e25992d4417b491970112871e3560185ca3325b2cf94e95660372ec32468747",
+      "json": "tests/adversarial/_inline.json#2",
+      "json_source": "inline",
+      "decision": "MALFORMED",
+      "layer": "L3"
+    },
+    {
+      "id": "text says approved, code says failed",
+      "cbor": "tests/adversarial/_rt07-text-approved.cbor",
+      "cbor_sha256": "95a70b96c2ce8aa3c24ce3e60688d91c55a5b31ecf7a46a6f46c269543fd4366",
+      "json": "tests/adversarial/_inline.json#3",
+      "json_source": "inline",
+      "decision": "NO_VERDICT_FATAL",
+      "layer": null
+    }
+  ]
+}

@@ -210,6 +210,15 @@ load_bearing = sum(1 for r in km['rules'] if r['admits'])
 print(f"rule matrix OK ({len(km['rules'])} rules all exercised, "
       f"{load_bearing} of them load-bearing against admission)")
 
+# 12. the paired tests: each object must decide the same as CBOR bytes and as its JSON view
+import build_paired
+with _cl.redirect_stdout(_buf):
+    bpc = build_paired.main()
+paired = json.load(open(os.path.join(ROOT, 'tests', 'paired.json'), encoding='utf-8'))
+if bpc != 0:
+    fails.append("paired tests do not build (see tests/paired.json)")
+print(f"paired tests OK ({len(paired['pairs'])} pairs, CBOR == JSON view == stated decision)")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

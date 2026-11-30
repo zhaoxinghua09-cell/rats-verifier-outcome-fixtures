@@ -22,6 +22,8 @@ protocol or scope — only one sentence on mutual exclusivity.
 | `cases/case-B1` | protocol error, code 1 | `NO_VERDICT_FATAL` | a protocol error asserts nothing about the deployment |
 | `tests/expected.json` | 5 adversarial objects | mixed status+error, string status, null digest, text-only approval, truncated bytes | each must be `MALFORMED` or no-verdict, never admission |
 | `tests/adversarial/_rt10…_rt21` | 12 adversarial byte objects | missing evidence-digest; error code outside 1..21; unknown extra label; status 3 carrying a digest; mixed label spellings; empty map; status 4; affirming with failure codes; refusal without a reason; an unattributable numeric label; an error field with no error-code; an evidence-digest that is 16 octets, not the 32 §9.3 fixes | each is caught by a distinct rule — the mapping is in `tests/kill_matrix.json` |
+`tests/paired.json` is the pairing that "paired tests" asks for: the same object as CBOR bytes and as its JSON reading view, each row carrying the decision it must produce, all seven pairs re-checked on every run.
+
 | `tests/ear/` | 10 EAR claims-sets + `tests/ear_boundary.json` | affirming / warning 33 / contraindicated / incomplete 127 / none 0 / unknown 1 / out-of-range / self-contradictory / no-status / text-lies | what an EAR consumer lands on, via `tools/ear_map.py` |
 
 Every case exists twice: as CBOR bytes (the wire form) and as a JSON view that pairs 1:1 with
