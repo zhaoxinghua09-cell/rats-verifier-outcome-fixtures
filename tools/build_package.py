@@ -9,8 +9,13 @@ nothing in it needs anything beyond Python 3.10+ and `cbor2`.
     python tools/build_package.py --check    -> also verify the zip it just wrote, by extracting
                                                it to a temp dir and running the checks there
 
-Deterministic on purpose: fixed timestamps and sorted order, so two people building the same
-commit get byte-identical archives and can compare hashes.
+Reproducible in content, not necessarily in bytes: fixed timestamps and sorted order mean two
+builds of the same commit contain the same files with the same per-file hashes, and the
+SHA256SUMS inside them is byte-identical. The archive's own hash can still differ between
+machines, because deflate output is implementation-dependent — measured on 2026-12-01: one
+commit (00938ed) produced 68 443 bytes of the same content on Windows/Python 3.12 and on
+Linux/Python 3.12, zipped to two different archive hashes (ddd49fb7... vs 2d93db31...).
+Identity therefore rests on SHA256SUMS and the per-file hashes, not on the zip's hash.
 """
 import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile, zipfile
 
