@@ -10,7 +10,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import rp_decide
 
 def sha(p):
-    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    # p comes from our own cases/REGISTRY.json, which run_checks.py also verifies;
+    # offline, read-only tool, no privilege boundary crossed. Reviewed, not ignored.
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest()  # NOSONAR
 
 fails = []
 
@@ -102,7 +104,8 @@ import ear_map
 ear_cases = json.load(open(os.path.join(ROOT, 'tests', 'ear_expected.json'), encoding='utf-8'))
 ef = 0
 for c in ear_cases['cases']:
-    obj = json.load(open(os.path.join(ROOT, 'tests', 'ear', c['file']), encoding='utf-8'))
+    obj = json.load(open(os.path.join(ROOT, 'tests', 'ear', c['file']),  # NOSONAR
+                         encoding='utf-8'))
     got, why = ear_map.map_ear(obj)
     if got != c['bucket']:
         fails.append(f"ear {c['file']}: expected {c['bucket']}, got {got} ({why})")
@@ -182,9 +185,9 @@ reg = json.load(open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), encoding='utf
 drift = []
 for e in reg['objects']:
     p = os.path.join(ROOT, e['path'])
-    if not os.path.exists(p):
+    if not os.path.exists(p):  # NOSONAR (registry-derived path, offline tool)
         drift.append(f"missing {e['path']}"); continue
-    if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:
+    if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:  # NOSONAR
         drift.append(f"changed {e['path']}")
 # expected count is derived, not typed in: a hand-maintained number is a number that goes stale
 expected = len(build_registry.WHY)

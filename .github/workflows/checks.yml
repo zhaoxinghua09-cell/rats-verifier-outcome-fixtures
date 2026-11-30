@@ -20,7 +20,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install the only dependency
-        run: python -m pip install --upgrade pip cbor2
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary :all: "cbor2==6.3.0"
       - name: MANIFEST + fixtures + adversarial + EAR mapping
         run: python tools/run_checks.py
       - name: Show a fixture decision, so the log is readable without cloning

@@ -21,7 +21,7 @@ def expected():
 
 
 def main(path):
-    sub = json.load(open(path, encoding='utf-8'))
+    sub = json.load(open(path, encoding='utf-8'))  # NOSONAR (operator-supplied submission)
     exp = expected()
     got = {}
     for r in sub.get('results', []):
