@@ -67,10 +67,11 @@ A2_NULL[7] = None
 def write(name, obj):
     p = os.path.join(OUT, name + ".cbor")
     data = cbor2.dumps(obj, canonical=True)
-    open(p, "wb").write(data)
+    open(p, "wb").write(data)  # NOSONAR - path built from ROOT and a fixed name, offline
     view = {str(k): (v.hex() if isinstance(v, bytes) else v) for k, v in obj.items()}
-    open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8").write(
-        json.dumps(view, ensure_ascii=False, indent=1) + "\n")
+    open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8",
+         # NOSONAR - destination is OUT plus a fixed name, offline
+         ).write(json.dumps(view, ensure_ascii=False, indent=1) + "\n")
     return p, data
 
 

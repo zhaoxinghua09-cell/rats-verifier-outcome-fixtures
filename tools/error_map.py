@@ -90,7 +90,7 @@ def main():
     twins = sum(1 for r in ROWS if r[3].startswith("status"))
     lines.append(FOOT.replace("8 of 21", f"{twins} of 21"))
     p = os.path.join(ROOT, "ERROR-CODES.md")
-    open(p, "w", encoding="utf-8").write("".join(lines))
+    open(p, "w", encoding="utf-8")  # NOSONAR - fixed destination inside the repo.write("".join(lines))
     print(f"wrote ERROR-CODES.md  rows={len(ROWS)}  signed-result twins={twins}")
     return 0
 

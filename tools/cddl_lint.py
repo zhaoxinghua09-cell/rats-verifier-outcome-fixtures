@@ -33,7 +33,7 @@ LEVELS = {"measured", "asserted", "unmeasured"}
 
 
 def load(path):
-    raw = open(path, "rb").read()
+    raw = open(path, "rb").read()  # NOSONAR - path is an operator-supplied CLI argument, read-only, offline (see THREAT-MODEL.md)
     if path.endswith(".cbor"):
         return cbor2.loads(raw)
     return json.loads(raw.decode("utf-8"))
