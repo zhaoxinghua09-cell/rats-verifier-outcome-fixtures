@@ -26,6 +26,7 @@ EDGES = [
     (32, 'WARN_DECIDED', 'warning, first of range'),
     (95, 'WARN_DECIDED', 'warning, last of range'),
     (96, 'REFUSE_DECIDED', 'contraindicated, first of range'),
+    (99, 'REFUSE_DECIDED', 'AR4SI names this one: cryptographic validation of the Evidence failed; the reference parser rejects the value outright (veraison/ear trusttier.go:59-72)'),
     (126, 'REFUSE_DECIDED', 'AR4SI contraindicated, second to last'),
     (127, 'NO_VERDICT_RETRY_LATER', 'overloaded: AR4SI calls 127 contraindicated, EAR calls 127 incomplete (taken as incomplete)'),
     (128, 'NO_VERDICT_RETRY_LATER', 'outside the signed 8-bit code space'),

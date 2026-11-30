@@ -86,6 +86,12 @@
    "why": "contraindicated, first of range"
   },
   {
+   "ear_status": 99,
+   "expected": "REFUSE_DECIDED",
+   "got": "REFUSE_DECIDED",
+   "why": "AR4SI names this one: cryptographic validation of the Evidence failed; the reference parser rejects the value outright (veraison/ear trusttier.go:59-72)"
+  },
+  {
    "ear_status": 126,
    "expected": "REFUSE_DECIDED",
    "got": "REFUSE_DECIDED",

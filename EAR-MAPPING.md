@@ -61,7 +61,7 @@ The ten reference claims-sets and their expected buckets are in `tests/ear/` and
 
 ## Range edges, checked one at a time
 
-`tests/ear_boundary.json` holds 17 single-value vectors: both ends of every AR4SI range
+`tests/ear_boundary.json` holds 18 single-value vectors: both ends of every AR4SI range
 (−128, −97, −96, −33, −32, −2, −1, 0, 1, 2, 31, 32, 95, 96, 126, 127, 128). The expected
 bucket for each was written from the published text, not copied out of `ear_map.py`, and
 `tools/run_checks.py` re-runs them every build. The first run found a real defect: `ear_status = −1`
@@ -97,11 +97,11 @@ for the details claims (unchanged), and the `ear_components_bound` comment still
 contraindicated (96) and incomplete (1) tiers" while coding 1 as `could-not-determine` (unchanged).
 A revision that silently moved one of those would have invalidated every EAR vector here, so the
 check is re-run rather than assumed: `tests/ear_boundary.json` reads the tiers by value, not by
-revision number, and `tools/run_checks.py` re-asserts all 17 edges on every build.
+revision number, and `tools/run_checks.py` re-asserts all 18 edges on every build.
 
 The same drill was run for AR4SI on 2026-11-30: the citation moved from `-10` to
 `draft-ietf-rats-ar4si-11` (published 2026-10-30) after re-reading §2.3.2, §2.3.4 and §3.2.
 The range boundaries did **not** move (`2..31`, `-2..-32`, `32..95`, `-33..-96`, `96..127`,
-`-97..-128`, `0`, `1`, `-1`), so all 17 boundary vectors keep their expected buckets. What
+`-97..-128`, `0`, `1`, `-1`), so the range edges keep their expected buckets (the one addition is `99`, singled out below). What
 `-11` did add is the self-contradiction on `127` documented above, which strengthens the
 case for stating the resolution instead of leaving it in code.

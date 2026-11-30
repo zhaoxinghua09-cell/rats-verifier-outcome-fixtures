@@ -95,9 +95,9 @@ all actionable by their authors and none of them an accusation:
 `TrustTierFromInt` returns `not a valid TrustTier value: %d` for anything else. AR4SI-11 defines
 *intervals* (2..31 affirming, 32..95 warning, 96..127 contraindicated), and §2.3.4 gives interior
 values meaning — `99: Cryptographic validation of the Evidence has failed`, for instance. To this
-parser an EAR carrying `99`, `126` or `97` is a parse error. Our 17 range-edge vectors specify what an
-RP should do with exactly those values, so on this point the two surfaces disagree by construction, and
-the disagreement is the useful part.
+parser an EAR carrying `99`, `126` or `97` is a parse error. Our 18 range-edge vectors specify what an RP should do with exactly those values — `99` now has its
+own vector (`REFUSE_DECIDED`), so the disagreement is executable rather than textual: the same number
+decides "refuse" here and "cannot parse" there.
 
 **2. `127` is accepted, and the profile name still says rev04.** `trusttier.go:38` defines
 `TrustTierIncomplete = TrustTier{127}`, while `attestation_result.go:24` still advertises

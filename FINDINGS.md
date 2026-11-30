@@ -92,7 +92,7 @@ came out of the text, one out of the range table, one out of our own check suite
 | 127 is two different things | AR4SI 96–127 vs EAR §3.2 `incomplete = 127` | — | silently resolved to EAR; now written down as a resolution, with the AR4SI reading stated |
 | the object count was typed by hand | `tools/run_checks.py` | `!= 20` next to the message "expected 13" | the number was maintained by editing it; a check whose expectation is a literal is a check that goes stale — the count is now derived from the registry source |
 
-What the range edges bought: `tests/ear_boundary.json` (17 vectors) is the first place in this
+What the range edges bought: `tests/ear_boundary.json` (18 vectors) is the first place in this
 bundle where a number is checked at both ends of its range instead of in the middle. It caught
 `−1` on the first run.
 
