@@ -47,4 +47,11 @@ extra field is *inside* the signed map: then the bytes are no longer the shape t
 
 Each fixture ships with its CBOR bytes, SHA-256, and an RP decision function whose output is the *only* thing an RP may act on.
 
+**Encoding, stated because prose alone misled a second reader.** On the wire the digests are
+**byte strings** (hex text appears only in a JSON view); `transaction-id` is text or a byte
+string, and it may be **null** in an error map when the transaction is unknown. A second
+implementation written from the paragraph above rejected a conforming object for exactly these
+two reasons before it was corrected (`FINDINGS.md`). Field names without encodings are an
+incomplete shape definition, so this sentence belongs in the note rather than in a README.
+
 **Boundary.** Proposed framing, not a WG position, not a request to change the draft; no claim that the current text forbids these collapses — it does not yet state the disjointness requirement explicitly, which is the only change this note argues for.

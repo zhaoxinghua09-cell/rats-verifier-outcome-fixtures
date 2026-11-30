@@ -1,0 +1,16 @@
+{
+ "n": 3000,
+ "seed": 20261130,
+ "decisions": {
+  "REFUSE_DECIDED": 131,
+  "UNDECODABLE": 1756,
+  "NO_VERDICT_FATAL": 206,
+  "MALFORMED": 775,
+  "NO_VERDICT_RETRY_LATER": 132
+ },
+ "agreements": 3000,
+ "disagreements": 0,
+ "admissions": 0,
+ "admit_samples": [],
+ "disagreement_samples": []
+}

@@ -47,6 +47,18 @@ def normalize(obj):
     return {labels.get(k, k): v for k, v in obj.items()}
 
 
+def _is_id(v):
+    """Identifiers travel as text or as a byte string, depending on the encoding."""
+    return (isinstance(v, (bytes, bytearray)) and len(v) > 0) or (isinstance(v, str) and v != "")
+
+
+def _is_digest(v):
+    """A digest is a non-empty byte string on the wire, hex text in the JSON view."""
+    if isinstance(v, (bytes, bytearray)):
+        return len(v) > 0
+    return isinstance(v, str) and v != "" and all(c in "0123456789abcdefABCDEF" for c in v)
+
+
 def decide(obj_in):
     """Return (decision, detail). Pure function; no I/O, no text parsing."""
     obj = normalize(obj_in)
@@ -61,6 +73,14 @@ def decide(obj_in):
             return "MALFORMED", "error object carries fields outside section 14.1"
         if not isinstance(obj["error-code"], int) or not isinstance(obj["retryable"], bool):
             return "MALFORMED", "error-code/retryable wrong type"
+        # the remaining §14.1 fields are optional but typed: an untyped field is an
+        # object we cannot claim to have parsed, not a field we may ignore
+        if "version" in obj and type(obj["version"]) is not int:
+            return "MALFORMED", "version must be an integer"
+        if "transaction-id" in obj and not (obj["transaction-id"] is None or _is_id(obj["transaction-id"])):
+            return "MALFORMED", "transaction-id must be null or an identifier"
+        if "message" in obj and not isinstance(obj["message"], str):
+            return "MALFORMED", "message must be text"
         if not 1 <= obj["error-code"] <= 21:
             return "MALFORMED", f"error-code {obj['error-code']} is outside the enumerated 1..21"
         return ("NO_VERDICT_RETRYABLE" if obj["retryable"] else "NO_VERDICT_FATAL"), f"error-code {obj['error-code']}"
@@ -73,6 +93,25 @@ def decide(obj_in):
         st = obj["status"]
         if type(st) is not int or st not in (1, 2, 3):
             return "MALFORMED", f"status must be integer 1/2/3, got {st!r}"
+        # typed fields: a wrapped or retyped value is a different object, not a field
+        # whose type we may skip. Checked in a fixed order so details are stable.
+        for name in ("policy-id",):
+            if not isinstance(obj[name], str):
+                return "MALFORMED", f"{name} must be text"
+        for name in ("trustworthiness", "admission-target"):
+            if not isinstance(obj[name], dict):
+                return "MALFORMED", f"{name} must be a map"
+        for name in ("appraisal-request-digest", "evidence-digest"):
+            if not _is_digest(obj[name]):
+                return "MALFORMED", f"{name} must be a non-empty digest"
+        if not _is_id(obj["transaction-id"]):
+            return "MALFORMED", "transaction-id must be an identifier"
+        for name in ("epoch-status", "verifier-evidence-time"):
+            if type(obj[name]) is not int:
+                return "MALFORMED", f"{name} must be an integer"
+        auth = obj.get("authorization-digest")
+        if auth is not None and not _is_digest(auth):
+            return "MALFORMED", "authorization-digest must be null or a digest"
         codes = obj.get("reason-codes")
         if not isinstance(codes, list) or not all(type(c) is int for c in codes):
             return "MALFORMED", "reason-codes must be an integer array"

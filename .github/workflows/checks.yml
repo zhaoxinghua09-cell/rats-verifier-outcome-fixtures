@@ -37,3 +37,7 @@ jobs:
           set -e
           if [ "$rc" -eq 0 ]; then echo "control should have been rejected"; exit 1; fi
           echo "rejected as required (exit $rc)"
+      - name: Two independent surfaces agree
+        run: python tools/differential.py
+      - name: Mutation campaign - no mutant may be admitted
+        run: python tools/fuzz_mutate.py 3000

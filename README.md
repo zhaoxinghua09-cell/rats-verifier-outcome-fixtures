@@ -68,6 +68,20 @@ Seven fixed cases, one decision each, checked mechanically; `CONFORMANCE.md` has
 `tests/submissions/_negative_control.json` is deliberately wrong and must be rejected (it is:
 one mismatch printed, one omitted case reported missing, exit 1).
 
+## Two surfaces, one rule (and what they found)
+
+```bash
+python tools/differential.py     # both implementations, same objects -> must agree
+python tools/fuzz_mutate.py 3000 # deterministic byte mutation -> no mutant may admit
+```
+
+`tools/rp_decide.py` and `tools/rp_decide_spec.py` share no code: the second was written from
+the rule to check that the fixtures are decidable by a reader, not only by the author. They
+disagreed 5/17 on first contact and 6/3000 under mutation; **all seven were defects in our own
+artefacts** (two of them in the note's prose, one a `CBORTag`-wrapped result read as a decision).
+`FINDINGS.md` lists them before and after. The layer at which each object is rejected is in
+`LAYERS.md` — the item `draft-sokolov-rats-aep-composition-05` asks every vector to state.
+
 ## What is deliberately not here
 
 - No valid cryptographic signatures. Fixture signatures are placeholders and are **not**

@@ -38,17 +38,15 @@ for c in exp['fixtures']:
         ok += 1
 print(f"fixtures {ok}/{len(exp['fixtures'])} match expected decisions")
 
-# 3. adversarial objects
-adv = [
-    ("mixed status+error", {"status": 2, "error-code": 15, "reason-codes": [15], "retryable": False}, "MALFORMED"),
-    ("string status", {"status": "2", "reason-codes": [15]}, "MALFORMED"),
-    ("decided refusal, null authorization digest",
-     {"status": 2, "reason-codes": [11, 15], "authorization-digest": None, "policy-id": "p",
-      "transaction-id": "00", "trustworthiness": {}, "admission-target": {}, "epoch-status": 1,
-      "evidence-digest": "00", "appraisal-request-digest": "00", "verifier-evidence-time": 1}, "MALFORMED"),
-    ("text says approved, code says failed",
-     {1: 1, 2: 15, 4: "appraisal approved by verifier", 5: False}, "NO_VERDICT_FATAL"),
-]
+# 3. adversarial objects (single source: tests/adversarial/_inline.json, shared with
+#    tools/differential.py so the two surfaces are compared on the same objects)
+inline = json.load(open(os.path.join(ROOT, 'tests', 'adversarial', '_inline.json'), encoding='utf-8'))
+adv = []
+for e in inline:
+    body = e['body']
+    if e['labels'] == 'int':
+        body = {int(k): v for k, v in body.items()}
+    adv.append((e['name'], body, e['expected']))
 passed = 0
 for name, obj, want in adv:
     got, why = rp_decide.decide(obj)
@@ -126,6 +124,27 @@ if r2.returncode == 0:
     fails.append("submission harness accepted the deliberately wrong control")
 print(f"submission harness: self-check {'accepted' if r1.returncode == 0 else 'REJECTED'}, "
       f"wrong control {'REJECTED' if r2.returncode != 0 else 'ACCEPTED (bad)'}")
+
+# 7. two independently written surfaces must agree on every curated object
+import differential
+rows = differential.objects()
+dis = [n for n, o in rows if rp_decide.decide(o)[0] != __import__('rp_decide_spec').decide(o)[0]]
+if dis:
+    fails.append(f"surfaces disagree on: {', '.join(dis)}")
+print(f"two surfaces agree on {len(rows) - len(dis)}/{len(rows)} objects")
+
+# 8. mutation campaign: no single-byte change may produce an admission
+import io, contextlib, fuzz_mutate
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    frc = fuzz_mutate.main(3000)
+rep = json.load(open(os.path.join(ROOT, 'tests', 'fuzz_report.json'), encoding='utf-8'))
+if frc != 0 or rep['admissions']:
+    fails.append(f"mutation campaign admitted {rep['admissions']} mutant(s)")
+if rep['disagreements']:
+    fails.append(f"mutation campaign: {rep['disagreements']} surface disagreement(s)")
+print(f"mutation {rep['n']}: {rep['admissions']} admissions, "
+      f"{rep['disagreements']} disagreements, {rep['agreements']} agreements")
 
 if fails:
     print("\nFAIL:")

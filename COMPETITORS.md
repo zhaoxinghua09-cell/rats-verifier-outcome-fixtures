@@ -50,6 +50,10 @@ byte fixtures for the Verifier→RP outcome seam, which is the narrow strip this
    submission and `tools/verify_submission.py` accepts or rejects it mechanically; the
    deliberately wrong control submission is rejected with the mismatch printed. We have no
    third-party submission yet, and the repository says so rather than implying one.
+6. **The layer, not just the verdict** (`LAYERS.md`), which item ③ asks every vector to state —
+   and **two independently written surfaces** plus a 3000-mutant campaign that found seven
+   defects in our own artefacts (`FINDINGS.md`). A single implementation agreeing with itself
+   was never the evidence.
 
 ## What this bundle does not claim
 

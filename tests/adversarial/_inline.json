@@ -1,0 +1,20 @@
+[
+ {"name": "mixed status+error",
+  "labels": "str",
+  "body": {"status": 2, "error-code": 15, "reason-codes": [15], "retryable": false},
+  "expected": "MALFORMED"},
+ {"name": "string status",
+  "labels": "str",
+  "body": {"status": "2", "reason-codes": [15]},
+  "expected": "MALFORMED"},
+ {"name": "decided refusal, null authorization digest",
+  "labels": "str",
+  "body": {"status": 2, "reason-codes": [11, 15], "authorization-digest": null, "policy-id": "p",
+           "transaction-id": "00", "trustworthiness": {}, "admission-target": {}, "epoch-status": 1,
+           "evidence-digest": "00", "appraisal-request-digest": "00", "verifier-evidence-time": 1},
+  "expected": "MALFORMED"},
+ {"name": "text says approved, code says failed",
+  "labels": "int",
+  "body": {"1": 1, "2": 15, "4": "appraisal approved by verifier", "5": false},
+  "expected": "NO_VERDICT_FATAL"}
+]
