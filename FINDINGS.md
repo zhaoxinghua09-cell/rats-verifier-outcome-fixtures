@@ -189,3 +189,17 @@ it is due — it is an ally on that one point.
 Caveat recorded rather than glossed: the two checkouts were not downloaded. The read came through the GitHub
 contents API, which returns the current file verbatim, so the quotes are exact; but "read at a distance" is
 what it is, and it is labelled as such in the comparison table.
+
+Addendum — what a link check may claim (2026-12-01)
+
+The bench used to fetch competitor pages over HTML. On this host `https://github.com/veraison/ear/issues/71`
+times out at the TCP level while `https://api.github.com/repos/veraison/ear/issues/71` returns 200 in the
+same minute; separately, github.com refuses automated fetching outright (`robots.txt`). Two different facts,
+and the bench was reporting them as one.
+
+The corrected position: an automated check may only assert that the **API** answer is live, because that is
+what automation is permitted to ask. Reader-facing HTML is verified by opening it, not by asserting a
+heartbeat. Saying "all competitor links return 200" when one of them was never fetched would be the same
+species of error this repository is built to avoid — a claim that outruns its evidence.
+
+So the preset now asks the API, and the distinction is written down instead of hidden behind a retry count.

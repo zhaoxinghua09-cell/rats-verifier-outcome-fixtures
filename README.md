@@ -137,3 +137,7 @@ The `127` reading and whether an interop comparison is wanted at all are now put
 whose parser hits this first: https://github.com/veraison/ear/issues/73 (refs #71, #72). If the answer
 there is that `127` should be read as a contraindication, the change here is one line; the point of
 asking in public is that the answer is recorded next to the code that has to live with it.
+
+> Link checks here ask the GitHub API, not the HTML page. github.com refuses automated fetching
+> (`robots.txt`) and times out from some networks; the API is what automation may verify. Reader-facing
+> page links in this repository have been opened by hand. See `FINDINGS.md`, addendum of 2026-12-01.
