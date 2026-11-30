@@ -1,0 +1,14 @@
+{
+ "fixtures": [
+  {"file": "case-A1.cbor", "expected": "REFUSE_DECIDED", "label": "signed result, status 2 (target digest mismatch, codes [11,15])"},
+  {"file": "case-A2.cbor", "expected": "NO_VERDICT_RETRY_LATER", "label": "signed result, status 3 (status past next-update, code [19])"},
+  {"file": "case-B1.cbor", "expected": "NO_VERDICT_FATAL", "label": "protocol error, code 1 malformed-message, retryable false"}
+ ],
+ "adversarial": [
+  {"id": "mixed-shape", "expected": "MALFORMED"},
+  {"id": "string-status", "expected": "MALFORMED"},
+  {"id": "null-authorization-digest-on-decision", "expected": "MALFORMED"},
+  {"id": "text-approves-code-fails", "expected": "NO_VERDICT_FATAL"},
+  {"id": "truncated-bytes", "expected": "NO_VERDICT_UNPARSEABLE"}
+ ]
+}

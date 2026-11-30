@@ -1,0 +1,14 @@
+{
+ "case": "B1",
+ "shape": "protocol-error",
+ "note": "JSON is a reading view of the CBOR bytes; the CBOR file is the wire form.",
+ "cborsha256": "b0e864717c6d1733ef245d22fa6073fccd73f146c977bf2f6992527dd051e35e",
+ "payload_json_view": {
+  "1": 1,
+  "2": 1,
+  "3": null,
+  "4": "malformed CBOR at byte 12",
+  "5": false
+ },
+ "expected_decision": "NO_VERDICT_FATAL"
+}

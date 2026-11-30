@@ -1,0 +1,32 @@
+# Verifier behaviour when appraisal does not affirm
+### Three outcomes, two wire shapes, one rule
+*Note for Kayode O. Elekula on draft-elekula-rats-ai-model-admission-00 · Xinghua Zhao (individual expert) · 30 Nov 2026 · one page*
+
+**The rule.** An RP must never have to infer a verdict from transport. Exactly two wire shapes are allowed, and they are disjoint:
+
+1. **a signed Attestation Result** whenever the Verifier reached a *decision* — including every non-affirming and not-assessed decision (§9.3);
+2. **a protocol Error object** (§14.1) whenever the Verifier produced *no decision* — malformed, untrusted, unavailable, internal.
+
+No third shape exists: never HTTP 200 with an unsigned error, never a signed result carrying an error code, never silence. §11.6/§14.3 already say HTTP status does not carry appraisal meaning; the same argument applies to the presence or absence of a signed result — which is why the two shapes must be provably disjoint rather than merely "usually" distinct.
+
+**Case A — signed, non-affirming or not assessed (`status = 2 | 3`).** Appraisal ran. The Verifier is accountable for the result it signed, so the same submodule (labels 1–11 of §9.3) is used in all three statuses. What differs is only *why*, and it must be readable without parsing prose:
+
+- `2` **non-affirming** — a required check failed. `reason-codes` carries the failing §14 code(s); `appraisal-failed (15)` is the umbrella, never the only code when a more specific one applies (`measurement-incomplete 14`, `digest-mismatch 11`, `authorization-revoked 18`, …).
+- `3` **not assessed** — the Verifier could not complete appraisal (e.g. status unreachable at `next-update`, `status-unavailable 19`; or an indeterminate input). Nothing about the deployment has been established, in either direction.
+
+RP behaviour differs accordingly: `2` → decided refusal, record codes, do **not** retry the same transaction; `3` → no verdict, no admission, retry under a new transaction once the missing input is obtainable. Neither maps to "admit"; neither may be cached as an admission outcome.
+
+**Case B — protocol Error, no result.** §14.1 map with `error-code`, `transaction-id` (when known), `retryable`, diagnostics only. It asserts nothing about the deployment: no status, no target, no digests, no trustworthiness. RP records *no admission outcome*; it may retry only if `retryable` and local policy allow, and it must not reuse the consumed transaction.
+
+**What must not collapse.** The three events are separately recorded, separately acted on, and separately auditable: (i) affirming result, (ii) signed non-affirming / not-assessed result, (iii) protocol failure. One status enum, one HTTP code, one boolean `ok`, or one log line with a string reason collapses them. Two failure modes follow from that collapse and both are silent: **absence read as approval** (a dropped/timeout response treated as "no objection"), and **failure read as evidence** (a `not assessed` message quoted later as "the Verifier examined it").
+
+**What fits neither shape** (raised in review): a reply that is neither a well-formed result nor a well-formed error is **malformed** — rejected before any outcome is recorded, never coerced into one shape; a transport timeout is **no verdict**, not a synthesised error object, and is retried under a new transaction with a bound; diagnostic `message` text is never an input to a decision, only the code and `retryable` are; and the disjointness is testable by construction, not by convention — a parser that accepts an object holding both a status and an error-code fails its own conformance test (the fixtures include exactly that object, and it must be rejected).
+
+**Two paired fixtures** (non-normative, illustrative; JSON shown for reading, CBOR is the wire form):
+*A1* — signed `status 2`, target digest mismatch, codes `[11, 15]`, trustworthiness `measured` only where §7.6/§7.7 hold.
+*A2* — signed `status 3`, status object past `next-update`, codes `[19]`, no verdict.
+*B1* — protocol error `1 malformed-message`, `retryable false`, no result object.
+
+Each fixture ships with its CBOR bytes, SHA-256, and an RP decision function whose output is the *only* thing an RP may act on.
+
+**Boundary.** Proposed framing, not a WG position, not a request to change the draft; no claim that the current text forbids these collapses — it does not yet state the disjointness requirement explicitly, which is the only change this note argues for.

@@ -1,0 +1,26 @@
+[
+ {
+  "case": "A1",
+  "shape": "signed-attestation-result",
+  "cbor": "case-A1.cbor",
+  "cbor_sha256": "682e61af4f1ae3af9798686d5b982099845d678199f24162d4654af68ccc81c9",
+  "cbor_bytes": 381,
+  "expected_decision": "REFUSE_DECIDED"
+ },
+ {
+  "case": "A2",
+  "shape": "signed-attestation-result",
+  "cbor": "case-A2.cbor",
+  "cbor_sha256": "c74980c7678e73157ffa58dc53a7b638c0f5fb96fcad693bc41ec3aeb5adda33",
+  "cbor_bytes": 347,
+  "expected_decision": "NO_VERDICT_RETRY_LATER"
+ },
+ {
+  "case": "B1",
+  "shape": "protocol-error",
+  "cbor": "case-B1.cbor",
+  "cbor_sha256": "b0e864717c6d1733ef245d22fa6073fccd73f146c977bf2f6992527dd051e35e",
+  "cbor_bytes": 37,
+  "expected_decision": "NO_VERDICT_FATAL"
+ }
+]
