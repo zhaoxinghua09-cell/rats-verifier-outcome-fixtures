@@ -20,6 +20,18 @@ yet?"
 | 6 | [draft-ietf-rats-verifiable-proof-of-environment-00](https://datatracker.ietf.org/doc/html/draft-ietf-rats-verifiable-proof-of-environment-00) | Lets the result be EAR, an X.509 extension, or "any other encoding that satisfies the RP's policy", and relies on a CRITICAL extension to force fail-closed. | Documents the fragmentation problem rather than solving it: three encodings, no shared rule for the non-decision case. |
 | 7 | [draft-tsyrulnikov-rats-attested-inference-receipt-02](https://www.ietf.org/archive/id/draft-tsyrulnikov-rats-attested-inference-receipt-02.txt) | AIR receipts; carefully separates an "AIR Receipt Validator" from the RATS Verifier role. | Its existence is evidence that role confusion is real. Our discipline at this layer covers roles *and* wire shapes. |
 | 8 | ISTO Standards Tracker (DNS Research Foundation) | engage / monitor / track participation ledger. | No evidence grading: it cannot answer "who verified this, and how". |
+| 9 | [draft-ietf-rats-msg-wrap-21](https://www.ietf.org/archive/id/draft-ietf-rats-msg-wrap-21.txt) (CMW) | A self-describing wrapper (array and CBOR-tag forms, `collection`, `tunnel`, X.509 extension, media type) so an RP need not parse the underlying attestation technology; "protocol designers can avoid the need to update protocol specifications". | CMW is the *carrier* our two shapes would ride in. It answers typing across protocol boundaries and says nothing about the case where the Verifier has no conceptual message to put in the wrapper — an empty collection, or an absent one, is not distinguished from success. Our fixtures are CMW-shaped for exactly this reason: the rule must survive being wrapped. |
+| 10 | [draft-mih-scitt-agent-action-capsule-00](https://www.ietf.org/archive/id/draft-mih-scitt-agent-action-capsule-00.txt) | A capsule per verdict, recorded "for refusals, blocks, errors, and timeouts — not only for executed effects", with a five-state lifecycle (`planned`/`dispatched`/`confirmed`/`failed`/`reverted`) and the rule that `confirmed` without a `response_digest` is a verification failure. | Outside RATS, and it is the strongest *precedent* for our position: "an evidence trail that records only successes is survivorship-biased and cannot prove its gates ever fired". It governs an action log's own states, not the RATS result/error seam; our contribution is that sentence applied to the Verifier→RP payload. |
+| 11 | [draft-correctover-ccs-07](https://www.ietf.org/archive/id/draft-correctover-ccs-07.txt) | Fail-closed intake with structured errors (`INTAKE_MALFORMED`, `INTAKE_MISSING_FIELD`, `INTAKE_OVERFLOW`, `INTAKE_TIMEOUT`, `INTAKE_VERSION_UNSUPPORTED`) and per-code retry semantics (`retry_after`); "if intake fails for ANY reason, the system MUST NOT produce a receipt". | Same principle, different seam (tool invocation intake). Notably it *does* publish codes plus retry semantics — evidence that byte-level failure vocabulary is becoming normal, which weakens the "prose is enough" defence. |
+| 12 | [draft-dogru-cedulon-core-04](https://www.ietf.org/archive/id/draft-dogru-cedulon-core-04.txt) | "What is rejected is the countersignature, not the receipt: the verdict on the untouched issuer receipt MUST NOT change because an unattributable object was attached." | The boundary case that made us narrow our own extra-field rule: appended-outside-the-signature → discard the object, keep the verdict; inside the signed map → different bytes, reject. See `OBJECTIONS.md` §5. |
+
+## Precedent outside this problem space (read, not merely cited)
+
+Three of the four additions above are not RATS work, and that is the point: the norm "record the
+non-decisions, not just the successes" is independently arriving in SCITT action capsules, in
+tool-intake error vocabularies, and in receipt/countersignature handling. None of them ships
+byte fixtures for the Verifier→RP outcome seam, which is the narrow strip this bundle occupies.
+
 
 ## What this bundle claims
 
@@ -34,6 +46,10 @@ yet?"
    decisions — including the AR4SI *ranges* (2–31 affirming, 32–95 warning, 96–126
    contraindicated) and the EAR `incomplete` tier (127) — so an EAR implementer can test
    their output against this surface without adopting it.
+5. **A way for an outsider to disagree in writing.** `CONFORMANCE.md` defines a seven-case
+   submission and `tools/verify_submission.py` accepts or rejects it mechanically; the
+   deliberately wrong control submission is rejected with the mismatch printed. We have no
+   third-party submission yet, and the repository says so rather than implying one.
 
 ## What this bundle does not claim
 

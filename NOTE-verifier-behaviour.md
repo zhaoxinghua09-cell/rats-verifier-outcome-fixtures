@@ -22,7 +22,25 @@ RP behaviour differs accordingly: `2` → decided refusal, record codes, do **no
 
 **What fits neither shape** (raised in review): a reply that is neither a well-formed result nor a well-formed error is **malformed** — rejected before any outcome is recorded, never coerced into one shape; a transport timeout is **no verdict**, not a synthesised error object, and is retried under a new transaction with a bound; diagnostic `message` text is never an input to a decision, only the code and `retryable` are; and the disjointness is testable by construction, not by convention — a parser that accepts an object holding both a status and an error-code fails its own conformance test (the fixtures include exactly that object, and it must be rejected).
 
-**Two paired fixtures** (non-normative, illustrative; JSON shown for reading, CBOR is the wire form):
+**Why this is not a new taxonomy.** EAR already names the same phenomenon, one layer up.
+`draft-ietf-rats-ear-06` adds an `incomplete` tier (127), requires a Verifier that cannot parse or
+independently verify a nested submod to treat it as incomplete rather than infer a tier it did not
+establish, and forbids an RP to base automated decisions on `*_details` text. This note agrees with
+all three and does not restate them. What it adds is the question EAR does not answer: whether the
+bytes reach the RP **as a signed result at all**. Proposed relation — `incomplete` is the claim-level
+spelling of "no verdict"; a §14.1 protocol Error is the shape-level spelling of the same event when
+there is no claims-set to carry it. Where a result exists, use EAR semantics; where none exists,
+do not manufacture a result whose only content is `none` or `incomplete`, because a signed result
+that asserts nothing is indistinguishable from one that was assembled by an intermediary.
+
+**Where an extension sits matters.** If an implementation permits data appended *beside* a signed
+result (the COSE countersignature pattern), the correct rule is to discard the unattributable object
+and leave the signed result's verdict untouched — this is the position taken in
+`draft-dogru-cedulon-core-04`, and it is right. Rejecting the whole result is correct only when the
+extra field is *inside* the signed map: then the bytes are no longer the shape that was signed, and
+"extra field" and "different object" are the same thing. Our fixtures test the second case only.
+
+
 *A1* — signed `status 2`, target digest mismatch, codes `[11, 15]`, trustworthiness `measured` only where §7.6/§7.7 hold.
 *A2* — signed `status 3`, status object past `next-update`, codes `[19]`, no verdict.
 *B1* — protocol error `1 malformed-message`, `retryable false`, no result object.

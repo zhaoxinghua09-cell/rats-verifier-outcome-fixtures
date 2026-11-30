@@ -27,3 +27,13 @@ jobs:
         run: |
           python tools/rp_decide.py cases/case-A2.cbor
           python tools/ear_map.py tests/ear/contraindicated.json
+      - name: Submission checker accepts the self-check
+        run: python tools/verify_submission.py tests/submissions/_selfcheck.json
+      - name: Submission checker rejects the deliberately wrong control
+        run: |
+          set +e
+          python tools/verify_submission.py tests/submissions/_negative_control.json
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then echo "control should have been rejected"; exit 1; fi
+          echo "rejected as required (exit $rc)"

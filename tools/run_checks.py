@@ -113,6 +113,20 @@ if ear_map.map_ear(base)[0] != ear_map.map_ear(loud)[0]:
 else:
     print("text-invariance OK (details claims do not decide)")
 
+# 6. the submission harness must accept a matching run and reject a wrong one
+vs = os.path.join(ROOT, 'tools', 'verify_submission.py')
+import subprocess
+r1 = subprocess.run([sys.executable, vs, os.path.join(ROOT, 'tests', 'submissions', '_selfcheck.json')],
+                    capture_output=True, text=True)
+r2 = subprocess.run([sys.executable, vs, os.path.join(ROOT, 'tests', 'submissions', '_negative_control.json')],
+                    capture_output=True, text=True)
+if r1.returncode != 0:
+    fails.append("submission harness rejected the matching self-check")
+if r2.returncode == 0:
+    fails.append("submission harness accepted the deliberately wrong control")
+print(f"submission harness: self-check {'accepted' if r1.returncode == 0 else 'REJECTED'}, "
+      f"wrong control {'REJECTED' if r2.returncode != 0 else 'ACCEPTED (bad)'}")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

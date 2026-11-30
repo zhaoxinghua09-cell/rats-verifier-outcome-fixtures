@@ -53,7 +53,20 @@ wire shapes onto six explicitly distinct outcomes (`ADMIT`, `REFUSE_DECIDED`,
 If your deployment already emits EAR, you do not need to change format: `tools/ear_map.py`
 maps an EAR claims-set onto the same buckets, including AR4SI's full code ranges and EAR's
 `incomplete` (127) tier. See `EAR-MAPPING.md`; comparisons with the neighbouring work are in
-`COMPETITORS.md`.
+`COMPETITORS.md`; the four predictable objections (and our answers) are in `OBJECTIONS.md`.
+The bytes are CMW-shaped, because the rule has to survive being wrapped
+(`draft-ietf-rats-msg-wrap-21`).
+
+## Disagreeing in writing
+
+```bash
+python tools/verify_submission.py tests/submissions/your-run.json
+```
+
+Seven fixed cases, one decision each, checked mechanically; `CONFORMANCE.md` has the template.
+`tests/submissions/_selfcheck.json` is a self-check (matched 7/7, **not** outsider evidence);
+`tests/submissions/_negative_control.json` is deliberately wrong and must be rejected (it is:
+one mismatch printed, one omitted case reported missing, exit 1).
 
 ## What is deliberately not here
 
