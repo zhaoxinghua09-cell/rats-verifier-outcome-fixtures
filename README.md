@@ -58,9 +58,11 @@ maps an EAR claims-set onto the same buckets, including AR4SI's full code ranges
 The one page is also a rendered artefact, not only a Markdown note: `one-pager.html` is the same
 text laid out for A4, so a reader who wants to hand it to a colleague does not have to re-typeset
 it (and the reviewer cannot be told "read the .md, it's roughly this"). `COMPETITORS.md` now lists
-sixteen neighbours; the newest is the RATS Working Group's own
+seventeen neighbours. Two are worth reading before ours: the RATS Working Group's own
 `draft-ietf-rats-multi-verifier-01`, which settles the topology and deliberately says nothing about
-the wire format — see the last section there for why that is a complement rather than a rival.
+the wire format (a complement, not a rival), and `veraison/ear#71`, where the reference
+implementation reports that its parser does not know the `incomplete` tier at all — the seam,
+acknowledged by the tooling that ships today.
 The bytes are CMW-shaped, because the rule has to survive being wrapped
 (`draft-ietf-rats-msg-wrap-21`).
 

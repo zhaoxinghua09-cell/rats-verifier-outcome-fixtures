@@ -95,3 +95,19 @@ came out of the text, one out of the range table, one out of our own check suite
 What the range edges bought: `tests/ear_boundary.json` (17 vectors) is the first place in this
 bundle where a number is checked at both ends of its range instead of in the middle. It caught
 `−1` on the first run.
+
+## Stage 5 — the neighbour sweep, and a contradiction inside AR4SI-11
+
+Before sending anything else, the two sources were re-swept on 2026-11-30 rather than trusted from
+the previous round: datatracker for `draft-ietf-rats-*` updated since 2026-11-15 (six documents,
+newest `ear-07` on 2026-11-27 — nothing newer), and the Veraison tracker for the word "incomplete".
+
+| what | where | consequence |
+|---|---|---|
+| AR4SI moved to rev 11 | `draft-ietf-rats-ar4si-11`, 2026-10-30 | citations moved `-10` -> `-11`; the range boundaries were re-read and did **not** move, so the 17 boundary vectors keep their buckets |
+| `127` has three answers in one document | AR4SI-11 §2.3.2 (`Incomplete` = **1**, contraindication = `96..127`), §2.3.4 ("127: Generic contraindicated reason"), §3.2 CDDL (`incomplete-label = JC<"incomplete", 127>`) | the overlap is not a reading we imposed; the resolution in `EAR-MAPPING.md` is now stated against a source that contradicts itself |
+| the shipped tooling does not know `incomplete` | `veraison/ear#71`, opened 2026-11-23, still open | "New incomplete tier (127), taken from AR4SI-11. (not known by the current rev04 parser)" — the reference parser treats it as unparseable, and the thread proposes no wire-level outcome object. This is the gap, stated by someone else |
+
+The honest reading of that last row: it is not a competitor to beat, it is the demand this bundle
+answers. What the sweep did **not** produce: any new RATS document after `ear-07`, or any work
+anywhere that ships bytes for the "no outcome" case.
