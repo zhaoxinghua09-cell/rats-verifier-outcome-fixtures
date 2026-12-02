@@ -266,6 +266,14 @@ for _f in ('case-A1', 'case-A2', 'case-B1'):
 print(f"cddl lint OK ({_conf_ok} conforming twins pass, 2 status-3 encodings rejected by the CDDL itself, "
       f"3 legacy fixtures flagged)")
 
+# 15. archive entry names (added 2026-12-02, after a third party hit the defect on Linux)
+# A kit that unpacks to flat files is unusable even when every byte of content is right.
+# The guard reads the central directory itself; this check proves it still catches the
+# defect, so a silent regression in the guard cannot pass as a clean bundle.
+import test_zip_lint
+if test_zip_lint.main() != 0:
+    fails.append("zip path guard no longer catches a backslash entry name")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

@@ -27,7 +27,8 @@ VERSION_FILE = os.path.join(ROOT, 'VERSION')
 # every module the suite imports has to be inside the archive, or it is not self-contained
 REQUIRED_TOOLS = ('rp_decide', 'rp_decide_spec', 'read_json_view', 'ear_map',
                   'encoding_parity', 'run_checks', 'build_paired', 'build_registry',
-                  'differential', 'verify_submission', 'fuzz_mutate', 'kill_rules')
+                  'differential', 'verify_submission', 'fuzz_mutate', 'kill_rules',
+                  'zip_path_lint', 'test_zip_lint')
 
 INCLUDE = [
     'VERSION', 'LICENSE', 'README.md',
@@ -50,6 +51,7 @@ INCLUDE = [
     'cases/conforming/A2_omit_7.cbor', 'cases/conforming/A2_omit_7.json',
     'cases/conforming/A2_null_7.cbor', 'cases/conforming/A2_null_7.json',
     'tests/build_ear_boundary.py',
+    'tools/zip_path_lint.py', 'tools/test_zip_lint.py',
 ]
 
 RUN_ME_FIRST = """# Run me first
@@ -135,6 +137,24 @@ def collect(version):
     absent = [m for m in REQUIRED_TOOLS if m not in shipped]
     if absent:
         raise SystemExit('suite imports modules that would not ship: ' + ', '.join(absent))
+    # The include list is hand-written and has drifted twice (69-of-82, then a missing
+    # tool). Instead of trusting the list, compare it with the directory it describes:
+    # any module present in tools/ but absent from the archive stops the build — unless it
+    # is listed below as a build-time or network-bound dev tool, none of which the offline
+    # suite imports. Default for a new module is therefore "must ship", not "forgotten".
+    DEV_ONLY = {
+        'build_package',        # this script
+        'build_submissions',    # prepares submission material, not run by run_checks
+        'negctl',               # negative-control harness for our own experiments
+        'xcheck_python_ear',    # compares against an external implementation, needs the net
+        'xcheck_sentence',      # ditto
+    }
+    on_disk = {f[:-3] for f in os.listdir(os.path.join(ROOT, 'tools'))
+               if f.endswith('.py') and f != '__init__.py'}
+    unshipped = sorted(on_disk - shipped - DEV_ONLY)
+    if unshipped:
+        raise SystemExit('modules on disk but not in the package (add to INCLUDE): '
+                         + ', '.join(unshipped))
     return files
 
 

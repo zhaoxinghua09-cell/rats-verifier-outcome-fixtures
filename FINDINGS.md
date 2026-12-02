@@ -265,3 +265,25 @@ Two consequences, both recorded here because the same mistake is easy to make ag
 Checked with that guard: this bundle's archive, the 0.6.0 and 0.7.0 conformance archives, and the
 0.3.0 core archive. All four carry zero backslash entries. So the defect was one build, not a habit
 — and we only know that because we looked, not because we assumed.
+
+## The guard, shipped rather than described (2026-12-02, v7.5.8)
+
+Being told about a defect and then writing a check for it is not the same as preventing it, so the
+guard is now part of the bundle instead of a file in a working directory:
+
+```bash
+python tools/zip_path_lint.py dist/*.zip       # 0 clean, 1 FAIL, 3 BLOCKED (unreadable is not clean)
+python tools/zip_path_lint.py --rewrite x.zip  # writes x-posix.zip, entry names only
+python tools/test_zip_lint.py                  # builds the defect on purpose, requires FAIL
+```
+
+`run_checks.py` calls the self-test, so a regression in the guard fails the suite rather than
+silently passing a broken archive. The self-test's negative control is a byte-patched archive —
+same-length name swap, so offsets and CRCs stay valid and Python cannot normalise the defect away.
+
+One more thing came out of shipping it: `build_package.py` compared its hand-written include list
+with the directory and immediately named five modules on disk that were not in the archive
+(`build_package`, `build_submissions`, `negctl`, `xcheck_python_ear`, `xcheck_sentence`). All five
+are build-time or network-bound dev tools, now listed as such. The rule stays, with the default
+being "a new module must ship" — this list has drifted twice and the third time is not going to be
+caught by memory.
