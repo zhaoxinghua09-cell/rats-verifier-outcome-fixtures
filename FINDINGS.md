@@ -233,3 +233,35 @@ up to make my two files travel is the same habit this bundle criticises. The ori
 because the
 receipt has to carry the caveat, not just the green.
 
+
+
+## 2026-12-02 — the first outsider run, and a defect it found in a neighbour
+
+For the first time someone we have never met ran a kit of ours on his own machine, offline, and
+reported back. It was not this bundle: a twenty-vector UIBC receipt kit, kit v0.3.0. He ran
+`verify_vectors.py` and `run_negative_control.py` and got 20/20 plus the negative control passing,
+and he gave us the vector digest he ran so the claim is checkable rather than assertable. He also
+tried a third-party implementation (proofbundle, `c8fabf2c`) and reported the honest outcome: that
+project has no reader for the profile, so the full vector test was not measurable. He wrote "this is
+not a pass for proofbundle", which is the sentence we would have had to write ourselves if he had
+not.
+
+The defect he found was ours and it was in the packaging, not the content: the archive stored entry
+names with backslashes, so on Linux `vectors\vectors.json` extracts as a flat file and the runner
+dies on FileNotFoundError. He worked around it with a byte-identical copy and still reported the
+result.
+
+Two consequences, both recorded here because the same mistake is easy to make again:
+
+1. General CDDL tooling already existed and our lint was not new capability; likewise, a check we
+   build after being told about a defect is not evidence we would have caught it. The guard below
+   exists because an outsider looked, not because we were thorough.
+2. A linter built on `zipfile.namelist()` is blind to this exact defect: CPython normalises `\` to
+   `/` on both read and write, so the first version of our guard reported zero violations against a
+   file that contained two. The guard that ships here reads the raw central-directory and local
+   header name bytes, and its negative control is a synthetic archive whose bytes we patched so
+   Python cannot launder them — it must FAIL. It does.
+
+Checked with that guard: this bundle's archive, the 0.6.0 and 0.7.0 conformance archives, and the
+0.3.0 core archive. All four carry zero backslash entries. So the defect was one build, not a habit
+— and we only know that because we looked, not because we assumed.
