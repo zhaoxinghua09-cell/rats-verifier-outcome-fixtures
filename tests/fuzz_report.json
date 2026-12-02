@@ -2,11 +2,11 @@
  "n": 3000,
  "seed": 20261130,
  "decisions": {
-  "REFUSE_DECIDED": 131,
-  "UNDECODABLE": 1756,
-  "NO_VERDICT_FATAL": 206,
-  "MALFORMED": 775,
-  "NO_VERDICT_RETRY_LATER": 132
+  "REFUSE_DECIDED": 141,
+  "UNDECODABLE": 1744,
+  "NO_VERDICT_FATAL": 207,
+  "MALFORMED": 766,
+  "NO_VERDICT_RETRY_LATER": 142
  },
  "agreements": 3000,
  "disagreements": 0,

@@ -114,12 +114,12 @@
    "note": "a label the shape does not define"
   },
   {
-   "path": "tests/adversarial/_rt13-zero-digest-on-status3.cbor",
-   "bytes": 192,
-   "sha256": "9803f700e0d62378c8e6191edf2ec0c8581e99018d9c73d5012293dc0d0d1c49",
+   "path": "tests/adversarial/_rt13-short-digest-on-status3.cbor",
+   "bytes": 305,
+   "sha256": "7e9a87cf8a89cde6679bb816bc7f3a99de143f6167923609e222aacbba50f9d3",
    "decision": "MALFORMED",
-   "layer": "L3",
-   "note": "not-assessed status carrying a digest"
+   "layer": "L2",
+   "note": "status 3 with a 16-octet label 7: a digest identifies the AAS (§9.5), but §9.3 fixes the length at 32"
   },
   {
    "path": "tests/adversarial/_rt14-mixed-labels.cbor",

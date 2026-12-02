@@ -43,41 +43,55 @@ fixed. So:
 | `cases/case-A2.cbor` | retained, **non-conforming** | `NO_VERDICT_RETRY_LATER` | the bytes he read |
 | `cases/case-B1.cbor` | retained, **non-conforming** | `NO_VERDICT_FATAL` | the bytes he read |
 | `cases/conforming/A1c.cbor` | conforming | `REFUSE_DECIDED` | text trustworthiness, 32-octet digests, epoch-status 3 |
+| `cases/conforming/A2c.cbor` | conforming | `NO_VERDICT_RETRY_LATER` | status 3 carrying the 32-octet AAS digest (§9.5: identifies, does not attest) |
 | `cases/conforming/B1c.cbor` | conforming | `NO_VERDICT_FATAL` | transaction-id omitted, not null |
 
 `tools/build_conforming.py` builds them, `cddl_lint` lints them, and `run_checks.py` asserts
 both that they pass and that the legacy three still fail — if the legacy three ever lint clean,
 the recorded defect has been repaired in place by accident and the build stops.
 
-## The status-3 gap: the CDDL cannot encode "not assessed"
+## The "status-3 gap": withdrawn on 2026-12-02
 
-The third of his points is not just a defect in our fixture. Take status 3, *not assessed: the
-Verifier could not complete appraisal*. Label 7, `authorization-digest`, is **mandatory** and
-fixed at 32 octets. An authorization digest asserts the authorization that was checked and
-found, which is precisely what status 3 says did not happen. So:
+v7.5.0–v7.5.8 of this bundle claimed that status 3 had no conforming encoding: label 7 is
+mandatory `digest32`, and we read a digest as a claim that the authorization *had been
+validated*, which status 3 denies. The draft's author rejected that reading on 2026-12-02, and
+the published text supports him:
+
+- §9.5: "The authorization digest is SHA-256 over the exact COSE_Sign1 AAS token bytes." It
+  **identifies** the authorization object; it attests nothing about validation.
+- §9.1 carries label 7, `complete COSE_Sign1 AAS`, inside the Appraisal Request itself, so the
+  digest is computable whether or not signature validation, status retrieval or appraisal
+  completed.
+- §9.3 status 3 is "not assessed; the Verifier could not complete appraisal" — not "the AAS
+  was absent or unusable".
+
+So a status 3 result carrying the correct 32-octet AAS digest is a conforming encoding, and
+`cases/conforming/A2c.cbor` is that encoding: lint PASS, decision `NO_VERDICT_RETRY_LATER`.
+The proposed `? 7` repair is **withdrawn**; no CDDL change is needed for status 3.
+
+What remains true, and is not affected by the retraction:
 
 | encoding | outcome |
 |---|---|
-| `7:` 32-octet digest | conforms to the CDDL, and is a false claim about a check that did not complete |
-| `7:` null | honest, and violates `digest32` |
-| `7:` omitted | honest, and violates the mandate |
+| `7:` 32-octet digest | conforms, and is a correct statement about which AAS was sent |
+| `7:` null | violates `digest32` — `A2_null_7.cbor`, rejected |
+| `7:` omitted | violates the mandate — `A2_omit_7.cbor`, rejected |
 
-There is no third option. `cases/conforming/A2_omit_7.cbor` and `A2_null_7.cbor` are both kept
-in the tree and both rejected by the lint, so the impossibility is a file, not an argument.
-Repair is one of three edits, and the draft's author has to choose: make `7` optional, allow a
-dedicated sentinel, or state that status 3 carries the *requested* authorization digest and
-explain why that is not a claim about validity.
+The defect the retraction leaves behind is ours, not the draft's: `tools/rp_decide.py` used to
+reject a status 3 carrying a digest, a constraint the text does not contain. That rule is
+removed as of v7.6.0, and `A2c` is the case that keeps it removed.
 
-## 3 of 7, restated
+## The count, restated again
 
-The reply sent at 05:07 on 2026-12-01 said his sentence covered 3 of 7 objects. That number
-was arithmetically right and its numerator was wrong: A1, A2 and B1 were counted as
-"conforming signed results", and none of the three is conforming. The corrected statement:
+The 2026-12-01 reply said his sentence covered 3 of 7 objects; that numerator was wrong, and
+the v7.5.x restatement ("zero positives, two with twins, status 3 cannot") was wrong a second
+time, for the reason above. As of v7.6.0:
 
-- Of the seven paired objects, **zero** are positive conformance examples before the twins exist.
-- With `A1c` and `B1c`, **two** are. Status 3 has no conforming example, and cannot until the
-  gap above is closed — which is a stronger version of the original 3-of-7 point, not a weaker
-  one.
+- Of the seven paired objects, **zero** are positive conformance examples as originally sent.
+- With twins, **three** are: `A1c`, `A2c`, `B1c`.
+- No further CDDL change is required; the open item is clarification of *which failures are
+  status 3 and which are protocol error* (§14.2 code 19 vs §9.3 status 3), which the author
+  agrees needs text.
 
 ## Scope: this is about -00, not about the profile-01 document
 

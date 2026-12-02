@@ -76,7 +76,7 @@ adv_files = [
     ("_rt10-incomplete-result.cbor", "MALFORMED"),        # affirming but no evidence-digest
     ("_rt11-unknown-error-code.cbor", "MALFORMED"),       # error-code outside 1..21
     ("_rt12-unknown-label.cbor", "MALFORMED"),            # extra label smuggled in
-    ("_rt13-zero-digest-on-status3.cbor", "MALFORMED"),   # status 3 carrying a digest
+    ("_rt13-short-digest-on-status3.cbor", "MALFORMED"),   # label 7 on status 3, but only 16 octets
     ("_rt14-mixed-labels.cbor", "MALFORMED"),             # int and text labels in one map
     ("_rt15-empty-map.cbor", "MALFORMED"),                # neither shape
     ("_rt16-status-four.cbor", "MALFORMED"),              # status outside 1/2/3
@@ -263,7 +263,7 @@ for _f in ('case-A1', 'case-A2', 'case-B1'):
     if _ok:
         fails.append(f"{_f}.cbor now lints clean — the recorded defects were fixed in place, "
                      f"which would break the bytes the author holds")
-print(f"cddl lint OK ({_conf_ok} conforming twins pass, 2 status-3 encodings rejected by the CDDL itself, "
+print(f"cddl lint OK ({_conf_ok} conforming twins pass, {_conf_bad} non-conforming status-3 encodings rejected by the CDDL itself, "
       f"3 legacy fixtures flagged)")
 
 # 15. archive entry names (added 2026-12-02, after a third party hit the defect on Linux)

@@ -287,3 +287,29 @@ with the directory and immediately named five modules on disk that were not in t
 are build-time or network-bound dev tools, now listed as such. The rule stays, with the default
 being "a new module must ship" — this list has drifted twice and the third time is not going to be
 caught by memory.
+
+## The status-3 claim, refuted by the draft's author (2026-12-02, v7.6.0)
+
+For one day this bundle asserted that status 3 has no conforming encoding, and asked for `? 7`.
+Kayode Elekula answered on the RATS list and in mail: label 7 is `SHA-256` over the exact
+`COSE_Sign1` AAS token bytes (§9.5), and the AAS travels in the Appraisal Request (§9.1), so the
+digest is computable whether or not validation completed. It identifies the object; it does not
+attest success. Status 3 is "could not complete appraisal", not "had nothing to identify".
+
+He was right on all of it, including the part that indicted us: `cddl_lint.py` accepted a status 3
+with a digest while `rp_decide.py` rejected it. The claim was ours, the invented constraint was
+ours, and both had been published. What changed in v7.6.0:
+
+- `rp_decide.py` no longer rejects a digest on status 3; the constraint is gone, not softened.
+- `cases/conforming/A2c.cbor` is the encoding that was said to be impossible: lint PASS, decision
+  `NO_VERDICT_RETRY_LATER`. It is a positive test, so the retraction cannot silently reverse.
+- `_rt13` is re-cut as *status 3 with a 16-octet label 7*: presence is legal, length is not. The
+  rule that catches it is `digest32`, which is in the text.
+- `CDDL-CONFORMANCE.md` carries the withdrawal in place, and the `? 7` proposal is withdrawn from
+  the bundle, the mail and the RATS list post.
+
+The error is of the same family as the four recorded earlier: a reading of the text was promoted
+to the text, and our own two tools were never run against each other. This time the refutation
+came from outside, in public, one day after we published. The countermeasure that would have
+caught it is cheap and is now part of the suite: build one case per rule and decide it with both
+surfaces; any disagreement between lint and decision is a finding, not a detail.

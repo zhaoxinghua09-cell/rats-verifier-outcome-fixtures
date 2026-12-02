@@ -1,4 +1,4 @@
-"""Build the CDDL-conforming twins in cases/conforming/, and demonstrate the status-3 gap.
+"""Build the CDDL-conforming twins in cases/conforming/.
 
 The three headline fixtures (case-A1/A2/B1) were sent to the draft's author on 2026-12-01
 before anyone linted them against Appendix B. Read literally, they fail on four points:
@@ -9,15 +9,18 @@ bytes that were sent, and silently replacing them would make his copy disagree w
 So the twins live beside them. Same story, published types:
 
   A1c  status 2, trustworthiness in text, 32-octet digests, epoch-status 3  -> REFUSE_DECIDED
+  A2c  status 3, label 7 carrying the 32-octet AAS digest                  -> NO_VERDICT_RETRY_LATER
   B1c  protocol error 1, transaction-id omitted (not null)                 -> NO_VERDICT_FATAL
-  A2   status 3 ... two encodings, both rejected by tooling, which is the point (see below)
 
-The status-3 gap: label 7 (authorization-digest) is mandatory digest32, and status 3 means
-the Verifier could not establish authorization. A 32-octet digest asserting an
-authorization that was not established is a false claim; omitting it violates the CDDL.
-There is no conforming encoding of "not assessed" in -00. This is not our fixture's defect;
-it is a defect the fixture made visible, and the tool prints the proof instead of asking
-the reader to take it on trust.
+A2_omit_7 and A2_null_7 are kept and both rejected: omit violates the mandate, null
+violates digest32. Those two residual facts are unaffected by the retraction below.
+
+Retraction (2026-12-02, in the author's words): section 9.5 defines the authorization
+digest as SHA-256 over the exact COSE_Sign1 AAS bytes, and section 9.1 carries that AAS in
+the request, so the digest is computable whether or not validation completed. It identifies
+the object; it does not attest that validation succeeded. Therefore status 3 + a correct
+digest IS a conforming encoding, the "impossibility" claimed in v7.5.x was our own RP rule
+(`rp_decide.py`), not the CDDL, and the proposed `? 7` repair is withdrawn.
 """
 import hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +66,9 @@ A2_OMIT = {
 A2_NULL = dict(A2_OMIT)
 A2_NULL[7] = None
 
+A2C = dict(A2_OMIT)
+A2C[7] = DIG(0x77)          # identifies the AAS that was sent; asserts no validation
+
 
 def write(name, obj):
     p = os.path.join(OUT, name + ".cbor")
@@ -78,7 +84,9 @@ def write(name, obj):
 def main():
     os.makedirs(OUT, exist_ok=True)
     rows = []
-    for name, obj, expected in (("A1c", A1C, "REFUSE_DECIDED"), ("B1c", B1C, "NO_VERDICT_FATAL")):
+    for name, obj, expected in (("A1c", A1C, "REFUSE_DECIDED"),
+                                ("A2c", A2C, "NO_VERDICT_RETRY_LATER"),
+                                ("B1c", B1C, "NO_VERDICT_FATAL")):
         p, data = write(name, obj)
         ok, bad = cddl_lint.lint(obj)
         d, why = rp_decide.decide(obj)

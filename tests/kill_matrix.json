@@ -118,20 +118,12 @@
    ]
   },
   {
-   "rule": "R13-notassessed-no-auth",
-   "changes": 1,
-   "admits": 0,
-   "admitted_objects": [],
-   "changed_objects": [
-    "tests/adversarial/_rt13-zero-digest-on-status3.cbor"
-   ]
-  },
-  {
    "rule": "R14-digest-length",
-   "changes": 1,
+   "changes": 2,
    "admits": 0,
    "admitted_objects": [],
    "changed_objects": [
+    "tests/adversarial/_rt13-short-digest-on-status3.cbor",
     "tests/adversarial/_rt21-digest-short.cbor"
    ]
   }

@@ -53,7 +53,7 @@
    "decision": "MALFORMED"
   },
   {
-   "file": "tests/adversarial/_rt13-zero-digest-on-status3.cbor",
+   "file": "tests/adversarial/_rt13-short-digest-on-status3.cbor",
    "decision": "MALFORMED"
   },
   {

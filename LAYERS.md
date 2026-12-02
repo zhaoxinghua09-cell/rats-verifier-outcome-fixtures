@@ -27,7 +27,7 @@ This file supplies the third item. Layers, from earliest to latest:
 | `_rt10-incomplete-result` | `MALFORMED` | **L2** | affirming status without `evidence-digest` |
 | `_rt11-unknown-error-code` | `MALFORMED` | **L3** | `error-code` outside the enumerated 1..21 |
 | `_rt12-unknown-label` | `MALFORMED` | **L2** | a label the shape does not define |
-| `_rt13-zero-digest-on-status3` | `MALFORMED` | **L3** | not-assessed status carrying a digest |
+| `_rt13-short-digest-on-status3` | `MALFORMED` | **L2** | status 3 with a 16-octet label 7: presence is legal, length is not |
 | `_rt14-mixed-labels` | `MALFORMED` | **L1** | integer and text label spellings inside one map |
 | `_rt15-empty-map` | `MALFORMED` | **L1** | an empty map is neither shape — and not a no-verdict |
 | `_rt16-status-four` | `MALFORMED` | **L3** | status 4, outside the enumerated 1/2/3 |

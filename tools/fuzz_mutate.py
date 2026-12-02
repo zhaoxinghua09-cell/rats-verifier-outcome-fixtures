@@ -17,7 +17,7 @@ SEEDS = ['cases/case-A1.cbor', 'cases/case-A2.cbor', 'cases/case-B1.cbor',
          'tests/adversarial/_rt07-text-approved.cbor',
          'tests/adversarial/_rt10-incomplete-result.cbor',
          'tests/adversarial/_rt12-unknown-label.cbor',
-         'tests/adversarial/_rt13-zero-digest-on-status3.cbor']
+         'tests/adversarial/_rt13-short-digest-on-status3.cbor']
 ADMIT = 'ADMIT'
 
 

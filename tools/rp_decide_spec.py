@@ -131,8 +131,8 @@ def decide(obj, disabled=()):
         (st == 2 and codes == [] and not off("R11-refuse-needs-reason"), "L3 non-affirming carries no reason"),
         (st == 2 and obj.get("authorization-digest") is None and not off("R12-refuse-needs-auth"),
          "L3 non-affirming with no authorization digest"),
-        (st == 3 and obj.get("authorization-digest") is not None and not off("R13-notassessed-no-auth"),
-         "L3 not-assessed carrying an authorization digest"),
+        # R13 (status 3 must not carry a digest) was removed in v7.6.0: section 9.5 makes the
+        # digest an identifier of the AAS that was sent, so presence on status 3 is conforming.
     ]
     for hit, why in bad:
         if hit:

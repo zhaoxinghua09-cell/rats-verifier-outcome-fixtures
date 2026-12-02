@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULES = ['R1-labels-mixed', 'R2-numeric-shape', 'R3-both-shapes', 'R4-neither-shape',
          'R5-unknown-fields', 'R6-required-absent', 'R7-field-type', 'R8-error-code-range',
          'R9-status-range', 'R10-affirming-codes', 'R11-refuse-needs-reason',
-         'R12-refuse-needs-auth', 'R13-notassessed-no-auth', 'R14-digest-length']
+         'R12-refuse-needs-auth', 'R14-digest-length']
 
 
 def objects():

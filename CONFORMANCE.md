@@ -32,7 +32,7 @@ source of truth and this table is a copy of it:
 | `tests/adversarial/_rt10-incomplete-result.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt11-unknown-error-code.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt12-unknown-label.cbor` | `MALFORMED` |
-| `tests/adversarial/_rt13-zero-digest-on-status3.cbor` | `MALFORMED` |
+| `tests/adversarial/_rt13-short-digest-on-status3.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt14-mixed-labels.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt15-empty-map.cbor` | `MALFORMED` |
 | `tests/adversarial/_rt16-status-four.cbor` | `MALFORMED` |

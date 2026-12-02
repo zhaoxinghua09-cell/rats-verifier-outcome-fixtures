@@ -7,6 +7,13 @@ Only two shapes may reach an RP:
 Any object mixing the two, any string-typed status, any null authorization
 digest on a decided result, is MALFORMED and must be rejected outright.
 
+A status 3 result MAY carry a 32-octet authorization digest. Per section 9.5
+that digest is SHA-256 over the AAS token bytes carried in the request: it
+identifies the authorization object and asserts nothing about whether that
+object was validated. The previous rule here - reject a digest on status 3 -
+added a constraint the published text does not contain, and made a conforming
+encoding look unencodable. See FINDINGS.md, 2026-12-02.
+
 Decisions (never collapsed):
   ADMIT / REFUSE_DECIDED          -> an admission outcome exists
   NO_VERDICT_RETRY_LATER          -> status 3, no outcome
@@ -126,9 +133,8 @@ def decide(obj_in):
             if obj.get("authorization-digest") is None:
                 return "MALFORMED", "non-affirming result must not have an unestablished authorization digest"
             return "REFUSE_DECIDED", f"codes {codes}"
-        # st == 3
-        if obj.get("authorization-digest") not in (None,):
-            return "MALFORMED", "not-assessed result must not carry an authorization digest"
+        # st == 3: not assessed. A digest here identifies the AAS that was sent
+        # (section 9.5), it does not claim the AAS was validated, so it is allowed.
         return "NO_VERDICT_RETRY_LATER", f"codes {codes}"
     return "MALFORMED", "neither a signed result nor a protocol error"
 

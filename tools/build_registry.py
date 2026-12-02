@@ -24,7 +24,7 @@ WHY = {
     'tests/adversarial/_rt10-incomplete-result.cbor': ('MALFORMED', 'L2', 'affirming status without evidence-digest'),
     'tests/adversarial/_rt11-unknown-error-code.cbor': ('MALFORMED', 'L3', 'error-code outside the enumerated 1..21 (version is a valid integer, so the code-range rule is the one that fires)'),
     'tests/adversarial/_rt12-unknown-label.cbor': ('MALFORMED', 'L2', 'a label the shape does not define'),
-    'tests/adversarial/_rt13-zero-digest-on-status3.cbor': ('MALFORMED', 'L3', 'not-assessed status carrying a digest'),
+    'tests/adversarial/_rt13-short-digest-on-status3.cbor': ('MALFORMED', 'L2', 'status 3 with a 16-octet label 7: a digest identifies the AAS (§9.5), but §9.3 fixes the length at 32'),
     'tests/adversarial/_rt14-mixed-labels.cbor': ('MALFORMED', 'L1', 'integer and text label spellings inside one map: the shape cannot be attributed'),
     'tests/adversarial/_rt15-empty-map.cbor': ('MALFORMED', 'L1', 'an empty map is neither shape — and it is not a no-verdict either'),
     'tests/adversarial/_rt16-status-four.cbor': ('MALFORMED', 'L3', 'status 4: outside the enumerated 1/2/3'),
