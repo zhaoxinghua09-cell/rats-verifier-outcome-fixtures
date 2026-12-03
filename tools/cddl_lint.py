@@ -121,7 +121,7 @@ def main():
         ok_n += ok
         bad_n += not ok
     print(f"\nCDDL lint: {ok_n} conforming, {bad_n} rejected")
-    return 0
+    return 0 if bad_n == 0 else 1
 
 
 if __name__ == "__main__":

@@ -274,6 +274,13 @@ import test_zip_lint
 if test_zip_lint.main() != 0:
     fails.append("zip path guard no longer catches a backslash entry name")
 
+# 16. SHA256SUMS is a claim about the tracked bytes, so it must be checked like one
+# (added 2026-12-03, red-team A1: the file was rebuilt by nobody and verified by nothing —
+# an archive re-packed after an edit still carried a SUMS file describing the old bytes)
+import make_sums
+if make_sums.main(['--check']) != 0:
+    fails.append("SHA256SUMS does not match the tracked bytes")
+
 if fails:
     print("\nFAIL:")
     for f in fails:

@@ -117,3 +117,19 @@ python tools/cddl_lint.py                 # lints cases/conforming/*
 python tools/cddl_lint.py cases/case-A1.cbor cases/case-A2.cbor cases/case-B1.cbor
 python tools/run_checks.py                # 19 checks, ends with ALL CHECKS PASS
 ```
+
+## Known divergence, 2026-12-03: label 7 null vs absent (A2_null_7 / A2_omit_7)
+
+`cddl_lint.py` rejects `cases/conforming/A2_null_7.cbor` (label 7 present, value null) and
+`A2_omit_7.cbor` (label 7 absent), while `rp_decide.py` answers `NO_VERDICT_RETRY_LATER`
+for both. This is one object seen by two surfaces, not one surface being wrong:
+
+- the CDDL surface holds the stricter reading: when status is 3 the optional label 7 is a
+  digest, so null is not an encoding that surface accepts;
+- the reference RP treats a null digest as "no digest asserted" and still reaches a status-3
+  decision, because a null authorization digest carries no claim either way.
+
+Recorded as a divergence so that neither surface is silently changed. It disappears when the
+draft text settles §9.5 (whether label 7 is OPTIONAL-bstr-only or also nullable); until then
+both positions are reported, and `run_checks.py` asserts only that the RP decisions match
+`tests/expected.json`.

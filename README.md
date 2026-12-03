@@ -34,7 +34,7 @@ bytes is recorded in `cases/MANIFEST.sha256`.
 ## Run it
 
 ```bash
-pip install cbor2
+pip install "cbor2==6.3.0"   # pinned; RUN-ME-FIRST.md carries the same pin
 python tools/run_checks.py
 ```
 

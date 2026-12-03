@@ -73,11 +73,22 @@ A2C[7] = DIG(0x77)          # identifies the AAS that was sent; asserts no valid
 def write(name, obj):
     p = os.path.join(OUT, name + ".cbor")
     data = cbor2.dumps(obj, canonical=True)
-    open(p, "wb").write(data)  # NOSONAR - path built from ROOT and a fixed name, offline
+    try:
+        if open(p, "rb").read() == data:
+            pass
+        else:
+            open(p, "wb").write(data)  # NOSONAR - path built from ROOT and a fixed name, offline
+    except OSError:
+        open(p, "wb").write(data)  # NOSONAR
     view = {str(k): (v.hex() if isinstance(v, bytes) else v) for k, v in obj.items()}
-    open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8",
-         # NOSONAR - destination is OUT plus a fixed name, offline
-         ).write(json.dumps(view, ensure_ascii=False, indent=1) + "\n")
+    jp = os.path.join(OUT, name + ".json")
+    jt = json.dumps(view, ensure_ascii=False, indent=1) + "\n"
+    try:
+        same = open(jp, encoding="utf-8").read() == jt
+    except OSError:
+        same = False
+    if not same:
+        open(jp, "w", encoding="utf-8", newline="\n").write(jt)  # NOSONAR
     return p, data
 
 

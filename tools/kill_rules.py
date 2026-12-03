@@ -11,7 +11,23 @@ removal changes nothing is unused (and should be deleted or covered by a new obj
 
 python tools/kill_rules.py   -> writes tests/kill_matrix.json, exit 1 if any rule is unused
 """
-import json, os, sys
+import json
+
+def _write_if_changed(path, text):
+    """Idempotent write: leave the file untouched when the regenerated text is identical.
+    Without this, re-running a check rewrites tracked files (CRLF on Windows, LF on POSIX)
+    and leaves the working tree dirty, which a third party reads as a failed run."""
+    try:
+        if open(path, encoding='utf-8').read() == text:
+            return False
+    except OSError:
+        pass
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(text)
+    return True
+
+
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rp_decide, rp_decide_spec
 
@@ -58,8 +74,8 @@ def main():
                      'admitted_objects': admitted, 'changed_objects': changed})
         if not changed:
             unused.append(rule)
-    json.dump({'objects': len(objs), 'rules': rows}, open(os.path.join(ROOT, 'tests', 'kill_matrix.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=1)
+    _write_if_changed(os.path.join(ROOT, 'tests', 'kill_matrix.json'),
+                      json.dumps({'objects': len(objs), 'rules': rows}, ensure_ascii=False, indent=1) + '\n')
     print(f"{'rule':<26}{'objects changed':>16}{'would admit':>13}")
     for r in rows:
         mark = '' if r['changes'] else '  <-- UNUSED'

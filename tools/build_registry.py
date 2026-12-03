@@ -72,7 +72,7 @@ def main():
             'rejected_L1_to_L3': sum(1 for e in entries if e['layer'] in ('L1', 'L2', 'L3')),
         },
     }
-    with open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
         f.write('\n')
     print(json.dumps(doc['counts'], ensure_ascii=False))

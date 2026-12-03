@@ -19,6 +19,8 @@ Decisions (never collapsed):
   NO_VERDICT_RETRY_LATER          -> status 3, no outcome
   NO_VERDICT_RETRYABLE / _FATAL   -> protocol error, no outcome
   MALFORMED                       -> rejected before any outcome
+
+Exit codes: 0 = a decision was reached, 2 = MALFORMED, 1 = the file could not be read.
 """
 import json, sys, cbor2
 
@@ -143,3 +145,6 @@ if __name__ == "__main__":
     obj, _ = load(sys.argv[1])
     d, why = decide(obj)
     print(json.dumps({"file": sys.argv[1], "decision": d, "detail": why}, ensure_ascii=False))
+    # exit code carries the object verdict, so a caller does not have to parse stdout:
+    # 0 = a decision was reached (ADMIT / REFUSE_DECIDED / NO_VERDICT_*), 2 = MALFORMED
+    sys.exit(0 if d != "MALFORMED" else 2)

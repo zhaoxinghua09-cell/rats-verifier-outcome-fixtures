@@ -8,7 +8,23 @@ without inventing an appraisal.
 
 python tools/fuzz_mutate.py [n]   -> writes tests/fuzz_report.json, exit 1 if any mutant admits
 """
-import json, os, random, sys
+import json
+
+def _write_if_changed(path, text):
+    """Idempotent write: leave the file untouched when the regenerated text is identical.
+    Without this, re-running a check rewrites tracked files (CRLF on Windows, LF on POSIX)
+    and leaves the working tree dirty, which a third party reads as a failed run."""
+    try:
+        if open(path, encoding='utf-8').read() == text:
+            return False
+    except OSError:
+        pass
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(text)
+    return True
+
+
+import os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cbor2, rp_decide, rp_decide_spec
 
@@ -70,8 +86,8 @@ def main(n=3000):
               'agreements': n - len(disagreements), 'disagreements': len(disagreements),
               'admissions': len(admits), 'admit_samples': admits[:5],
               'disagreement_samples': disagreements[:5]}
-    json.dump(report, open(os.path.join(ROOT, 'tests', 'fuzz_report.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=1)
+    _write_if_changed(os.path.join(ROOT, 'tests', 'fuzz_report.json'),
+                      json.dumps(report, ensure_ascii=False, indent=1) + '\n')
     for k, v in sorted(tally.items(), key=lambda kv: -kv[1]):
         print(f"  {k:<28} {v:>5}")
     print(f"\n{n} mutants · surfaces agree on {report['agreements']} · "

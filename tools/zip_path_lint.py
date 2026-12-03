@@ -15,7 +15,7 @@ was byte-perfect, the entry name was not. Every byte right, every path wrong.
 
 Usage:
     python zip_path_lint.py <a.zip> [<b.zip> ...]
-    python zip_path_lint.py --rewrite <a.zip>    # writes <a>-posix.zip with '/' names
+    python zip_path_lint.py --rewrite <a.zip>    # writes <a>-posix.zip, byte-stable across runs
 
 Exit codes: 0 = every archive clean, 1 = at least one FAIL, 2 = usage,
 3 = at least one BLOCKED (the directory could not be read — that is not a pass).
@@ -85,8 +85,15 @@ def lint(path, rewrite=False, quiet=False):
         out = (path[:-4] if path.lower().endswith(".zip") else path) + "-posix.zip"
         with zipfile.ZipFile(path) as zin, \
              zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zout:
-            for it in zin.infolist():
-                zout.writestr(it.filename.replace("\\", "/"), zin.read(it.filename))
+            # Deterministic: sorted entry names and a fixed timestamp, so two runs on the
+            # same input produce byte-identical output (the old code stamped the current
+            # time, which made every rewrite differ).
+            for it in sorted(zin.infolist(), key=lambda i: i.filename):
+                fixed = zipfile.ZipInfo(it.filename.replace("\\", "/"), date_time=(1980, 1, 1, 0, 0, 0))
+                fixed.compress_type = zipfile.ZIP_DEFLATED
+                fixed.external_attr = 0o600 << 16
+                fixed.create_system = 3
+                zout.writestr(fixed, zin.read(it.filename))
         print("rewritten ->", out)
     return not bad and not collisions
 
