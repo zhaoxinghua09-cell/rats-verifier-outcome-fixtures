@@ -235,11 +235,11 @@ That is a gap, not a claim of priority.
 ## Adjacent surfaces this table did not cover (added 2026-12-04)
 
 The items above all sit on the RATS/SCITT seam: attestation results, evidence composition, mandate
-evidence. Four adjacent surfaces ask the same question in a different vocabulary - binding, roles,
+evidence. Seven adjacent surfaces ask the same question in a different vocabulary - binding, roles,
 statutory logging, artifact provenance. Links were fetched anonymously on 2026-12-04; quotes below are the
 pages' own words, taken from the retrieved HTML, not paraphrased.
 
-Reading them changes what can honestly be claimed: on each of these four **we are behind**. That is
+Reading them changes what can honestly be claimed: on each of these seven **we are behind**. That is
 written here so that a reader who only skims the nineteen rows above does not take "nineteen" for "all".
 
 | # | Work | What it does | Where we are behind | Page's words (verbatim) |
@@ -264,3 +264,20 @@ official EUR-Lex page was not readable from here at check time; that is stated r
   fields, names and a command - not a signature, not a level, not a lifetime.
 - Nothing here makes "we are first" true. The earlier statement in this file still holds: we are late to
   the principle, and our contribution is the smallest runnable instance of it.
+| 25 | IETF RFC 9943 (SCITT architecture) | A universal architecture for single-issuer signed statement transparency, with extensibility across transparency services and alignment to auditing procedures | We have no transparency service and no registry: our records live in a folder next to the bundle. Nothing we ship interoperates with another issuer's transparency service. | "Traceability in supply chains is a growing security concern. While Verifiable Data Structures (VDSs) have addressed specific issues, such as equivocation over digital certificates, they lack a universal architecture for all supply chains. This document defines such an architecture for single-issuer signed statement transparency." |
+| 26 | Sigstore Rekor | An append-only ledger with consistency auditing, so that entries are never mutated or removed once logged | Our set has no log, no inclusion proof, no monitor. A reader cannot prove that the record they hold is the record we published and that no earlier one vanished. | "Auditors can monitor the log for consistency, meaning that the log remains append-only and entries are never mutated or removed." |
+| 27 | in-toto | End-to-end integrity of a software product from initiation to end-user installation, verified by the consumer | We cover one delivered record set. There is no chain of steps across a lifecycle, and no consumer-side verification of how our bundle came to exist. | "in-toto is designed to ensure the integrity of a software product from initiation to end-user installation." |
+
+Note on #25: the SCITT draft was published as **RFC 9943** (Standards Track); the quote is from the
+RFC abstract at `datatracker.ietf.org/doc/rfc9943/` (HTTP 200). Note on #26: quotes are from
+`docs.sigstore.dev/logging/overview/` (HTTP 200), the public instance's own documentation.
+
+### Update to what this changes for our claim (added 2026-12-04)
+
+- The three survivals above still stand; nothing in #25-#27 touches them.
+- Three more things are withdrawn: a transparency service (SCITT), an auditable append-only log
+  (Rekor), and lifecycle chain verification (in-toto). These are not gaps of naming - they are missing
+  capabilities, and the honest reading is that we sit one level below all three.
+- What remains ours is narrower than it was yesterday: a verdict whose scope names what was checked,
+  `cannot-determine` instead of `pass`, and corrections appended rather than edited. Those three hold
+  locally; none of them is verifiable by a stranger without our code.
