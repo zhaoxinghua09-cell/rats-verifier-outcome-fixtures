@@ -227,3 +227,25 @@ section next.
 One open thread worth noting for the ledger, not for action: their §6 consumes RATS endorsements;
 nothing in it consumes a verifier *outcome*, which is precisely the surface this bundle lives on.
 That is a gap, not a claim of priority.
+
+---
+
+## Adjacent surfaces this table did not cover (added 2026-12-03)
+The items above all sit on the RATS/SCITT seam: attestation results, evidence composition, mandate
+evidence. Four adjacent surfaces ask the same question in a different vocabulary — binding, roles,
+statutory logging, artifact provenance. Links were fetched anonymously on 2026-12-03; quotes below are the
+pages' own words, taken from the retrieved HTML, not paraphrased.
+Reading them changes what can honestly be claimed: on each of these four we are **behind**. That is
+written here so that a reader who only skims the nineteen rows above does not take "nineteen" for "all".
+| # | Work | What it does | Where we are behind | Page's words (verbatim) ||---|------|--------------|----------------------|-------------------------|| 20 | C2PA 2.2 (content credentials) | Cryptographic binding of a manifest to the asset bytes, checked by any validator | Our bundle ships a digest *beside* the zip. A third party verifies the summary we handed over, not the bytes they hold. | "Hard binding One or more cryptographic hashes that uniquely identifies either the entire asset or a portion thereof." || 21 | W3C Verifiable Credentials 2.0 | A three-party ecosystem — issuer, holder, verifier — as a Recommendation | Our verdict records have exactly one reader: the checker we ship. A stranger must install our environment before they can read one. | "This specification describes the extensible data model for verifiable credentials , how they can be secured from tampering, and a three-party ecosystem for the exchange of these credentials that is composed of issuers , holders , and verifiers ." || 22 | Regulation (EU) 2024/1689, Article 12 | Automatic recording of events over the *lifetime* of a high-risk system, as a legal obligation | We judge one delivered record set. There is no lifetime, no stream, and no obligation behind our record. | "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system." || 23 | SLSA v1.0 provenance | Provenance a consumer can use to verify the artifact was built as expected | Our provenance is `unsigned, single operator`: a machine and a command, not a person and not a level. | "For higher SLSA levels and more resilient integrity guarantees, provenance requirements are stricter and need a deeper, more technical understanding of the predicate." || 24 | IBM AssetOpsBench #734 | This is an issue *we* opened, not someone else's capability. Listed only because it shows the seam is unoccupied — not that we lead. | If it stays an open issue with no second voice, it is a proposal, not a contribution. | "Each recommendation carries an evidence record: the data it read, the checks it ran, and a verdict whose scope names exactly what was checked." |
+Note on #22: the EUR-Lex page for this Regulation answered this machine with HTTP 202 and an empty body, so
+the quote is taken from `artificialintelligenceact.eu/article/12/` (HTTP 200, readable text). The official
+EUR-Lex page was not readable from here at check time; that is stated rather than glossed over.
+### What this changes for our claim
+- Three things stay: a verdict whose `scope` names exactly what was checked; a three-valued outcome in which
+missing evidence is `cannot-determine`, never `pass`; a correction recorded as a new record rather than an edit.
+- Four things are withdrawn or pre-empted: byte-level binding (C2PA), a third-party verifier ecosystem (VC 2.0),
+lifetime recording under an obligation (EU AI Act), and signed provenance (SLSA). We have fields, names and a
+command — not a signature, not a level, not a lifetime.
+- Nothing here makes "we are first" true. The earlier statement in this file still holds: we are late to the
+principle, and our contribution is the smallest runnable instance of it.
