@@ -1,0 +1,4 @@
+# Bytes are the contract: never let a client rewrite line endings.
+# Without this, core.autocrlf=true on Windows checks the tree out as CRLF while
+# SHA256SUMS lists the LF bytes, and a fresh anonymous clone fails "SHA256SUMS DRIFT".
+* -text

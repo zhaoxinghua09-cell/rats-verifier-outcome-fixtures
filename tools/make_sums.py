@@ -19,8 +19,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', '__pycache__', '.pytest_cache', 'dist', '.github'}
 SKIP_FILES = {'SHA256SUMS', 'build_package_out.txt',
               # repo-only metadata: it is not shipped in the release archive, so a SUMS line
-              # for it would be a claim about a file the reader of the archive does not have
-              'COMPETITORS.md', 'FINDINGS.md', 'OBJECTIVES.md'}
+              # for it would be a claim about a file the reader of the archive does not have.
+              # The repo therefore produces exactly the same SUMS as the archive does.
+              'COMPETITORS.md', 'FINDINGS.md', 'OBJECTIVES.md', 'OBJECTIONS.md',
+              'AUTHOR-WORDING.md', 'TIERS.md', '.gitignore',
+              'build_submissions.py', 'negctl.py', 'xcheck_python_ear.py', 'xcheck_sentence.py'}
 
 
 def collect():
