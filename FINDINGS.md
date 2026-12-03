@@ -313,3 +313,51 @@ to the text, and our own two tools were never run against each other. This time 
 came from outside, in public, one day after we published. The countermeasure that would have
 caught it is cheap and is now part of the suite: build one case per rule and decide it with both
 surfaces; any disagreement between lint and decision is a finding, not a detail.
+
+## F-1204-01 — step 5 asked for a value the compressor owns (2026-12-04)
+
+Reported by an unrelated runner (Lars Kersten Kroehl, lars@moltrust.ch, 2026-12-03 23:37 CST),
+who ran the outsider kit on Linux / Python 3.13.18 / cbor2 6.3.0 / zlib 1.3.
+
+What he got: exit codes 0, 0, 2, 1 for steps 1-4 (all as expected), `run_all` 6/6 matched,
+the shipped package 91 entries / 96,299 B / `d7cdb3bb…` confirmed. His rebuild, however,
+was `f29ce402…` at 95,794 B instead of `d7cdb3bb…` at 96,299 B.
+
+Why: 91 entries, **all CRCs equal**, timestamps, external attributes and creator/extractor
+versions equal; only the deflate output differed (84,164 B vs 84,669 B; 71 of 91 entries
+smaller on his machine). The reference value in step 5 was therefore valid only next to the
+machine that built the package. That is a defect in this kit's specification, not an error
+in his execution.
+
+Fix (not yet shipped):
+1. Publish an entry-list digest computed over name, CRC, uncompressed size, mtime and
+   external attributes — independent of the compressor.
+2. Keep the container sha256 as informational, labelled with the zlib version that produced it.
+3. Offer a `ZIP_STORED` build whose container hash does travel across machines.
+4. `receipt_template.json`: add `zlib_version`, and accept "container differs / entry list and
+   CRCs equal" as a pass for step 5.
+
+Demonstration on the published asset (`rats-v7.6.1-outsider-kit.zip`,
+`8a89e129…371a`, 102,672 B), author's own run, 2026-12-04:
+
+- inner package: 91 entries, 96,299 B, `d7cdb3bb…` (matches the release)
+- entry-list digest: **`4cde4bf7ba11644c2a1093c77e78622f3c84b6fcb24eb87e7230cff0a8e5e4ba`**
+- after a `ZIP_STORED` rebuild: 91 entries, 210,335 B, container
+  `6e5eb63a…ac7fc53`, **same digest**
+
+Recompute it yourself, no dependency:
+
+```
+python - <<'PY'
+import zipfile, hashlib, sys
+z = zipfile.ZipFile(sys.argv[1] if len(sys.argv) > 1 else "rats-verifier-outcome-v7.6.1.zip")
+rows = sorted(f"{i.filename}\t{i.CRC & 0xFFFFFFFF:08x}\t{i.file_size}\t"
+              f"{i.date_time[0]:04d}-{i.date_time[1]:02d}-{i.date_time[2]:02d}T"
+              f"{i.date_time[3]:02d}:{i.date_time[4]:02d}:{i.date_time[5]:02d}\t{i.external_attr:08x}"
+              for i in z.infolist())
+print(hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest())
+PY
+```
+
+Scope: this does not make a `ZIP_DEFLATED` container hash portable, and it turns no gate
+green. One unrelated runner's report is evidence, not a signature.
