@@ -30,6 +30,20 @@ try:
 except Exception:  # keep the builder usable if the helper is missing
     entry_digest = None
 
+# One list, not two. make_sums.py decides what a reader of the archive is promised; the
+# builder packs exactly that set. Before v7.6.3 these were two independent skip lists: the
+# archive carried 103 files while SHA256SUMS described 91, so twelve bytes a reader holds
+# were covered by no line and the "same clone, same package" claim was false.
+try:
+    from make_sums import SKIP_DIRS as SUMS_SKIP_DIRS, SKIP_FILES as SUMS_SKIP_FILES
+except Exception:
+    SUMS_SKIP_DIRS, SUMS_SKIP_FILES = set(), set()
+SKIP_DIRS |= SUMS_SKIP_DIRS
+SKIP_FILES |= SUMS_SKIP_FILES
+# The manifest travels with the archive, so the reader can verify every other member.
+# It cannot list itself, so exactly one name is packed and not described.
+SKIP_FILES.discard('SHA256SUMS')
+
 
 def collect():
     items = []
