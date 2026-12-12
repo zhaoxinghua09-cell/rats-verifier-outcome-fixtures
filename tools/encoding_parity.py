@@ -27,6 +27,21 @@ def main():
         same = (a == b == c == stated)
         bad += 0 if same else 1
         rows.append((js, stated, a, b, c, 'parity' if same else 'DIVERGES'))
+    # The conforming twins are bare label maps, not payload_json_view documents.
+    # They still have a CBOR twin and must decide the same way on both surfaces.
+    conf_dir = os.path.join(ROOT, 'cases', 'conforming')
+    if os.path.isdir(conf_dir):
+        for js in sorted(f for f in os.listdir(conf_dir) if f.endswith('.json')):
+            doc_path = os.path.join(conf_dir, js)
+            cbor_path = doc_path[:-5] + '.cbor'
+            if not os.path.exists(cbor_path):
+                continue
+            view, _ = read_json_view.load(doc_path)
+            wire, _ = rp_decide.load(cbor_path)
+            a, b = rp_decide.decide(view)[0], rp_decide.decide(wire)[0]
+            same = (a == b)
+            bad += 0 if same else 1
+            rows.append((js, 'conforming', a, b, a, 'parity' if same else 'DIVERGES'))
     w = max(len(r[0]) for r in rows)
     for js, stated, a, b, c, v in rows:
         print(f"{js:<{w}}  stated={stated:<22} json-ref={a:<22} cbor-ref={b:<22} json-spec={c:<22} {v}")

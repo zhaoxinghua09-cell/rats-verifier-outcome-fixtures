@@ -1,10 +1,10 @@
 # Proposed structures for the two cases (JSON view + CBOR wire form)
 
-*Companion sheet to `one_page_verifier_behaviour.md`. Non-normative, illustrative. Labels follow §9.3 (result) and §14.1 (error) of draft-elekula-rats-ai-model-admission-00.*
+*Companion sheet to `NOTE-verifier-behaviour.md`. Non-normative, illustrative. Labels follow §9.3 (result) and §14.1 (error) of draft-elekula-rats-ai-model-admission-00.*
 
 ## 1. Why a JSON view at all
 
-The wire form is CBOR (§4.2, §6.4, §9.3). JSON is provided **only** so a reviewer can read the fields without a decoder; it is a *view*, never an alternative encoding. Every JSON fixture carries the SHA-256 of the CBOR bytes it was derived from, and the pairing is checked in `tools/check_pairing.py`. A JSON fixture that does not pair is a defect, not a second format.
+The wire form is CBOR (§4.2, §6.4, §9.3). JSON is provided **only** so a reviewer can read the fields without a decoder; it is a *view*, never an alternative encoding. The paired fixtures under `cases/case-*.json` carry the SHA-256 of the CBOR bytes they were derived from, and the pairing is checked in `tools/encoding_parity.py`. The conforming twins under `cases/conforming/` are bare label maps; `tools/rp_decide.py` decides them directly. A JSON fixture that does not pair is a defect, not a second format.
 
 ## 2. Case A — signed Attestation Result (status 2 or 3)
 

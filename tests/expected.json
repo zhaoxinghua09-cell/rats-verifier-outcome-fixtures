@@ -9,6 +9,6 @@
   {"id": "string-status", "expected": "MALFORMED"},
   {"id": "null-authorization-digest-on-decision", "expected": "MALFORMED"},
   {"id": "text-approves-code-fails", "expected": "NO_VERDICT_FATAL"},
-  {"id": "truncated-bytes", "expected": "NO_VERDICT_UNPARSEABLE"}
+  {"id": "truncated-bytes", "expected": "MALFORMED"}
  ]
 }

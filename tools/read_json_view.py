@@ -29,4 +29,8 @@ def convert(v):
 
 def load(path):
     doc = json.load(open(path, encoding="utf-8"))
-    return convert(doc["payload_json_view"]), doc
+    # Bare-label views (cases/conforming/*.json) have no payload_json_view; they are
+    # already a label map, so convert them directly.
+    if "payload_json_view" in doc:
+        return convert(doc["payload_json_view"]), doc
+    return convert(doc), doc

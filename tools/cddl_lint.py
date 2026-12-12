@@ -21,10 +21,11 @@ Constraints are transcribed from Appendix B, not paraphrased:
     11: epoch-time }
   protocol-error = { 1: 1, 2: 1..21, ? 3: transaction-id, 4: tstr, 5: bool }
 
-One consequence is deliberate and is reported, not hidden: label 7 (authorization-digest)
-is mandatory and fixed at 32 octets, while status 3 means the Verifier could not establish
-authorization. So no object can satisfy both the CDDL and the semantics of "not assessed".
-See CDDL-CONFORMANCE.md, section "the status-3 gap".
+Earlier versions read label 7 (authorization-digest) as incompatible with status 3. That
+reading was withdrawn on 2026-12-02: label 7 is mandatory and fixed at 32 octets, and §9.5
+defines it as SHA-256 over the AAS token bytes, which is computable whether or not validation
+completed. Status 3 does not mean the AAS was absent. `cases/conforming/A2c.cbor` is the
+conforming status-3 encoding; see CDDL-CONFORMANCE.md and FINDINGS.md.
 """
 import json, os, sys, cbor2
 

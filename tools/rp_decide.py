@@ -48,6 +48,10 @@ def normalize(obj):
     """CBOR carries integer labels; the decision surface works on label names."""
     if not isinstance(obj, dict):
         return obj
+    # A JSON reading view carries CBOR labels as decimal strings. Fold them back
+    # before deciding, or the object looks like it has no status/error at all.
+    if all(isinstance(k, str) and k.isdigit() for k in obj):
+        obj = {int(k): v for k, v in obj.items()}
     if all(isinstance(k, str) for k in obj):
         return obj
     # the two shapes share label numbers 1..5; disambiguate on shape, not on label

@@ -77,6 +77,8 @@ These rows are **questions put to the WG, not requirements this bundle asks anyo
 
 That is an open text gap, not an expectation of this bundle. A future revision should either add a “no decision” response value or state explicitly that a protocol error is answered with a §14.1 error and no §12.3 decision. Until then, no implementation should be graded as if the draft had chosen one.
 
-The first two exist because a decided refusal with no stated reason is the exact shape that gets
+A second silence sits beside it: §12.2 gates admission on an affirming appraisal, and §12.3 lists `1 admitted / 2 rejected / 3 pending`, but the text does not say whether a signed **status 2** maps to RP response `2` and a signed **status 3** to `3`. The bundle's local mapping is `REFUSE_DECIDED → 2` and `NO_VERDICT_RETRY_LATER → 3`; that mapping is non-normative and is labelled as such in `STRUCTURES-json-cbor.md`. Do not read it as a draft requirement.
+
+The first exists because a decided refusal with no stated reason is the exact shape that gets
 collapsed into "failure" by a careless RP. They are arguable; we would rather be told they are
 wrong now than have them discovered later as an inconsistency.
