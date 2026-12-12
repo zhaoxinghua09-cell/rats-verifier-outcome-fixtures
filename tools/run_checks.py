@@ -253,6 +253,24 @@ if _missing or _extra:
 else:
     print(f"conformance table OK ({len(_listed)} objects listed, table == registry)")
 
+# 14. the prose must not drift from the registry (2026-12-13 audit F-09/F-10):
+# LAYERS listed 20 of 21 objects, and CONFORMANCE said "all 20" while the registry had 21.
+_lay = open(os.path.join(ROOT, 'LAYERS.md'), encoding='utf-8').read()
+_lay_missing = []
+for _o in reg['objects']:
+    _base = os.path.basename(_o['path']).replace('.cbor', '')
+    if _base not in _lay:
+        _lay_missing.append(_base)
+if _lay_missing:
+    fails.append('LAYERS.md does not list: ' + ', '.join(_lay_missing))
+_con = open(os.path.join(ROOT, 'CONFORMANCE.md'), encoding='utf-8').read()
+_mnum = _re.search(r'all (\d+)\.', _con)
+if _mnum and int(_mnum.group(1)) != len(reg['objects']):
+    fails.append('CONFORMANCE.md says "all %s" but the registry has %d objects'
+                 % (_mnum.group(1), len(reg['objects'])))
+print(f"prose counts OK (LAYERS lists all {len(reg['objects'])}; CONFORMANCE says all "
+      f"{_mnum.group(1) if _mnum else '?'})")
+
 # 14. Appendix B lint: the type system, not only the shape (added 2026-12-01)
 # The author of the draft found three type violations in our headline fixtures that every
 # check above had passed. The fix is not three edits; it is a check that reads the CDDL.

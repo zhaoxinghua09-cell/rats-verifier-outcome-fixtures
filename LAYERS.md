@@ -35,6 +35,7 @@ This file supplies the third item. Layers, from earliest to latest:
 | `_rt18-refuse-without-reason` | `MALFORMED` | **L3** | decided refusal with an empty reason array |
 | `_rt19-numeric-unattributable` | `MALFORMED` | **L1** | numeric label 1 alone: status or version, so neither |
 | `_rt20-no-shape-keys` | `MALFORMED` | **L1** | an error-shape field with no error-code |
+| `_rt21-digest-short` | `MALFORMED` | **L2** | `evidence-digest` is 16 octets: §9.3 fixes it at 32 |
 
 Two things this table makes visible that a verdict alone does not:
 

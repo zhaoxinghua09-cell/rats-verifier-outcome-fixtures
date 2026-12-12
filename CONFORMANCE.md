@@ -67,7 +67,7 @@ field — the point is that *you* state the mapping, not that you adopt our spel
 python tools/verify_submission.py your-submission.json
 ```
 
-- `SUBMISSION ACCEPTED` — your decisions agree with ours on all 20. It says your implementation
+- `SUBMISSION ACCEPTED` — your decisions agree with ours on all 21. It says your implementation
   agrees; it does not certify your implementation.
 - `SUBMISSION REJECTED` — mismatches are printed one by one, with both values. This is usually
   more useful than acceptance: a mismatch localises the disagreement to one object.
