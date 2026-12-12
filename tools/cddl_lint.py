@@ -81,8 +81,28 @@ def lint(obj):
                 bad.append(f"label {lb}: {type(obj.get(lb)).__name__} "
                            f"{'len ' + str(len(obj.get(lb))) if hasattr(obj.get(lb), '__len__') and obj.get(lb) is not None else 'null'} "
                            f"— CDDL digest32")
-        if not isinstance(obj.get(8), dict):
+        tgt = obj.get(8)
+        if not isinstance(tgt, dict):
             bad.append("label 8: admission-target is not a map")
+        else:
+            # Appendix B: 1: digest32, ?2: digest32, 3: digest32, 4..6: tstr,
+            # 7: uint, 8..9: tstr. Checking only "is a map" is how the twins
+            # passed with three text values where the CDDL asks for digests
+            # (found by the 2026-12-13 audit; the outer-only check was a false PASS).
+            if set(tgt) - {1, 2, 3, 4, 5, 6, 7, 8, 9}:
+                bad.append(f"label 8: unknown members {sorted(set(tgt) - {1,2,3,4,5,6,7,8,9})}")
+            for lb, mandatory in ((1, True), (2, False), (3, True)):
+                if lb not in tgt:
+                    if mandatory:
+                        bad.append(f"label 8.{lb}: missing — CDDL digest32")
+                elif not _is32(tgt.get(lb)):
+                    bad.append(f"label 8.{lb}: {type(tgt.get(lb)).__name__} — CDDL digest32")
+            for lb in (4, 5, 6, 8, 9):
+                v = tgt.get(lb)
+                if not (isinstance(v, str) and v != ""):
+                    bad.append(f"label 8.{lb}: {v!r} — CDDL non-empty tstr")
+            if type(tgt.get(7)) is not int:
+                bad.append(f"label 8.7: {tgt.get(7)!r} — CDDL uint")
         es = obj.get(9)
         if type(es) is not int or not 1 <= es <= 5:
             bad.append(f"label 9: epoch-status {es!r} — CDDL 1..5")

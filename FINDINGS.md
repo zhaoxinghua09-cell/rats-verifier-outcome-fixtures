@@ -71,7 +71,7 @@ that check is simply outside this bundle's scope.
 ## Reproduce
 
 ```bash
-python tools/differential.py          # 24 objects, expect "BOTH SURFACES AGREE"
+python tools/differential.py          # 25 objects, expect "BOTH SURFACES AGREE"
 python tools/fuzz_mutate.py 3000      # expect "NO MUTANT PRODUCED AN ADMISSION"
 python tools/kill_rules.py            # expect "EVERY RULE IS EXERCISED"
 ```

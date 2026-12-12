@@ -32,7 +32,8 @@ ERROR_LABELS = {1: "version", 2: "error-code", 3: "transaction-id", 4: "message"
 # A signed result is only a result if the fields that make it one are all present.
 # Missing one of these is not "a weaker result", it is bytes that are not this shape.
 REQUIRED_RESULT = {"status", "trustworthiness", "policy-id", "transaction-id",
-                   "appraisal-request-digest", "evidence-digest", "admission-target",
+                   "appraisal-request-digest", "evidence-digest", "authorization-digest",
+                   "admission-target",
                    "epoch-status", "reason-codes", "verifier-evidence-time"}
 
 
@@ -124,8 +125,18 @@ def decide(obj_in):
             if type(obj[name]) is not int:
                 return "MALFORMED", f"{name} must be an integer"
         auth = obj.get("authorization-digest")
+        # Appendix B types label 7 as digest32 with no "?": a null there is not a
+        # weaker result, it is a different shape. Status 3 is the only place where
+        # our surface keeps a tolerant read (A2 is retained as the bytes the author
+        # holds, and is recorded as non-conforming in CDDL-CONFORMANCE.md).
+        if st != 3 and (auth is None or not _is_digest(auth)):
+            return "MALFORMED", "authorization-digest must be a digest for status 1 and 2"
         if auth is not None and not _is_digest(auth):
             return "MALFORMED", "authorization-digest must be null or a digest"
+        if st == 1 and not 1 <= obj["epoch-status"] <= 5:
+            # CDDL 9: 1..5. 0 is our legacy "unknown" and is non-conforming on a
+            # result that claims an admission decision.
+            return "MALFORMED", "affirming result with epoch-status outside 1..5"
         codes = obj.get("reason-codes")
         if not isinstance(codes, list) or not all(type(c) is int for c in codes):
             return "MALFORMED", "reason-codes must be an integer array"

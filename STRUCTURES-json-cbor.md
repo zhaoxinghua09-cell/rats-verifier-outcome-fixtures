@@ -18,13 +18,13 @@ Outer object: `COSE_Sign1` tag 18, payload = CWT Claims-Set (§6.4). Submodule `
 | 4 | `transaction-id` | bstr(16) | present | present |
 | 5 | `appraisal-request-digest` | bstr(32) | present | present |
 | 6 | `evidence-digest` | bstr(32) | present | present |
-| 7 | `authorization-digest` | bstr(32) | present | **present (A2c) or absent/null (A2)** * |
+| 7 | `authorization-digest` | bstr(32) | present | **present with 32 octets (A2c, conforming); null only in A2, recorded as non-conforming** * |
 | 8 | `admission-target` | map §7.3 | present | present |
 | 9 | `epoch-status` | uint | `1` authorized | `0` unknown |
 | 10 | `reason-codes` | array of uint | `[11, 15]` | `[19]` |
 | 11 | `verifier-evidence-time` | int | present | present |
 
-\* For `3` the AAS may never have been validated; a placeholder digest would falsely assert that it was. Label 7 may be **present with a 32-octet digest** (`A2c`, the conforming record) or **absent/null** (`A2`). When present, the RP treats it as an identifier to compare, never as proof that the AAS was validated. When null, the RP treats it as "not established". (`0…0` is forbidden: it reads as a real digest.)
+\* For `3` the AAS may never have been validated. Appendix B types label 7 as `digest32` with no `?`, so the digest is mandatory: `A2c` carries it and is the conforming status-3 record. `A2` carries null and is retained only as the bytes the author holds; it is recorded as non-conforming in CDDL-CONFORMANCE.md. When present, the RP treats the digest as an identifier to compare, never as proof that the AAS was validated. (`0...0` is forbidden: it reads as a real digest.)
 
 Trustworthiness enum: `0 unmeasured`, `1 asserted`, `2 measured`. Only `2` may appear where §7.6/§7.7 hold for that claim; a signature alone never upgrades a value.
 

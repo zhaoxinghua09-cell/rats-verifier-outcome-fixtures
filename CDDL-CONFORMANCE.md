@@ -124,7 +124,7 @@ python tools/run_checks.py                # 19 checks, ends with ALL CHECKS PASS
 `A2_omit_7.cbor` (label 7 absent), while `rp_decide.py` answers `NO_VERDICT_RETRY_LATER`
 for both. This is one object seen by two surfaces, not one surface being wrong:
 
-- the CDDL surface holds the stricter reading: when status is 3 the optional label 7 is a
+- the CDDL surface holds the stricter reading: when status is 3 the mandatory label 7 is a
   digest, so null is not an encoding that surface accepts;
 - the reference RP treats a null digest as "no digest asserted" and still reaches a status-3
   decision, because a null authorization digest carries no claim either way.

@@ -31,7 +31,20 @@ OUT = os.path.join(ROOT, "cases", "conforming")
 
 TXN = bytes(range(1, 33))                     # 32 octets: inside 16..32 and deterministic
 DIG = lambda b: bytes([b]) * 32               # noqa: E731 - 32 octets, recognisable per label
-TARGET = {1: "ai://model/example-7b", 2: "runtime://gpu-pool-a", 3: "domain://prod-inference"}
+# Appendix B admission-target: 1: digest32, ?2: digest32, 3: digest32, 4..6: tstr,
+# 7: uint, 8..9: tstr. The earlier three text URIs violated the CDDL and the outer-only
+# lint passed them (audit 2026-12-13, F-02); the identifiers are text, the digests are 32 octets.
+TARGET = {
+    1: DIG(0xA1),                 # model-digest
+    2: DIG(0xA2),                 # package-digest (optional in the CDDL)
+    3: DIG(0xA3),                 # runtime-digest
+    4: "runtime-instance-1",      # runtime-instance
+    5: "event-0001",              # event-id
+    6: "epoch-7",                 # epoch-id
+    7: 7,                         # epoch-counter (uint)
+    8: "prod-inference",          # execution-domain
+    9: "ai-model-admission/rp-1",  # audience
+}
 
 A1C = {
     1: 2,
@@ -70,6 +83,17 @@ A2C = dict(A2_OMIT)
 A2C[7] = DIG(0x77)          # identifies the AAS that was sent; asserts no validation
 
 
+def _view(v):
+    """JSON reading view: bytes become hex, maps keep their labels as strings."""
+    if isinstance(v, (bytes, bytearray)):
+        return v.hex()
+    if isinstance(v, dict):
+        return {str(k): _view(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_view(x) for x in v]
+    return v
+
+
 def write(name, obj):
     p = os.path.join(OUT, name + ".cbor")
     data = cbor2.dumps(obj, canonical=True)
@@ -80,7 +104,7 @@ def write(name, obj):
             open(p, "wb").write(data)  # NOSONAR - path built from ROOT and a fixed name, offline
     except OSError:
         open(p, "wb").write(data)  # NOSONAR
-    view = {str(k): (v.hex() if isinstance(v, bytes) else v) for k, v in obj.items()}
+    view = {str(k): _view(v) for k, v in obj.items()}
     jp = os.path.join(OUT, name + ".json")
     jt = json.dumps(view, ensure_ascii=False, indent=1) + "\n"
     try:

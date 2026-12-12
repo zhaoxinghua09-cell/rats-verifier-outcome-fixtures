@@ -12,9 +12,15 @@
  "5": "1111111111111111111111111111111111111111111111111111111111111111",
  "6": "2222222222222222222222222222222222222222222222222222222222222222",
  "8": {
-  "1": "ai://model/example-7b",
-  "2": "runtime://gpu-pool-a",
-  "3": "domain://prod-inference"
+  "1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+  "2": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+  "3": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+  "4": "runtime-instance-1",
+  "5": "event-0001",
+  "6": "epoch-7",
+  "7": 7,
+  "8": "prod-inference",
+  "9": "ai-model-admission/rp-1"
  },
  "9": 1,
  "10": [
