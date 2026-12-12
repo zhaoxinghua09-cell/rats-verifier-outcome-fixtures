@@ -170,3 +170,24 @@ What this does **not** claim: no third-party replication covers this revision; t
 review receipt is not in hand; one platform was measured. Those are named in `RESULTS.json`
 `limitations[]` rather than left to a reader to discover.
 
+
+## Same record, another format (2026-12-13)
+
+`RESULTS.json` follows the shape of
+[draft-watts-protocol-test-evidence-profile-00](https://www.ietf.org/archive/id/draft-watts-protocol-test-evidence-profile-00.html) §4.
+The supply-chain world next to it speaks in-toto. Rather than claim "compatible", `tools/profile_map.py`
+emits `RESULTS-in-toto.json` and prints what survives:
+
+| draft-watts field | in-toto home | status |
+|---|---|---|
+| `subject.digest` | `statement.subject[0].digest.sha256` | kept |
+| `environment` | `predicate.configuration[]` | kept |
+| `run.status` | `predicate.result` | kept |
+| `provenance.source_revision` | `predicate.configuration` | kept |
+| `test_suite.digest`, `implementation.digest` | `predicate.configuration` | partial |
+| `cases[]`, `result_summary`, `limitations` | predicate extension members | partial |
+| `schema_version`, `record_id` | no home; the predicate type carries the version | dropped |
+| `run.exit_code` | no home in test-result v0.1 | dropped |
+
+The dropped rows are the point: a format that keeps only the verdict loses the exit code and the
+record identity, and a consumer comparing two runs needs to know that before it compares them.

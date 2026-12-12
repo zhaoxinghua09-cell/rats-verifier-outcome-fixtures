@@ -1,11 +1,11 @@
 {
  "schema_version": "0.1.0-draft",
- "record_id": "rats-fixtures-7.6.4-8b66399018c3",
+ "record_id": "rats-fixtures-7.6.4-526ffe2967f4",
  "subject": {
   "name": "rats-verifier-outcome-fixtures",
   "version": "7.6.4",
   "digest_algorithm": "sha-256",
-  "digest": "5a82e20bcc06c236970679bd9dad6d9ac05c6e090e4a5393059c383c15508c1f",
+  "digest": "878d8802cbc80e11b75b246fa6b767a382fc0a58cddcba5f8e69be51512a3787",
   "source": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures"
  },
  "test_suite": {
@@ -169,7 +169,7 @@
  },
  "provenance": {
   "producer": "dsh (DeepSeek Harness) on behalf of Xinghua Zhao",
-  "source_revision": "8b66399018c33057677231d641a600febd8865b2",
+  "source_revision": "526ffe2967f48ba33eac2ecb1da050c318487ea0",
   "harness_digest_algorithm": "sha-256",
   "harness_digest": "b6313761f9a82e0a5f37f1e93483ad3642a6fecb1717ddff54933d388d6a5073"
  },

@@ -1,0 +1,130 @@
+{
+ "_type": "https://in-toto.io/Statement/v1",
+ "subject": [
+  {
+   "name": "rats-verifier-outcome-fixtures",
+   "digest": {
+    "sha256": "5a82e20bcc06c236970679bd9dad6d9ac05c6e090e4a5393059c383c15508c1f"
+   }
+  }
+ ],
+ "predicateType": "https://in-toto.io/attestation/test-result/v0.1",
+ "predicate": {
+  "result": "PASS",
+  "configuration": [
+   {
+    "name": "runtime",
+    "value": "CPython 3.13.15"
+   },
+   {
+    "name": "platform",
+    "value": "Windows-11-10.0.22631-SP0"
+   },
+   {
+    "name": "source_revision",
+    "value": "8b66399018c33057677231d641a600febd8865b2"
+   },
+   {
+    "name": "dependency:cbor2",
+    "value": "6.3.0"
+   }
+  ],
+  "url": "",
+  "passed": 21,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+   {
+    "case_id": "cases/case-A1.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "cases/case-A2.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "cases/case-B1.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt04-mixed.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt05-status-string.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt06-null-auth-decided.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt07-text-approved.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt08-truncated.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt09-tampered.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt10-incomplete-result.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt11-unknown-error-code.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt12-unknown-label.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt13-short-digest-on-status3.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt14-mixed-labels.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt15-empty-map.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt16-status-four.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt17-affirming-with-codes.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt18-refuse-without-reason.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt19-numeric-unattributable.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt20-no-shape-keys.cbor",
+    "status": "pass"
+   },
+   {
+    "case_id": "tests/adversarial/_rt21-digest-short.cbor",
+    "status": "pass"
+   }
+  ],
+  "limitations": [
+   "Single platform measured (Windows / CPython 3.13); macOS and Linux not run.",
+   "No human third-party replication covers this revision; the only human external receipt covers an older version.",
+   "External AI review receipt not received at the time of writing (NV).",
+   "GitHub web page reachability could not be tested from the producing host (network layer blocked HTTP); verified via API and anonymous clone instead.",
+   "This record asserts what the producer ran; it is not proof that the harness is trustworthy or the suite complete."
+  ]
+ }
+}
