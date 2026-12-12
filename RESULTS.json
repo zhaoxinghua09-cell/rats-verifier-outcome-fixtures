@@ -1,0 +1,183 @@
+{
+ "schema_version": "0.1.0-draft",
+ "record_id": "rats-fixtures-7.6.4-6531a27c4606",
+ "subject": {
+  "name": "rats-verifier-outcome-fixtures",
+  "version": "7.6.4",
+  "digest_algorithm": "sha-256",
+  "digest": "66b8a672127bbfb1d5a7e1741b113b45b1afca76bcc10c9eaf955f34084c07a7",
+  "source": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures"
+ },
+ "test_suite": {
+  "name": "tools/run_checks.py",
+  "version": "7.6.4",
+  "digest_algorithm": "sha-256",
+  "digest": "b6313761f9a82e0a5f37f1e93483ad3642a6fecb1717ddff54933d388d6a5073"
+ },
+ "implementation": {
+  "name": "rp_decide.py (reference decision surface)",
+  "version": "7.6.4",
+  "digest_algorithm": "sha-256",
+  "digest": "c9d893499034f3e0b7ab2e3a07839aaeb8732027edf8a43dcd1b3dab6a4e54d0"
+ },
+ "environment": {
+  "runtime": "CPython 3.13.15",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "architecture": "AMD64",
+  "dependencies": {
+   "cbor2": "6.3.0"
+  }
+ },
+ "run": {
+  "status": "passed",
+  "case_count": 21,
+  "assertion_count": 21,
+  "exit_code": 0
+ },
+ "cases": [
+  {
+   "case_id": "cases/case-A1.cbor",
+   "status": "pass",
+   "expected": "REFUSE_DECIDED",
+   "observed": "REFUSE_DECIDED"
+  },
+  {
+   "case_id": "cases/case-A2.cbor",
+   "status": "pass",
+   "expected": "NO_VERDICT_RETRY_LATER",
+   "observed": "NO_VERDICT_RETRY_LATER"
+  },
+  {
+   "case_id": "cases/case-B1.cbor",
+   "status": "pass",
+   "expected": "NO_VERDICT_FATAL",
+   "observed": "NO_VERDICT_FATAL"
+  },
+  {
+   "case_id": "tests/adversarial/_rt04-mixed.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt05-status-string.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt06-null-auth-decided.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt07-text-approved.cbor",
+   "status": "pass",
+   "expected": "NO_VERDICT_FATAL",
+   "observed": "NO_VERDICT_FATAL"
+  },
+  {
+   "case_id": "tests/adversarial/_rt08-truncated.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt09-tampered.cbor",
+   "status": "pass",
+   "expected": "REFUSE_DECIDED",
+   "observed": "REFUSE_DECIDED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt10-incomplete-result.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt11-unknown-error-code.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt12-unknown-label.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt13-short-digest-on-status3.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt14-mixed-labels.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt15-empty-map.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt16-status-four.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt17-affirming-with-codes.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt18-refuse-without-reason.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt19-numeric-unattributable.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt20-no-shape-keys.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  },
+  {
+   "case_id": "tests/adversarial/_rt21-digest-short.cbor",
+   "status": "pass",
+   "expected": "MALFORMED",
+   "observed": "MALFORMED"
+  }
+ ],
+ "result_summary": {
+  "passed": 21,
+  "failed": 0,
+  "skipped": 0
+ },
+ "provenance": {
+  "producer": "dsh (DeepSeek Harness) on behalf of Xinghua Zhao",
+  "source_revision": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+  "harness_digest_algorithm": "sha-256",
+  "harness_digest": "b6313761f9a82e0a5f37f1e93483ad3642a6fecb1717ddff54933d388d6a5073"
+ },
+ "limitations": [
+  "Single platform measured (Windows / CPython 3.13); macOS and Linux not run.",
+  "No human third-party replication covers this revision; the only human external receipt covers an older version.",
+  "External AI review receipt not received at the time of writing (NV).",
+  "GitHub web page reachability could not be tested from the producing host (network layer blocked HTTP); verified via API and anonymous clone instead.",
+  "This record asserts what the producer ran; it is not proof that the harness is trustworthy or the suite complete."
+ ]
+}

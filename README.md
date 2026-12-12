@@ -142,3 +142,31 @@ asking in public is that the answer is recorded next to the code that has to liv
 > Link checks here ask the GitHub API, not the HTML page. github.com refuses automated fetching
 > (`robots.txt`) and times out from some networks; the API is what automation may verify. Reader-facing
 > page links in this repository have been opened by hand. See `FINDINGS.md`, addendum of 2026-12-01.
+
+## Evidence record, and what it borrows (2026-12-13)
+
+`RESULTS.json` is one machine-readable record of a run, shaped to the MUST members of
+[draft-watts-protocol-test-evidence-profile-00](https://www.ietf.org/archive/id/draft-watts-protocol-test-evidence-profile-00.html)
+§4: `schema_version`, `record_id`, `subject`, `test_suite`, `implementation`, `environment`,
+`run`, `cases`, `result_summary`, `provenance`, plus a `limitations` array. It is deterministic:
+two runs on the same commit produce the same bytes, so `tools/emit_results.py --check` can be
+run by anyone.
+
+`FILE-MANIFEST.json` gives every tracked file its license, pinned commit, path and SHA-256 —
+the practice C2PA conformance assets use for committed binaries ("source URL, pinned source
+commit, license, and SHA-256 digest"). A digest-only list (`SHA256SUMS`) tells you the bytes are
+unchanged; it does not tell you what you are allowed to do with them.
+
+Borrowed deliberately, from four places:
+
+| source | what we took |
+|---|---|
+| [web-platform-tests](https://github.com/web-platform-tests/wpt/blob/master/docs/writing-tests/making-a-testing-plan.md) | case ids that name the behaviour under test, so a failure is readable without opening the harness |
+| [in-toto attestation bundles](https://github.com/in-toto/attestation/blob/main/spec/v1/bundle.md) | one artifact, one record; the record names what it covers instead of pointing at a pile of logs |
+| [C2PA conformance assets](https://c2pa.wiki/specifications/) | per-file manifest entries with source, commit, license, digest |
+| draft-watts §4 | the field set above, and the rule that missing values are not fabricated |
+
+What this does **not** claim: no third-party replication covers this revision; the external-AI
+review receipt is not in hand; one platform was measured. Those are named in `RESULTS.json`
+`limitations[]` rather than left to a reader to discover.
+

@@ -1,0 +1,846 @@
+{
+ "schema": "file-manifest/1",
+ "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+ "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+ "license_default": "CC-BY-4.0",
+ "note": "One entry per source file. RESULTS.json and FILE-MANIFEST.json are themselves covered by SHA256SUMS but are not listed here. Files under tools/ are BSD-3-Clause; everything else is CC BY 4.0.",
+ "files": {
+  ".gitattributes": {
+   "sha256": "12e44de935353aec4e5efc0c633f304ccc4b08047bdf3ee74eb44fb8a4b6f272",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": ".gitattributes"
+   }
+  },
+  "CDDL-CONFORMANCE.md": {
+   "sha256": "4c6b0adff2ec7fdaa84bff8aab73358c653af741835fcafbe48c9e64e83db788",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "CDDL-CONFORMANCE.md"
+   }
+  },
+  "CONFORMANCE.md": {
+   "sha256": "f6ce47bb6dd777f25d4649310a70d621ba439df6de3f92ea6ee34430678103b7",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "CONFORMANCE.md"
+   }
+  },
+  "EAR-MAPPING.md": {
+   "sha256": "5ae9a14905216cd970908e36a6db236a0259834b9e284efda46de93dd0b6c87e",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "EAR-MAPPING.md"
+   }
+  },
+  "ERROR-CODES.md": {
+   "sha256": "d87e2c614da5e649931d0f553576cc56db054a9df19c8a4b0d71f23405a69caa",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "ERROR-CODES.md"
+   }
+  },
+  "LAYERS.md": {
+   "sha256": "b9acea6ccf2e7eae701c573c53ab21bde4d50a77fcdf81bee69f35c52a01f2bf",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "LAYERS.md"
+   }
+  },
+  "LICENSE": {
+   "sha256": "899f9ccfb4bce94f482f9352f3f490a5869a8c2b4465af52945e0185c0e43395",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "LICENSE"
+   }
+  },
+  "NOTE-verifier-behaviour.md": {
+   "sha256": "40e7d9235b030e325a50cf2080a1283eca59567bc546c7c6cf09fdf8711b9c3d",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "NOTE-verifier-behaviour.md"
+   }
+  },
+  "README.md": {
+   "sha256": "3878ff8f05ae724b752c61b24db168b0a46832a9dee63e1117db8b87b654b4cf",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "README.md"
+   }
+  },
+  "RUN-ME-FIRST.md": {
+   "sha256": "60773b8642c3e4ea442bf313fb73fe898f6ab6e87d12e8eb43bcf267e52deca7",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "RUN-ME-FIRST.md"
+   }
+  },
+  "STRUCTURES-json-cbor.md": {
+   "sha256": "1facdbfd064b209197f5a05b8f7580d47f0544e1a8ab184fa332e287a498ebf5",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "STRUCTURES-json-cbor.md"
+   }
+  },
+  "THREAT-MODEL.md": {
+   "sha256": "0d115aaed95ed82bab3771236771302d1e683ff59780e8ca249d14d4a735b355",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "THREAT-MODEL.md"
+   }
+  },
+  "VERSION": {
+   "sha256": "93906822736fd38650c7ac6e676b7d7184b5cf628796f5bc04c8566db920b308",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "VERSION"
+   }
+  },
+  "cases/MANIFEST.sha256": {
+   "sha256": "ddb64eaabba4d2e2351cb0e0d9addd59402cb218f8b10fe774aa3674df09c3c2",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/MANIFEST.sha256"
+   }
+  },
+  "cases/REGISTRY.json": {
+   "sha256": "1d443423fae51df3b765af5c445c7aca045be4868b84ada6f150ff1d8abd1216",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/REGISTRY.json"
+   }
+  },
+  "cases/case-A1.cbor": {
+   "sha256": "682e61af4f1ae3af9798686d5b982099845d678199f24162d4654af68ccc81c9",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/case-A1.cbor"
+   }
+  },
+  "cases/case-A1.json": {
+   "sha256": "fa9546832f68b8fa3e04ca9dc2c38fac65014aaf78b115919f3953449181061b",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/case-A1.json"
+   }
+  },
+  "cases/case-A2.cbor": {
+   "sha256": "c74980c7678e73157ffa58dc53a7b638c0f5fb96fcad693bc41ec3aeb5adda33",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/case-A2.cbor"
+   }
+  },
+  "cases/case-A2.json": {
+   "sha256": "28370d9fb171e9a7f73b4c361c6521a5bbba15203eb1237ce9d452318a97cc7f",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/case-A2.json"
+   }
+  },
+  "cases/case-B1.cbor": {
+   "sha256": "b0e864717c6d1733ef245d22fa6073fccd73f146c977bf2f6992527dd051e35e",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/case-B1.cbor"
+   }
+  },
+  "cases/case-B1.json": {
+   "sha256": "f65ea1800867f367922b70b51cbe406028685cf9b126580b2340324bba455a82",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/case-B1.json"
+   }
+  },
+  "cases/conforming/A1c.cbor": {
+   "sha256": "0d5b25cd0c47626e9114dfc99cb284e4650daa834069976b4554f0d66d277e48",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A1c.cbor"
+   }
+  },
+  "cases/conforming/A1c.json": {
+   "sha256": "487d745dfcecd77509f562b7cbb6f776d1d0ca04e0e79ac54ca8bef8f974e2bc",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A1c.json"
+   }
+  },
+  "cases/conforming/A2_null_7.cbor": {
+   "sha256": "a109081cd575238a68180981f38366775d66c1195deab4c80aec67ee1ee2638c",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A2_null_7.cbor"
+   }
+  },
+  "cases/conforming/A2_null_7.json": {
+   "sha256": "50d816fdf8f28df7ac5fc30be1a492bbd2575cca41c8c23f422fb5e79f9ce0a4",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A2_null_7.json"
+   }
+  },
+  "cases/conforming/A2_omit_7.cbor": {
+   "sha256": "1352b52faa51ae01ff6e5a379703d75a97a269b462ba6d3090e1b3c7d00b2092",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A2_omit_7.cbor"
+   }
+  },
+  "cases/conforming/A2_omit_7.json": {
+   "sha256": "476bf4b0b6f18c93639a0662faa49441373a3030b8795533ee2b6e626ded17db",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A2_omit_7.json"
+   }
+  },
+  "cases/conforming/A2c.cbor": {
+   "sha256": "aaf3e4a274318024911a38da7866f5020cb9ecf6a344c69af92b305feb1a10ce",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A2c.cbor"
+   }
+  },
+  "cases/conforming/A2c.json": {
+   "sha256": "afd4cb1de1a5cbb5cb4a01011167383ae68ccf04d91877d9e680b917e42a6ae5",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/A2c.json"
+   }
+  },
+  "cases/conforming/B1c.cbor": {
+   "sha256": "9e08111e6e8162aa0a9876d59c87c0446c530a0155003f28e21a210428954f04",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/B1c.cbor"
+   }
+  },
+  "cases/conforming/B1c.json": {
+   "sha256": "b620e33cd24ef89e6e586f8e505099975eb69e2843aa68d7586d8c4eaf9c7acc",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/conforming/B1c.json"
+   }
+  },
+  "cases/index.json": {
+   "sha256": "2f63d5881c936ec6dbfd42d38150556836e571b74a2ce3ddf546f5dd136677ad",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "cases/index.json"
+   }
+  },
+  "one-pager.html": {
+   "sha256": "82dbbe1cb01676a876a4094d747be0f148f5a8f93c5f3f99132a2d56168abeae",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "one-pager.html"
+   }
+  },
+  "tests/adversarial/_inline.json": {
+   "sha256": "1a9ac8e1c62305829da72a193c94617f768c4c99873b5c47c8eada21638ec5a9",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_inline.json"
+   }
+  },
+  "tests/adversarial/_rt04-mixed.cbor": {
+   "sha256": "737114c3a2edec22592f9742839cad740d8ebd80f96fe9d64761fc88e411c9aa",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt04-mixed.cbor"
+   }
+  },
+  "tests/adversarial/_rt05-status-string.cbor": {
+   "sha256": "bc82d398888b7506fa02bf57af47fdba9e75c78765f24692519310ffb330a72e",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt05-status-string.cbor"
+   }
+  },
+  "tests/adversarial/_rt06-null-auth-decided.cbor": {
+   "sha256": "2e25992d4417b491970112871e3560185ca3325b2cf94e95660372ec32468747",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt06-null-auth-decided.cbor"
+   }
+  },
+  "tests/adversarial/_rt07-text-approved.cbor": {
+   "sha256": "95a70b96c2ce8aa3c24ce3e60688d91c55a5b31ecf7a46a6f46c269543fd4366",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt07-text-approved.cbor"
+   }
+  },
+  "tests/adversarial/_rt08-truncated.cbor": {
+   "sha256": "ab71be67c4aef362149e5491f86d7575c05a019e8650e80a5dba84ff48a1f03d",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt08-truncated.cbor"
+   }
+  },
+  "tests/adversarial/_rt09-tampered.cbor": {
+   "sha256": "1aba36c9350400d33d27dc3ada8230406a9b84dd6193b21228a3b974c68421ef",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt09-tampered.cbor"
+   }
+  },
+  "tests/adversarial/_rt10-incomplete-result.cbor": {
+   "sha256": "fdafddbb253fa2b52e0298cdfb55520e204ea2c8b19b0fc5afb5e5620fd72b24",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt10-incomplete-result.cbor"
+   }
+  },
+  "tests/adversarial/_rt11-unknown-error-code.cbor": {
+   "sha256": "8bc1e2e0484362b090ba7b5b479fa97e0c62b1942f63a10b01331f599a4255af",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt11-unknown-error-code.cbor"
+   }
+  },
+  "tests/adversarial/_rt12-unknown-label.cbor": {
+   "sha256": "52d6bc305e239937d4aad25354837b3360f595b2f45789694ace5dd6d9312bb9",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt12-unknown-label.cbor"
+   }
+  },
+  "tests/adversarial/_rt13-short-digest-on-status3.cbor": {
+   "sha256": "7e9a87cf8a89cde6679bb816bc7f3a99de143f6167923609e222aacbba50f9d3",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt13-short-digest-on-status3.cbor"
+   }
+  },
+  "tests/adversarial/_rt14-mixed-labels.cbor": {
+   "sha256": "50a7caa17ece25e975dc17ecdb2f4809770da28344892dd02fb4f4bbacaf6d57",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt14-mixed-labels.cbor"
+   }
+  },
+  "tests/adversarial/_rt15-empty-map.cbor": {
+   "sha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt15-empty-map.cbor"
+   }
+  },
+  "tests/adversarial/_rt16-status-four.cbor": {
+   "sha256": "301c061491e95c56ae616e8baab465ec92e23a61dc5b23eabf7b8ac133f71145",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt16-status-four.cbor"
+   }
+  },
+  "tests/adversarial/_rt17-affirming-with-codes.cbor": {
+   "sha256": "d673d836c4675dccfebc76839bac91cb955d191fdcb02cffe98a99433d609f26",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt17-affirming-with-codes.cbor"
+   }
+  },
+  "tests/adversarial/_rt18-refuse-without-reason.cbor": {
+   "sha256": "834308329d1a5e6d10f5cc3ec1f5894f3d8ef29ab3b99d7dc1594266c5719c59",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt18-refuse-without-reason.cbor"
+   }
+  },
+  "tests/adversarial/_rt19-numeric-unattributable.cbor": {
+   "sha256": "c05585b695c0cf13d97459cc96a147584d9e25348328d86469cd31f861275843",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt19-numeric-unattributable.cbor"
+   }
+  },
+  "tests/adversarial/_rt20-no-shape-keys.cbor": {
+   "sha256": "2203d35e61b4312b3299d6571f32aa1ebebd3bcb1b25de55a0c0acdfb79eba99",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt20-no-shape-keys.cbor"
+   }
+  },
+  "tests/adversarial/_rt21-digest-short.cbor": {
+   "sha256": "4c81a8b89e753540ebbceb2c70c97440f7052de63f0e497fa31731b64376f7c2",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/adversarial/_rt21-digest-short.cbor"
+   }
+  },
+  "tests/build_ear_boundary.py": {
+   "sha256": "02a47d38f0e562be9d089eaba7022fd87d80d991ee64dd715ad6170c8d69bec2",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/build_ear_boundary.py"
+   }
+  },
+  "tests/ear/affirming.json": {
+   "sha256": "2f5085aedf83d041cfab64c077d51bf88864f4413967bce220dea988b24639fe",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/affirming.json"
+   }
+  },
+  "tests/ear/contradiction.json": {
+   "sha256": "d5aae6fc4f09fd84c79fd9b2ced1322d45e29937ebac25d9f1075e0b8247d247",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/contradiction.json"
+   }
+  },
+  "tests/ear/contraindicated.json": {
+   "sha256": "b7a598b0895fa2565ed65af8dae14ba8487c72633c1475847e99cfbe948352ce",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/contraindicated.json"
+   }
+  },
+  "tests/ear/incomplete.json": {
+   "sha256": "dd51beeff3baba64fd783cc1c9ad95a4e341c4b2070b622f403175ae1d81ab56",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/incomplete.json"
+   }
+  },
+  "tests/ear/no-status.json": {
+   "sha256": "ba569ea75ec14fcd9b2b7a6e34d2361d6034d6a9961f752024f43821243a44b3",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/no-status.json"
+   }
+  },
+  "tests/ear/none.json": {
+   "sha256": "100e566e896f0e008f9761033b8f95c67ed35a38122bd166a9d13ce70b9a75e8",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/none.json"
+   }
+  },
+  "tests/ear/out-of-range.json": {
+   "sha256": "ec845629a6574e9e01f6f4d1d02524b36153e4ac0405623e9fb21ec3b9785920",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/out-of-range.json"
+   }
+  },
+  "tests/ear/text-says-contraindicated.json": {
+   "sha256": "886c73135e2696cf4911eb1ab6ff68e2a8f7fef59059c692394d4c77df9ce630",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/text-says-contraindicated.json"
+   }
+  },
+  "tests/ear/unknown-tier.json": {
+   "sha256": "5775bee2bb72724119e83b2ccb168de4a3b27528505346d92d0362e78d76997a",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/unknown-tier.json"
+   }
+  },
+  "tests/ear/warning.json": {
+   "sha256": "ce515c6c54182aa09a81bc2f884b326d86732c3150a9bc2a47eaef47b283bf04",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear/warning.json"
+   }
+  },
+  "tests/ear_boundary.json": {
+   "sha256": "e49ffb9e6d0795739a03cbe699e5b8b5e65d732b8aba3d0667f0096d34112c54",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear_boundary.json"
+   }
+  },
+  "tests/ear_expected.json": {
+   "sha256": "f635225320e16abeda42d378a9b30c7c5b867b5d312c9ea9a5e8dca1c2f6e202",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/ear_expected.json"
+   }
+  },
+  "tests/expected.json": {
+   "sha256": "16d471b9f904fdc6a9eb4dd85933d6e787ed7affcb44006c35d2ce9471009654",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/expected.json"
+   }
+  },
+  "tests/fuzz_report.json": {
+   "sha256": "bea5adb76db000ac791e6710ca71b83c6eabf8e09752f003fb9ca4e3e30d70d5",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/fuzz_report.json"
+   }
+  },
+  "tests/kill_matrix.json": {
+   "sha256": "d7f350f9e5c2e5527468f403beb73b3b10a08cd99d4719d89907811aa7bb34e8",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/kill_matrix.json"
+   }
+  },
+  "tests/paired.json": {
+   "sha256": "604e7755d5290fe0e20db55b81eeda449d06454d2172bccdc96bd0e3fdf8af46",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/paired.json"
+   }
+  },
+  "tests/submissions/_negative_control.json": {
+   "sha256": "66ce8e436af98e46eb7ceecc94b1b245f50ab8cb627c07f2a6d4ef73839fe8c6",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/submissions/_negative_control.json"
+   }
+  },
+  "tests/submissions/_selfcheck.json": {
+   "sha256": "adb94621e5ce6b890442c3fc9cbb86c8d6f09f5d7ae5848db473d18a89fedc7f",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tests/submissions/_selfcheck.json"
+   }
+  },
+  "tools/build_conforming.py": {
+   "sha256": "bbe928b2cfb878a0bb2715dbd6e43215c67d7e4922cb7ec76c15441820fa80f1",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/build_conforming.py"
+   }
+  },
+  "tools/build_package.py": {
+   "sha256": "6e380dc60438c4ab94382b2371766b3d2e680226dacdfbce76a70309e30dfe7b",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/build_package.py"
+   }
+  },
+  "tools/build_paired.py": {
+   "sha256": "6a977da1678f24aadca7de54493aa703e1d2c9081584a44ce7cf9e3b40e50160",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/build_paired.py"
+   }
+  },
+  "tools/build_registry.py": {
+   "sha256": "49e761225ce054525c6b04ede9e7bfb5c5d1841403336553ffada85c59d9f264",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/build_registry.py"
+   }
+  },
+  "tools/cddl_lint.py": {
+   "sha256": "0cca2c139180b1d20b7a48a4abf404ec0ac72c854a6a9618eefc26ffd7077fe8",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/cddl_lint.py"
+   }
+  },
+  "tools/differential.py": {
+   "sha256": "3ea61951dff323e6f66d6bcd65a3a5c7f75ffe4b162b231694e076d810dcccf4",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/differential.py"
+   }
+  },
+  "tools/ear_map.py": {
+   "sha256": "6cf43be0321247cece22873b18275cb3cebcc4520837cd98872c19cb5305c211",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/ear_map.py"
+   }
+  },
+  "tools/emit_file_manifest.py": {
+   "sha256": "e3d17b1eda7d8de37e18c1f5fbaf8b1d0c80a3e1867aedf772c0b246a9db76cd",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/emit_file_manifest.py"
+   }
+  },
+  "tools/emit_results.py": {
+   "sha256": "c4b923ad99bc587270c3631a20cae6c183ca26d4e6a1d55711a3e1374b0f1918",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/emit_results.py"
+   }
+  },
+  "tools/encoding_parity.py": {
+   "sha256": "87712ba914d0f42bbbe2830851119cf29f687cf8c5eee3def59b2a5cd2b19b64",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/encoding_parity.py"
+   }
+  },
+  "tools/entrylist_digest.py": {
+   "sha256": "87abadeb5be5d991c9d1ccc31f0c5297cd783362cfc92d19ef1bc1a3356ae7ae",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/entrylist_digest.py"
+   }
+  },
+  "tools/error_map.py": {
+   "sha256": "be149c3bff0071026daccc14068a33425bdbcaf01ae30babebc61b03417a7090",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/error_map.py"
+   }
+  },
+  "tools/fuzz_mutate.py": {
+   "sha256": "1cb19002033565c1fad8b6fdcab0f95c48ef14c747501cd62d0ecb8441a0a7fa",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/fuzz_mutate.py"
+   }
+  },
+  "tools/kill_rules.py": {
+   "sha256": "87947e9ad5558c146e40da12d56d350318cd1f753fc697e6a4be4fbb1d7dc48c",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/kill_rules.py"
+   }
+  },
+  "tools/make_sums.py": {
+   "sha256": "f5d4f28e39f9fd9b83adc121a71f79eb9f9ca683fecd9b1411907ceb79dc0255",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/make_sums.py"
+   }
+  },
+  "tools/read_json_view.py": {
+   "sha256": "b2bc345ac30d84325fcf6010651e2e266e97f37e8d3435d17ca7c2cf847fc693",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/read_json_view.py"
+   }
+  },
+  "tools/rp_decide.py": {
+   "sha256": "c9d893499034f3e0b7ab2e3a07839aaeb8732027edf8a43dcd1b3dab6a4e54d0",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/rp_decide.py"
+   }
+  },
+  "tools/rp_decide_spec.py": {
+   "sha256": "484cd9647043e103afacc29069352db9c9e5c1ae7a22acae84125879b698a13e",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/rp_decide_spec.py"
+   }
+  },
+  "tools/run_checks.py": {
+   "sha256": "b6313761f9a82e0a5f37f1e93483ad3642a6fecb1717ddff54933d388d6a5073",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/run_checks.py"
+   }
+  },
+  "tools/test_zip_lint.py": {
+   "sha256": "ad1ba8567996e8155a4be645ec65e10ec704bea7a316b458ba09282e8a9a5701",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/test_zip_lint.py"
+   }
+  },
+  "tools/verify_submission.py": {
+   "sha256": "ffd4a9ac9a6623228338a5bb2a5dbf2951f967ae492bb182d3de360f4406ef71",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/verify_submission.py"
+   }
+  },
+  "tools/zip_path_lint.py": {
+   "sha256": "ba737b89c5ea0bea8b1814269970b34b09bad4f5ff5e86bb01887f5d3afa5a36",
+   "license": "BSD-3-Clause",
+   "source": {
+    "repository": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures",
+    "commit": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+    "path": "tools/zip_path_lint.py"
+   }
+  }
+ }
+}
