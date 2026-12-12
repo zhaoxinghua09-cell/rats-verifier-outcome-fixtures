@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures/SUITE-SCHEMA.json",
+  "title": "rats-verifier-outcome-fixtures run record",
+  "description": "Shape of RESULTS.json. Adopted from draft-watts-protocol-test-evidence-profile-00 §4 (MUST members) and ETSI EN 301 276-4 Annex A.1.1 (test-report headings), with the machine-checkable subset only. Unknown extension members are allowed, as the profile requires.",
+  "type": "object",
+  "required": ["schema_version", "record_id", "subject", "test_suite", "implementation",
+               "environment", "run", "cases", "result_summary", "provenance", "limitations"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "record_id": {"type": "string", "minLength": 1},
+    "subject": {
+      "type": "object",
+      "required": ["name", "digest_algorithm", "digest"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "digest_algorithm": {"const": "sha-256"},
+        "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source": {"type": "string"}
+      }
+    },
+    "test_suite": {
+      "type": "object",
+      "required": ["name", "version", "digest_algorithm", "digest"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "digest_algorithm": {"const": "sha-256"},
+        "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "digest_algorithm": {"const": "sha-256"},
+        "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["runtime", "platform"],
+      "properties": {
+        "runtime": {"type": "string"},
+        "platform": {"type": "string"},
+        "architecture": {"type": "string"},
+        "dependencies": {"type": "object"}
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["status", "case_count", "exit_code"],
+      "properties": {
+        "status": {"enum": ["passed", "failed", "error", "partial"]},
+        "case_count": {"type": "integer", "minimum": 0},
+        "assertion_count": {"type": "integer", "minimum": 0},
+        "exit_code": {"type": "integer"}
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["case_id", "status"],
+        "properties": {
+          "case_id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["pass", "fail", "skip", "error", "not-run"]},
+          "expected": {},
+          "observed": {}
+        }
+      }
+    },
+    "result_summary": {
+      "type": "object",
+      "required": ["passed", "failed", "skipped"],
+      "properties": {
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["producer"],
+      "properties": {
+        "producer": {"type": "string"},
+        "source_revision": {"type": ["string", "null"]},
+        "harness_digest_algorithm": {"const": "sha-256"},
+        "harness_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "comments": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

@@ -134,6 +134,7 @@ def build():
             "harness_digest_algorithm": "sha-256",
             "harness_digest": sha_file(os.path.join(ROOT, "tools", "run_checks.py")),
         },
+        "comments": [],
         "limitations": [
             "Single platform measured (Windows / CPython 3.13); macOS and Linux not run.",
             "No human third-party replication covers this revision; the only human external receipt covers an older version.",
@@ -153,18 +154,68 @@ def _ver(name):
         return "unknown"
 
 
+def _v(inst, sch, path, errs):
+    """Subset of JSON Schema 2020-12 sufficient for SUITE-SCHEMA.json (no external deps)."""
+    if sch is True or sch == {}:
+        return
+    t = sch.get("type")
+    if t:
+        types = t if isinstance(t, list) else [t]
+        ok = False
+        for tt in types:
+            if tt == "object" and isinstance(inst, dict):
+                ok = True
+            elif tt == "array" and isinstance(inst, list):
+                ok = True
+            elif tt == "string" and isinstance(inst, str):
+                ok = True
+            elif tt == "integer" and isinstance(inst, int) and not isinstance(inst, bool):
+                ok = True
+            elif tt == "null" and inst is None:
+                ok = True
+        if not ok:
+            errs.append("%s: type %s expected, got %s" % (path, t, type(inst).__name__))
+            return
+    if "const" in sch and inst != sch["const"]:
+        errs.append("%s: const %r expected" % (path, sch["const"]))
+    if "enum" in sch and inst not in sch["enum"]:
+        errs.append("%s: %r not in %r" % (path, inst, sch["enum"]))
+    if isinstance(inst, str):
+        if "minLength" in sch and len(inst) < sch["minLength"]:
+            errs.append("%s: shorter than %d" % (path, sch["minLength"]))
+        if "pattern" in sch:
+            import re
+            if not re.search(sch["pattern"], inst):
+                errs.append("%s: does not match %s" % (path, sch["pattern"]))
+    if isinstance(inst, dict):
+        for k in sch.get("required", []):
+            if k not in inst:
+                errs.append("%s: missing %s" % (path, k))
+        for k, sub in (sch.get("properties") or {}).items():
+            if k in inst:
+                _v(inst[k], sub, path + "." + k, errs)
+    if isinstance(inst, list):
+        if "minItems" in sch and len(inst) < sch["minItems"]:
+            errs.append("%s: fewer than %d items" % (path, sch["minItems"]))
+        if "items" in sch:
+            for i, it in enumerate(inst):
+                _v(it, sch["items"], "%s[%d]" % (path, i), errs)
+
+
 def check(path):
     rec = json.load(open(path, encoding="utf-8"))
-    need = ["schema_version", "record_id", "subject", "test_suite", "implementation",
-            "environment", "run", "cases", "result_summary", "provenance"]
-    missing = [k for k in need if k not in rec]
-    bad_status = [c["case_id"] for c in rec.get("cases", [])
-                  if c.get("status") not in ("pass", "fail", "skip", "error", "not-run")]
-    ok = not missing and not bad_status and bool(rec.get("limitations"))
-    print("RESULTS.json %s; missing=%s bad_case_status=%s limitations=%d"
-          % ("OK" if ok else "FAIL", missing or "none", bad_status or "none",
-             len(rec.get("limitations") or [])))
-    return 0 if ok else 1
+    schema_path = os.path.join(ROOT, "SUITE-SCHEMA.json")
+    errs = []
+    if os.path.exists(schema_path):
+        schema = json.load(open(schema_path, encoding="utf-8"))
+        _v(rec, schema, "$", errs)
+    else:
+        errs.append("SUITE-SCHEMA.json missing")
+    print("RESULTS.json %s (schema=%s, errors=%d)"
+          % ("OK" if not errs else "FAIL", os.path.basename(schema_path), len(errs)))
+    for e in errs[:10]:
+        print("  -", e)
+    return 0 if not errs else 1
 
 
 def main():

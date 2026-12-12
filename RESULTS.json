@@ -1,11 +1,11 @@
 {
  "schema_version": "0.1.0-draft",
- "record_id": "rats-fixtures-7.6.4-6531a27c4606",
+ "record_id": "rats-fixtures-7.6.4-8b66399018c3",
  "subject": {
   "name": "rats-verifier-outcome-fixtures",
   "version": "7.6.4",
   "digest_algorithm": "sha-256",
-  "digest": "66b8a672127bbfb1d5a7e1741b113b45b1afca76bcc10c9eaf955f34084c07a7",
+  "digest": "5a82e20bcc06c236970679bd9dad6d9ac05c6e090e4a5393059c383c15508c1f",
   "source": "https://github.com/zhaoxinghua09-cell/rats-verifier-outcome-fixtures"
  },
  "test_suite": {
@@ -169,10 +169,11 @@
  },
  "provenance": {
   "producer": "dsh (DeepSeek Harness) on behalf of Xinghua Zhao",
-  "source_revision": "6531a27c4606f0defe80295709c0ef5837b6b4a9",
+  "source_revision": "8b66399018c33057677231d641a600febd8865b2",
   "harness_digest_algorithm": "sha-256",
   "harness_digest": "b6313761f9a82e0a5f37f1e93483ad3642a6fecb1717ddff54933d388d6a5073"
  },
+ "comments": [],
  "limitations": [
   "Single platform measured (Windows / CPython 3.13); macOS and Linux not run.",
   "No human third-party replication covers this revision; the only human external receipt covers an older version.",
