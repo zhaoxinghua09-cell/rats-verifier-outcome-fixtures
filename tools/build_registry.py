@@ -40,6 +40,31 @@ def sha(p):
     return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 
+
+def verify():
+    """Check the on-disk REGISTRY.json against the files it names, without rebuilding it.
+
+    2026-12-13 audit (F-07): run_checks.py used to call main() here and then compare the freshly
+    written file to itself, so "the bundle moved but the registry did not" could never fail.
+    """
+    p = os.path.join(ROOT, 'cases', 'REGISTRY.json')
+    if not os.path.exists(p):
+        return False, ['REGISTRY.json missing; run tools/build_registry.py'], 0
+    reg = json.load(open(p, encoding='utf-8'))
+    objs = reg.get('objects') or []
+    drift = []
+    for e in objs:
+        q = os.path.join(ROOT, e['path'])
+        if not os.path.exists(q):
+            drift.append('missing ' + e['path'])
+            continue
+        if sha(q) != e['sha256'] or os.path.getsize(q) != e['bytes']:
+            drift.append('changed ' + e['path'])
+    expected = len(WHY)
+    if len(objs) != expected:
+        drift.append('registry lists %d objects, expected %d' % (len(objs), expected))
+    return (not drift), drift, len(objs)
+
 def main():
     entries = []
     for rel, (decision, layer, why) in sorted(WHY.items()):

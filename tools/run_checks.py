@@ -30,6 +30,8 @@ print(f"MANIFEST {'OK' if not fails else 'FAIL'} ({len(man)} files)")
 
 # 2. fixtures
 exp = json.load(open(os.path.join(ROOT, 'tests', 'expected.json')))
+if len(exp.get('fixtures') or []) < 3:
+    fails.append('EMPTY INPUT: expected.json lists no fixtures (0/0 must not pass)')
 ok = 0
 for c in exp['fixtures']:
     obj, _ = rp_decide.load(os.path.join(ROOT, 'cases', c['file']))
@@ -43,6 +45,8 @@ print(f"fixtures {ok}/{len(exp['fixtures'])} match expected decisions")
 # 3. adversarial objects (single source: tests/adversarial/_inline.json, shared with
 #    tools/differential.py so the two surfaces are compared on the same objects)
 inline = json.load(open(os.path.join(ROOT, 'tests', 'adversarial', '_inline.json'), encoding='utf-8'))
+if len(inline) < 4:
+    fails.append('EMPTY INPUT: fewer than 4 inline adversarial objects')
 adv = []
 for e in inline:
     body = e['body']
@@ -97,11 +101,15 @@ for name, want in adv_files:
         fails.append(f"{name}: expected {want}, got {got} ({why})")
     else:
         af += 1
+if len(adv_files) < 5:
+    fails.append('EMPTY INPUT: fewer than 5 adversarial byte objects')
 print(f"adversarial bytes {af}/{len(adv_files)} rejected without inventing a verdict")
 
 # 5. EAR mapping (draft-ietf-rats-ear -> this bundle's buckets)
 import ear_map
 ear_cases = json.load(open(os.path.join(ROOT, 'tests', 'ear_expected.json'), encoding='utf-8'))
+if len(ear_cases.get('cases') or []) < 5:
+    fails.append('EMPTY INPUT: fewer than 5 EAR mapping cases')
 ef = 0
 for c in ear_cases['cases']:
     obj = json.load(open(os.path.join(ROOT, 'tests', 'ear', c['file']),  # NOSONAR
@@ -115,6 +123,8 @@ print(f"EAR mapping {ef}/{len(ear_cases['cases'])} match expected buckets")
 
 # 5a2. range edges: a bucket table copied from the code proves only that the code equals itself
 eb = json.load(open(os.path.join(ROOT, 'tests', 'ear_boundary.json'), encoding='utf-8'))['rows']
+if len(eb) < 5:
+    fails.append('EMPTY INPUT: fewer than 5 EAR boundary rows')
 ebf = 0
 for row in eb:
     got, why = ear_map.map_ear({'ear_status': row['ear_status']})
@@ -150,6 +160,8 @@ print(f"submission harness: self-check {'accepted' if r1.returncode == 0 else 'R
 # 7. two independently written surfaces must agree on every curated object
 import differential
 rows = differential.objects()
+if len(rows) < 10:
+    fails.append('EMPTY INPUT: differential has fewer than 10 curated objects')
 dis = [n for n, o in rows if rp_decide.decide(o)[0] != __import__('rp_decide_spec').decide(o)[0]]
 if dis:
     fails.append(f"surfaces disagree on: {', '.join(dis)}")
@@ -161,6 +173,8 @@ buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     frc = fuzz_mutate.main(3000)
 rep = json.load(open(os.path.join(ROOT, 'tests', 'fuzz_report.json'), encoding='utf-8'))
+if int(rep.get('n') or 0) < 1000:
+    fails.append('EMPTY INPUT: mutation campaign ran fewer than 1000 mutants')
 if frc != 0 or rep['admissions']:
     fails.append(f"mutation campaign admitted {rep['admissions']} mutant(s)")
 if rep['disagreements']:
@@ -179,31 +193,28 @@ print("encoding parity OK (JSON view == CBOR decision == stated decision)")
 
 # 10. the registry must describe the files as they actually are
 import build_registry
+# 2026-12-13 audit F-07: verify the committed REGISTRY.json instead of rebuilding it first.
+# Rebuilding here made "files moved but the registry did not" impossible to fail.
 with _cl.redirect_stdout(_buf):
-    build_registry.main()
-reg = json.load(open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), encoding='utf-8'))
-drift = []
-for e in reg['objects']:
-    p = os.path.join(ROOT, e['path'])
-    # registry-derived path; stat()ing the files it names is this tool's job
-    if not os.path.exists(p):  # NOSONAR
-        drift.append(f"missing {e['path']}"); continue
-    if sha(p) != e['sha256'] or os.path.getsize(p) != e['bytes']:  # NOSONAR
-        drift.append(f"changed {e['path']}")
-# expected count is derived, not typed in: a hand-maintained number is a number that goes stale
-expected = len(build_registry.WHY)
-if len(reg["objects"]) != expected:
-    drift.append(f"registry lists {len(reg['objects'])} objects, expected {expected}")
-if drift:
-    fails.extend(drift)
-print(f"registry OK ({len(reg['objects'])} objects, {reg['counts']['malformed']} malformed, "
-      f"{reg['counts']['admit']} admit)")
+    _reg_ok, _drift, _reg_n = build_registry.verify()
+try:
+    reg = json.load(open(os.path.join(ROOT, 'cases', 'REGISTRY.json'), encoding='utf-8'))
+except Exception:
+    reg = {'objects': [], 'counts': {'malformed': 0, 'admit': 0}}
+if not _reg_ok:
+    fails.extend(_drift)
+if int(_reg_n) <= 0:
+    fails.append('EMPTY INPUT: registry lists no objects')
+print(f"registry {'OK' if _reg_ok else 'DRIFT'} ({_reg_n} objects, "
+      f"{reg['counts']['malformed']} malformed, {reg['counts']['admit']} admit)")
 
 # 11. every implemented rule must be exercised by at least one object
 import kill_rules
 with _cl.redirect_stdout(_buf):
     krc = kill_rules.main()
 km = json.load(open(os.path.join(ROOT, 'tests', 'kill_matrix.json'), encoding='utf-8'))
+if not km.get('rules'):
+    fails.append('EMPTY INPUT: kill matrix lists no rules')
 if krc != 0:
     fails.append("some rule is not exercised by any object (see tests/kill_matrix.json)")
 load_bearing = sum(1 for r in km['rules'] if r['admits'])
@@ -215,6 +226,8 @@ import build_paired
 with _cl.redirect_stdout(_buf):
     bpc = build_paired.main()
 paired = json.load(open(os.path.join(ROOT, 'tests', 'paired.json'), encoding='utf-8'))
+if len(paired.get('pairs') or []) < 7:
+    fails.append('EMPTY INPUT: fewer than 7 paired objects')
 if bpc != 0:
     fails.append("paired tests do not build (see tests/paired.json)")
 print(f"paired tests OK ({len(paired['pairs'])} pairs, CBOR == JSON view == stated decision)")
