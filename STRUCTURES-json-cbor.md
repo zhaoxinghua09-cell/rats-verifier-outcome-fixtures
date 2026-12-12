@@ -18,13 +18,13 @@ Outer object: `COSE_Sign1` tag 18, payload = CWT Claims-Set (§6.4). Submodule `
 | 4 | `transaction-id` | bstr(16) | present | present |
 | 5 | `appraisal-request-digest` | bstr(32) | present | present |
 | 6 | `evidence-digest` | bstr(32) | present | present |
-| 7 | `authorization-digest` | bstr(32) | present | **absent-or-null** * |
+| 7 | `authorization-digest` | bstr(32) | present | **present (A2c) or absent/null (A2)** * |
 | 8 | `admission-target` | map §7.3 | present | present |
 | 9 | `epoch-status` | uint | `1` authorized | `0` unknown |
 | 10 | `reason-codes` | array of uint | `[11, 15]` | `[19]` |
 | 11 | `verifier-evidence-time` | int | present | present |
 
-\* For `3` the AAS may never have been validated; a placeholder digest would falsely assert that it was. Either omit the key or carry `null` — the fixture carries `null` and the RP treats `null` as "not established", never as a digest to compare. (`0…0` is forbidden: it reads as a real digest.)
+\* For `3` the AAS may never have been validated; a placeholder digest would falsely assert that it was. Label 7 may be **present with a 32-octet digest** (`A2c`, the conforming record) or **absent/null** (`A2`). When present, the RP treats it as an identifier to compare, never as proof that the AAS was validated. When null, the RP treats it as "not established". (`0…0` is forbidden: it reads as a real digest.)
 
 Trustworthiness enum: `0 unmeasured`, `1 asserted`, `2 measured`. Only `2` may appear where §7.6/§7.7 hold for that claim; a signature alone never upgrades a value.
 

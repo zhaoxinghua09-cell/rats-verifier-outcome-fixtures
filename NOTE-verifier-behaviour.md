@@ -65,10 +65,17 @@ Being stricter is a choice a reader is entitled to challenge, so it is listed ra
 | our rule | the draft | consequence |
 |---|---|---|
 | `status = 2` with empty `reason-codes` is `MALFORMED` | §9.3 lists `reason-codes` but never says it must be non-empty when checks fail | we reject a byte string the draft permits |
-| `status = 3` carrying `authorization-digest` is `MALFORMED` | §9.3 is silent | same |
 | a digest shorter than 32 octets is `MALFORMED` | §9.3 says `bstr; 32 octets` | not stricter — this one was missing and has been added |
 
 These rows are **questions put to the WG, not requirements this bundle asks anyone to adopt**; the parser here merely has to pick an answer so that it can be tested at all.
+
+**Withdrawn in v7.6.0.** The earlier row “`status = 3` carrying `authorization-digest` is `MALFORMED`” was stricter than the draft: §9.5 defines the digest as SHA-256 over the AAS token bytes and asserts nothing about whether that object was validated. A status-3 result may carry label 7. `cases/conforming/A2c.cbor` carries it and is the conforming status-3 record; `case-A2.cbor` carries `null` and remains the “digest not established” variant. The old rule is not softened — it is removed.
+
+## What the draft does not decide: §12.3
+
+§12.2 gates admission on an affirming appraisal; §12.3 then lists RP response values `1 admitted / 2 rejected / 3 pending`. It does not say what an RP does with a protocol Error (§14.1) that asserts no appraisal at all. This bundle does **not** map that error to `2 rejected`: doing so would collapse “decided refusal” and “no appraisal” into one record, which is the collapse the bundle exists to prevent. The error path is recorded as **no decision**, and the RP response is left open.
+
+That is an open text gap, not an expectation of this bundle. A future revision should either add a “no decision” response value or state explicitly that a protocol error is answered with a §14.1 error and no §12.3 decision. Until then, no implementation should be graded as if the draft had chosen one.
 
 The first two exist because a decided refusal with no stated reason is the exact shape that gets
 collapsed into "failure" by a careless RP. They are arguable; we would rather be told they are
