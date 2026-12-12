@@ -35,6 +35,8 @@ jobs:
       - name: Submission checker accepts the self-check
         run: python tools/verify_submission.py tests/submissions/_selfcheck.json
       - name: Submission checker rejects the deliberately wrong control
+        # bash explicitly: the default shell on windows-latest is pwsh, where `set +e` is not a command.
+        shell: bash
         run: |
           set +e
           python tools/verify_submission.py tests/submissions/_negative_control.json

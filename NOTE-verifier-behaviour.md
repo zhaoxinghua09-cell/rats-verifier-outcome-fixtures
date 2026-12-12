@@ -82,3 +82,18 @@ A second silence sits beside it: §12.2 gates admission on an affirming appraisa
 The first exists because a decided refusal with no stated reason is the exact shape that gets
 collapsed into "failure" by a careless RP. They are arguable; we would rather be told they are
 wrong now than have them discovered later as an inconsistency.
+
+
+## Open text questions (recorded 2026-12-13, per the author's 13 December mail)
+
+These are ambiguities in the draft, not expectations of ours; nothing here is graded.
+
+- §12.3 lists `1 admitted / 2 rejected / 3 pending` but does not say how a §14.1 protocol
+  Error maps to an RP decision value.
+- The relationship between a signed **non-affirming** Attestation Result and a §14.2 error
+  carrying `appraisal-failed (15)` is not explicit.
+- §11.6 does not yet account for the **not-assessed** outcome defined in §9.3.
+
+On the wire: label 7 is mandatory and fixed at 32 octets (Appendix B `7: digest32`).
+`case-A2.cbor` carries null and is retained as an explicitly **non-conforming** negative
+vector, not as a variant of the conforming record (`A2c`). Null is not a substitute.
