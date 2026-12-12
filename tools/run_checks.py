@@ -268,6 +268,10 @@ _mnum = _re.search(r'all (\d+)\.', _con)
 if _mnum and int(_mnum.group(1)) != len(reg['objects']):
     fails.append('CONFORMANCE.md says "all %s" but the registry has %d objects'
                  % (_mnum.group(1), len(reg['objects'])))
+_rej = _re.search(r"the (\d+) rejections here", _lay)
+if _rej and int(_rej.group(1)) != reg['counts']['malformed']:
+    fails.append('LAYERS.md says "%s rejections" but the registry counts %d malformed'
+                 % (_rej.group(1), reg['counts']['malformed']))
 print(f"prose counts OK (LAYERS lists all {len(reg['objects'])}; CONFORMANCE says all "
       f"{_mnum.group(1) if _mnum else '?'})")
 
