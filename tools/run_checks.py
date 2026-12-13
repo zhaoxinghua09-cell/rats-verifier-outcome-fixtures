@@ -16,6 +16,15 @@ def sha(p):
 
 fails = []
 
+# 0b. workflow YAML must not contain a literal backslash-n: twice now a shell string put the
+# two characters into a `run:` step instead of a newline (the bash step, then the in-toto step),
+# and CI failed on it rather than here.
+_wf = os.path.join(ROOT, '.github', 'workflows', 'checks.yml')
+if os.path.exists(_wf):
+    _wt = open(_wf, encoding='utf-8').read()
+    if chr(92) + 'n' in _wt:
+        fails.append('checks.yml contains a literal backslash-n (a broken YAML step)')
+
 # 1. manifest
 man = {}
 for line in open(os.path.join(ROOT, 'cases', 'MANIFEST.sha256')).read().splitlines():
