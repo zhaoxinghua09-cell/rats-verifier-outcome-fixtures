@@ -6,7 +6,7 @@ does not affirm. Companion to a one-page comment on
 
 **Claim under test.** An Relying Party must never infer a verdict from transport. Exactly two
 wire shapes exist and they are disjoint: a signed Attestation Result whenever the Verifier
-reached a decision (status 1 / 2 / 3), and a §14.1 protocol Error when it produced none.
+produced a signed result (status 1 / 2 / 3, where 3 is "not assessed" and is not a verdict), and a §14.1 protocol Error when it produced none.
 Status 2 is a decided refusal, status 3 is no verdict, diagnostic text never decides, and
 anything fitting neither shape is rejected before an outcome is recorded.
 

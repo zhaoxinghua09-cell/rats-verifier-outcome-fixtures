@@ -73,3 +73,12 @@ Hard constraints: no `status`, no `admission-target`, no digests, no `trustworth
 | no response / timeout | `NO_VERDICT_TIMEOUT` | bounded | no admission outcome |
 
 `REFUSE_DECIDED` and `NO_VERDICT_*` are different rows on purpose: one is a decision, the other is the absence of one. Collapsing them is the defect this note is about.
+
+**RP decision values (non-normative).** §12.3 lists `1 admitted / 2 rejected / 3 pending` and does not say how our outcomes map onto it. The bundle's local mapping is below; the draft does not require it, and a relying party may read §12.3 differently.
+
+| our outcome | §12.3 value | note |
+|---|---|---|
+| `ADMIT` | `1 admitted` | |
+| `REFUSE_DECIDED` | `2 rejected` | |
+| `NO_VERDICT_RETRY_LATER` | `3 pending` | status 3: no verdict |
+| `NO_VERDICT_RETRYABLE` / `_FATAL` | none | a §14.1 error asserts nothing to map |

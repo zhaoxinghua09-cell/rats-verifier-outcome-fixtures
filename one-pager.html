@@ -22,7 +22,7 @@ code { font-family: Consolas, "SF Mono", monospace; font-size: 8.8pt; background
 <div class="sub">Comment on <code>draft-elekula-rats-ai-model-admission-00</code> §9.3 and §14 · Xinghua Zhao (individual expert) · 30 November 2026 · one page</div>
 
 <div class="k"><b>The rule.</b> An RP must never have to infer a verdict from transport. Exactly two wire shapes are allowed, and they are disjoint:
-<br>① a <b>signed Attestation Result</b> whenever the Verifier reached a decision — including every non-affirming and not-assessed decision (§9.3);
+<br>① a <b>signed Attestation Result</b> whenever the Verifier produced one — including the non-affirming (status 2) and not assessed (status 3) results, neither of which is an admission decision (§9.3);
 <br>② a <b>§14.1 protocol Error object</b> whenever it produced none — malformed, untrusted, unavailable, internal.
 <br>No third shape: never <code>HTTP 200</code> with an unsigned error, never a signed result carrying an error code, never silence.</div>
 

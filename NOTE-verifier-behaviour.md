@@ -1,10 +1,10 @@
 # Verifier behaviour when appraisal does not affirm
 ### Three outcomes, two wire shapes, one rule
-*Note for Kayode O. Elekula on draft-elekula-rats-ai-model-admission-00 · Xinghua Zhao (individual expert) · 30 Nov 2026 · one page*
+*Note for Kayode O. Elekula on draft-elekula-rats-ai-model-admission-00 · Xinghua Zhao (individual expert) · 30 Nov 2026, revised 2 Dec 2026 and 13 Dec 2026 · one page*
 
 **The rule.** An RP must never have to infer a verdict from transport. Exactly two wire shapes are allowed, and they are disjoint:
 
-1. **a signed Attestation Result** whenever the Verifier reached a *decision* — including every non-affirming and not-assessed decision (§9.3);
+1. **a signed Attestation Result** whenever the Verifier produced one — including the non-affirming (status 2) and not assessed (status 3) results, neither of which is an admission decision (§9.3);
 2. **a protocol Error object** (§14.1) whenever the Verifier produced *no decision* — malformed, untrusted, unavailable, internal.
 
 In the surface defined here there is no third shape: never HTTP 200 with an unsigned error, never a signed result carrying an error code, never silence. Whether the drafts forbid every one of these is a separate question, answered where it can be quoted (§14.3 for the first).
