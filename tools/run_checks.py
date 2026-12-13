@@ -191,6 +191,21 @@ if prc != 0:
     fails.append("JSON view and CBOR wire form disagree")
 print("encoding parity OK (JSON view == CBOR decision == stated decision)")
 
+# 9b. cases/index.json (the three headline cases, a subset of the registry) must match its files
+import json as _json_idx
+_idx_path = os.path.join(ROOT, 'cases', 'index.json')
+if os.path.exists(_idx_path):
+    _idx = _json_idx.load(open(_idx_path, encoding='utf-8'))
+    _idx_bad = []
+    for _e in _idx:
+        _p = os.path.join(ROOT, 'cases', _e['cbor'])
+        if not os.path.exists(_p) or sha(_p) != _e['cbor_sha256'] or os.path.getsize(_p) != _e['cbor_bytes']:
+            _idx_bad.append(_e['cbor'])
+    if _idx_bad:
+        fails.append('cases/index.json does not match: ' + ', '.join(_idx_bad))
+    else:
+        print(f"cases/index.json OK ({len(_idx)} headline objects match their hashes)")
+
 # 10. the registry must describe the files as they actually are
 import build_registry
 # 2026-12-13 audit F-07: verify the committed REGISTRY.json instead of rebuilding it first.

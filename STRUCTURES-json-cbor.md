@@ -48,6 +48,7 @@ Hard constraints: no `status`, no `admission-target`, no digests, no `trustworth
 
 - Deterministic CBOR (RFC 8949 §4.2.1): map keys sorted bytewise, no indefinite lengths, shortest-form integers.
 - Digests: SHA-256 over the exact token bytes; `appraisal-request-digest` includes the §9.4 domain-separation string `IETF-RATS-AI-MODEL-APPRAISAL-REQUEST-v1`.
+  The digests **in the shipped fixtures** are placeholders (`0x11` repeated, and so on). They are not recomputable from token bytes that are not in this bundle, and nothing here should be read as a claim that they are. A real deployment computes them over its own AAS.
 - Fixture signatures are **placeholders** and are labelled as such; they are not valid cryptographic test vectors and must not be presented as ones (§18).
 - Byte-level layout for A1 (payload only, before COSE wrapping):
 
