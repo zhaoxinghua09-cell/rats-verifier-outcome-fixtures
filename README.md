@@ -191,3 +191,8 @@ emits `RESULTS-in-toto.json` and prints what survives:
 
 The dropped rows are the point: a format that keeps only the verdict loses the exit code and the
 record identity, and a consumer comparing two runs needs to know that before it compares them.
+
+`tools/check_intoto.py` validates `RESULTS-in-toto.json` against the rules transcribed from
+`spec/v1/statement.md` and `spec/v1/digest_set.md` (fetch 2026-12-13): exact `_type`, non-empty
+`subject` with a DigestSet of supported algorithms in lowercase hex, an absolute `predicateType`,
+and a test-result `result` of PASS/FAIL/WARN. A control that uppercases a digest is rejected.

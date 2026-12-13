@@ -26,9 +26,9 @@ jobs:
           python -m pip install --only-binary :all: "cbor2==6.3.0"
       - name: MANIFEST + fixtures + adversarial + EAR mapping
         run: python tools/run_checks.py
-      - name: Validate the evidence record shape (draft-watts profile §4)
+      - name: Validate the evidence record shape (draft-watts profile 搂4)
         run: python tools/emit_results.py --check
-      - name: Show a fixture decision, so the log is readable without cloning
+      - name: Validate the in-toto statement against the v1 rules\n        run: python tools/check_intoto.py\n      - name: Show a fixture decision, so the log is readable without cloning
         run: |
           python tools/rp_decide.py cases/case-A2.cbor
           python tools/ear_map.py tests/ear/contraindicated.json
